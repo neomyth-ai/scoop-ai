@@ -107,6 +107,8 @@ if [ -d "$SRC_DIR/tts" ]; then
   echo "==> Bundling on-device Kokoro-82M neural human voice engine (Male & Female)..."
   cp -R "$SRC_DIR/tts" "$APP_BUNDLE/Contents/Resources/tts"
   chmod +x "$APP_BUNDLE/Contents/Resources/tts/bin/sherpa-onnx-offline-tts"
+  # Embed relative @loader_path/../lib rpath so libonnxruntime.dylib always loads natively inside .app!
+  install_name_tool -add_rpath "@loader_path/../lib" "$APP_BUNDLE/Contents/Resources/tts/bin/sherpa-onnx-offline-tts" 2>/dev/null || true
 fi
 printf "APPL????" > "$APP_BUNDLE/Contents/PkgInfo"
 

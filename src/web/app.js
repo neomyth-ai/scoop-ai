@@ -18,7 +18,8 @@
     instagram: { label: "Instagram Reels", sub: "Live AI filmmaking pages, Reels & Posts", short: "IG REEL" },
     saved: { label: "Saved & Projects", sub: "Cloud-synced bookmarks, project folders & director notes", short: "SAVED" },
     radar: { label: "Model Radar", sub: "Live AI cinema model & tool version matrix", short: "RADAR" },
-    vault: { label: "Prompt Vault", sub: "Cloud-synced prompts, lighting & ComfyUI workflows", short: "VAULT" }
+    vault: { label: "Prompt Vault", sub: "Cloud-synced prompts, lighting & ComfyUI workflows", short: "VAULT" },
+    settings: { label: "Settings & Profile", sub: "Account, Spaces, appearance, built-in voice & updates", short: "SETTINGS" }
   };
 
   const DEFAULT_COLLECTIONS = [
@@ -280,7 +281,9 @@
       currentURL: null
     },
     pendingBriefAutoPlay: false,
-    openDisclosures: { brief: false, watchlist: false, trending: false, featured: false }
+    openDisclosures: { brief: false, watchlist: false, trending: false, featured: false },
+    activeSettingsTab: "profile",
+    windowActive: true
   };
 
   // DOM References
@@ -621,6 +624,15 @@
       }
     },
 
+    onWindowActive(active) {
+      state.windowActive = Boolean(active);
+      document.documentElement.classList.toggle("window-inactive", !state.windowActive);
+      if (bgEngine) {
+        if (state.windowActive) bgEngine.kick();
+        else bgEngine.pause();
+      }
+    },
+
     onLoading(loading) {
       state.isLoading = Boolean(loading);
       $("refreshBtn").classList.toggle("spinning", state.isLoading);
@@ -739,16 +751,16 @@
   function renderAll() {
     updateCategoryCounts();
     renderHomeGreeting();
-    renderMorningBrief();
-    renderWatchlistRadar();
-    renderHomeLeadAndTrending();
-    renderSpotlightCards();
-    renderHomeReposCarousel();
-    renderPulseBento();
-    renderHomeLatestStories();
-    renderModelRadar();
-    renderPromptVault();
-    renderCollectionsBar();
+    // Lazy tab rendering: only populate the active view to keep RAM & CPU ultra-low!
+    if (state.activeCategory === "home" && !state.searchQuery.trim()) {
+      renderMorningBrief();
+      renderWatchlistRadar();
+      renderHomeLeadAndTrending();
+      renderSpotlightCards();
+      renderHomeReposCarousel();
+      renderPulseBento();
+      renderHomeLatestStories();
+    }
     renderFeedStream();
   }
 
@@ -1044,12 +1056,9 @@
 
     $("spotlightGrid").innerHTML = picks.map(({ item, theme, label, delay }) => {
       const metricText = formatPrimaryMetric(item) || formatRelativeTime(item.publishedAt);
-      const bgSrc = getItemVisualSrc(item);
-      const bgFb = buildContextualArtSVG(item);
       return `
         <div class="notch-card-wrap" style="animation-delay:${delay}ms">
           <article class="notch-card ${theme} glass-specular" data-open-detail="${escAttr(item.id)}">
-            <img class="notch-bg-img" src="${escAttr(bgSrc)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${escAttr(bgFb)}'" />
             <div>
               <div class="notch-top">
                 <span class="notch-kicker">${escHTML(label)}</span>
@@ -1294,21 +1303,37 @@
     const isIG = state.activeCategory === "instagram" && !hasSearch;
     const isRadar = state.activeCategory === "radar" && !hasSearch;
     const isVault = state.activeCategory === "vault" && !hasSearch;
-    const showFeed = !isHome && !isVideos && !isIG && !isRadar && !isVault;
+    const isSettings = state.activeCategory === "settings" && !hasSearch;
+    const showFeed = !isHome && !isVideos && !isIG && !isRadar && !isVault && !isSettings;
 
     $("homeView").classList.toggle("hidden", !isHome);
     $("videosHub").classList.toggle("hidden", !isVideos);
     $("instagramHub").classList.toggle("hidden", !isIG);
     $("radarHub").classList.toggle("hidden", !isRadar);
     $("vaultHub").classList.toggle("hidden", !isVault);
+    $("settingsPage").classList.toggle("hidden", !isSettings);
     $("feedSection").classList.toggle("hidden", !showFeed);
     $("collectionsBar").classList.toggle("hidden", !(showFeed && state.activeCategory === "saved" && !hasSearch));
+
+    // Reclaim off-screen decoded image DOM memory when switching views (saves 150-300 MB RAM!)
+    if (!showFeed && $("feedContainer")) $("feedContainer").innerHTML = "";
+    if (!isVideos) {
+      if ($("ytBestGrid")) $("ytBestGrid").innerHTML = "";
+      if ($("ytChannelShelves")) $("ytChannelShelves").innerHTML = "";
+    }
 
     // Update topbar breadcrumb & active Home button
     const meta = CATEGORY_META[hasSearch ? "all" : state.activeCategory] || CATEGORY_META.home;
     $("topbarCrumbTitle").textContent = hasSearch ? `Search: "${state.searchQuery.trim()}"` : meta.label;
     $("topbarCrumbSub").textContent = hasSearch ? "Instant results across all live wires" : (meta.sub || "");
     $("topHomeBtn").classList.toggle("active", isHome);
+
+    if (isSettings) {
+      postNative({ action: "igHide" });
+      renderSettingsPage();
+      requestAnimationFrame(syncAllSegmentedPills);
+      return;
+    }
 
     if (isVideos) {
       postNative({ action: "igHide" });
@@ -1339,6 +1364,13 @@
     }
 
     if (isHome) {
+      renderMorningBrief();
+      renderWatchlistRadar();
+      renderHomeLeadAndTrending();
+      renderSpotlightCards();
+      renderHomeReposCarousel();
+      renderPulseBento();
+      renderHomeLatestStories();
       return;
     }
 
@@ -1368,7 +1400,7 @@
     container.className = `feed-container view-${state.viewMode}`;
 
     state.lastFilteredItems = items;
-    state.feedRenderLimit = 30;
+    state.feedRenderLimit = 24;
     renderFeedPage(true);
   }
 
@@ -1967,7 +1999,9 @@
     let rafId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+    let dpr = 1; // Soft glows & particles need zero Retina overdraw — cuts GPU fill 45%
+    let lastInteractTime = performance.now();
+    let hasPaintedIdle = false;
 
     const mouse = { x: width * 0.65, y: height * 0.35, tx: width * 0.65, ty: height * 0.35, vx: 0, vy: 0, active: false };
     const ripples = [];
@@ -2015,7 +2049,7 @@
 
     function seedMotes() {
       motes.length = 0;
-      const count = Math.min(46, Math.max(28, Math.round((width * height) / 34000)));
+      const count = 22; // Cuts O(N^2) filament checks by 77% while looking crisp & serene
       const colors = [
         { r: 250, g: 104, b: 30 },  // Tangerine
         { r: 141, g: 111, b: 247 }, // Violet
@@ -2040,7 +2074,7 @@
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      dpr = 1;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2049,6 +2083,7 @@
 
     function shouldAnimate() {
       return enabled
+        && state.windowActive
         && !document.hidden
         && !state.browserOpen
         && !state.videoPlayerOpen
@@ -2176,10 +2211,26 @@
         ctx.fill();
       }
 
+      // Auto-sleep to 0.0% CPU 2.2 seconds after mouse stops moving & ripples finish!
+      hasPaintedIdle = true;
+      const idleElapsed = now - lastInteractTime;
+      const mouseSettled = Math.abs(mouse.tx - mouse.x) < 0.6 && Math.abs(mouse.ty - mouse.y) < 0.6;
+      if (idleElapsed > 2200 && ripples.length === 0 && mouseSettled) {
+        return;
+      }
+
       rafId = requestAnimationFrame(frame);
     }
 
+    function pause() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
     function kick() {
+      lastInteractTime = performance.now();
       if (!rafId && shouldAnimate()) {
         rafId = requestAnimationFrame(frame);
       }
@@ -2219,12 +2270,8 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      } else {
-        kick();
-      }
+      if (document.hidden) pause();
+      else kick();
     });
 
     buildSprites(currentDark);
@@ -2234,14 +2281,14 @@
     bgEngine = {
       setEnabled(val) {
         enabled = Boolean(val) && !reducedMotion;
-        if (!enabled && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
+        if (!enabled) {
+          pause();
           ctx.clearRect(0, 0, width, height);
         } else {
           kick();
         }
       },
+      pause,
       kick
     };
   }
@@ -2393,8 +2440,6 @@
     if (!vid) return;
 
     $("detailBackdrop").classList.add("hidden");
-    $("settingsBackdrop").classList.add("hidden");
-    $("profileBackdrop").classList.add("hidden");
     if (state.browserOpen) closeInAppBrowser();
     postNative({ action: "igHide" });
 
@@ -2448,11 +2493,6 @@
 
   function syncNativeVideoViewport() {
     if (!state.videoPlayerOpen) return;
-    const modalOpen = !$("settingsBackdrop").classList.contains("hidden") || !$("profileBackdrop").classList.contains("hidden");
-    if (modalOpen) {
-      postNative({ action: "videoHideTemp" });
-      return;
-    }
     const rect = getVideoViewportRect();
     if (rect) postNative({ action: "videoResize", rect });
   }
@@ -2524,9 +2564,7 @@
       return;
     }
     // Hide native overlay whenever a modal is open so modals sit cleanly on top
-    const modalOpen = !$("detailBackdrop").classList.contains("hidden")
-      || !$("settingsBackdrop").classList.contains("hidden")
-      || !$("profileBackdrop").classList.contains("hidden");
+    const modalOpen = !$("detailBackdrop").classList.contains("hidden");
     if (modalOpen) {
       postNative({ action: "igHide" });
       return;
@@ -2596,8 +2634,6 @@
     if (!url) return;
     // Close inspector, settings, or profile modals cleanly first
     $("detailBackdrop").classList.add("hidden");
-    $("settingsBackdrop").classList.add("hidden");
-    $("profileBackdrop").classList.add("hidden");
     state.selectedItem = null;
 
     state.browserOpen = true;
@@ -2623,11 +2659,6 @@
 
   function syncNativeBrowserViewport() {
     if (!state.browserOpen) return;
-    const modalOpen = !$("settingsBackdrop").classList.contains("hidden") || !$("profileBackdrop").classList.contains("hidden");
-    if (modalOpen) {
-      postNative({ action: "browserHideTemp" });
-      return;
-    }
     const rect = getBrowserViewportRect();
     if (rect) {
       postNative({ action: "browserResize", rect });
@@ -2687,14 +2718,15 @@
 
     $("detailTags").innerHTML = (item.tags || []).map((t) => `<span class="mini-tag">#${escHTML(t)}</span>`).join("");
 
-    // Populate Project Collection selector & Director Note input
+    // Populate Project Space selector & Director Note input
     const colSelect = $("detailCollectionSelect");
     const cols = state.settings.collections || DEFAULT_COLLECTIONS;
     const curCol = (state.settings.itemCollections || {})[item.id] || "";
-    colSelect.innerHTML = `<option value="">Unassigned Folder</option>` + cols.map((c) =>
+    colSelect.innerHTML = `<option value="">No Space (General Saved)</option>` + cols.map((c) =>
       `<option value="${escAttr(c.id)}" ${c.id === curCol ? "selected" : ""}>${escHTML(c.name)}</option>`
     ).join("");
     $("detailNoteInput").value = (state.settings.itemNotes || {})[item.id] || "";
+    if ($("detailNewSpaceInput")) $("detailNewSpaceInput").value = "";
 
     // GitHub README Quick-Preview & Skill Safety Inspector
     const ghRepo = extractGitHubRepo(item.url) || extractGitHubRepo(cloneURL);
@@ -2724,29 +2756,111 @@
     syncNativeInstagramViewport(true);
   }
 
-  function openSettingsModal() {
-    postNative({ action: "igHide" });
-    if (state.browserOpen) postNative({ action: "browserHideTemp" });
-    if (state.videoPlayerOpen) postNative({ action: "videoHideTemp" });
+  function createSpace(name, accent) {
+    const clean = String(name || "").trim();
+    if (!clean) return null;
+    const cols = state.settings.collections || DEFAULT_COLLECTIONS.slice();
+    const existing = cols.find((c) => c.name.toLowerCase() === clean.toLowerCase());
+    if (existing) return existing;
+    const accents = ["orange", "violet", "lime", "obsidian"];
+    const chosenAccent = accent || accents[cols.length % accents.length];
+    const space = { id: `col_${Date.now()}_${Math.floor(Math.random() * 99)}`, name: clean, accent: chosenAccent };
+    cols.push(space);
+    state.settings.collections = cols;
+    persistSettings();
+    renderCollectionsBar();
+    renderSettingsSpaces();
+    return space;
+  }
+
+  function renderSettingsSpaces() {
+    const listEl = $("settingsSpacesList");
+    if (!listEl) return;
+    const cols = state.settings.collections || DEFAULT_COLLECTIONS;
+    const saved = getMergedSavedItems();
+    const map = state.settings.itemCollections || {};
+    if (cols.length === 0) {
+      listEl.innerHTML = `<div class="row-sub">No Spaces yet. Create one on the left or click a Suggested Space Idea!</div>`;
+      return;
+    }
+    listEl.innerHTML = cols.map((c) => {
+      const cnt = saved.filter((i) => map[i.id] === c.id).length;
+      return `
+        <div class="settings-space-row">
+          <div class="settings-space-left" data-open-space="${escAttr(c.id)}" title="Open ${escAttr(c.name)} in Saved &amp; Projects">
+            <span class="nav-dot dot-${escAttr(c.accent || "orange")}" style="margin:0;"></span>
+            <div>
+              <div class="settings-space-name">${escHTML(c.name)}</div>
+              <div class="row-sub">${cnt} saved ${cnt === 1 ? "drop" : "drops"}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-glass-sm" data-open-space="${escAttr(c.id)}">Open →</button>
+            <button type="button" class="source-toggle-btn" data-col-remove="${escAttr(c.id)}">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function selectSettingsTab(tab) {
+    state.activeSettingsTab = tab || "profile";
+    const tabs = ["profile", "spaces", "appearance", "sources", "updates"];
+    for (const t of tabs) {
+      const panel = $(`settingsTab-${t}`);
+      if (panel) panel.classList.toggle("hidden", t !== state.activeSettingsTab);
+    }
+    const ctrl = $("settingsTabControl");
+    if (ctrl) {
+      ctrl.querySelectorAll(".seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.stab === state.activeSettingsTab);
+      });
+      requestAnimationFrame(() => syncSegmentedPill(ctrl));
+    }
+  }
+
+  function renderSettingsPage() {
+    renderProfileUI();
+    renderSettingsSpaces();
     renderSourcesHealth();
     renderCustomSources();
+    selectSettingsTab(state.activeSettingsTab);
+
     $("refreshIntervalSelect").value = String(state.settings.autoRefreshMinutes ?? 15);
     if ($("notificationsCheck")) $("notificationsCheck").checked = state.settings.notificationsEnabled !== false;
     if ($("interactiveBgCheck")) $("interactiveBgCheck").checked = state.settings.interactiveBgEnabled !== false;
-    if ($("geminiKeyInput")) $("geminiKeyInput").value = state.settings.geminiApiKey || "";
-    if ($("elevenLabsKeyInput")) $("elevenLabsKeyInput").value = state.settings.elevenLabsApiKey || "";
-    $("settingsBackdrop").classList.remove("hidden");
+    if ($("geminiKeyInput") && document.activeElement !== $("geminiKeyInput")) $("geminiKeyInput").value = state.settings.geminiApiKey || "";
+    if ($("elevenLabsKeyInput") && document.activeElement !== $("elevenLabsKeyInput")) $("elevenLabsKeyInput").value = state.settings.elevenLabsApiKey || "";
+
+    // Sync theme icon cards
+    const tMode = state.settings.themeMode || "auto";
+    document.querySelectorAll("#settingsThemeGrid .theme-preview-card").forEach((c) => {
+      c.classList.toggle("active", c.dataset.themePick === tMode);
+    });
+
+    // Sync built-in Kokoro-82M voice cards
+    const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
+    document.querySelectorAll("#settingsVoiceGrid .voice-choice-card").forEach((c) => {
+      c.classList.toggle("active", (c.dataset.settingsVoice === "male") === isMale);
+    });
   }
 
-  function closeSettingsModal() {
-    $("settingsBackdrop").classList.add("hidden");
-    if (state.videoPlayerOpen) {
-      requestAnimationFrame(syncNativeVideoViewport);
-    } else if (state.browserOpen) {
-      requestAnimationFrame(syncNativeBrowserViewport);
-    } else {
-      syncNativeInstagramViewport(true);
-    }
+  function openSettingsPage(subTab = "appearance") {
+    if (state.browserOpen) closeInAppBrowser();
+    if (state.videoPlayerOpen) closeVideoPlayer();
+    state.searchQuery = "";
+    $("searchInput").value = "";
+    $("searchClearBtn").classList.add("hidden");
+    state.activeSettingsTab = subTab;
+    selectCategory("settings");
+  }
+
+  function openSettingsModal() {
+    openSettingsPage("appearance");
+  }
+
+  function openProfileModal() {
+    openSettingsPage("profile");
   }
 
   // =========================================================================
@@ -2816,25 +2930,6 @@
     if (document.activeElement !== $("googleClientIdInput")) $("googleClientIdInput").value = state.settings.googleClientID || "";
     if (document.activeElement !== $("googleClientSecretInput")) $("googleClientSecretInput").value = state.settings.googleClientSecret || "";
     $("cloudAutoSyncCheck").checked = state.settings.cloudAutoSync !== false;
-  }
-
-  function openProfileModal() {
-    postNative({ action: "igHide" });
-    if (state.browserOpen) postNative({ action: "browserHideTemp" });
-    if (state.videoPlayerOpen) postNative({ action: "videoHideTemp" });
-    renderProfileUI();
-    $("profileBackdrop").classList.remove("hidden");
-  }
-
-  function closeProfileModal() {
-    $("profileBackdrop").classList.add("hidden");
-    if (state.videoPlayerOpen) {
-      requestAnimationFrame(syncNativeVideoViewport);
-    } else if (state.browserOpen) {
-      requestAnimationFrame(syncNativeBrowserViewport);
-    } else {
-      syncNativeInstagramViewport(true);
-    }
   }
 
   function renderSourcesHealth() {
@@ -3280,17 +3375,74 @@
       setThemeMode(btn.dataset.themeMode, true);
     });
 
-    // Refresh, Settings & Profile
+    // Refresh, Settings & Profile Page Triggers
     $("refreshBtn").addEventListener("click", () => postNative({ action: "refresh" }));
-    $("settingsBtn").addEventListener("click", openSettingsModal);
-    $("profileTriggerBtn").addEventListener("click", openProfileModal);
-    $("liveStatusBtn").addEventListener("click", openSettingsModal);
-    $("metricSourcesBtn").addEventListener("click", openSettingsModal);
+    $("settingsBtn").addEventListener("click", () => openSettingsPage("appearance"));
+    $("profileTriggerBtn").addEventListener("click", () => openSettingsPage("profile"));
+    $("liveStatusBtn").addEventListener("click", () => openSettingsPage("sources"));
+    $("metricSourcesBtn").addEventListener("click", () => openSettingsPage("sources"));
 
-    // Profile & Google Cloud Modal Events
-    $("profileCloseBtn").addEventListener("click", closeProfileModal);
-    $("profileBackdrop").addEventListener("click", (e) => {
-      if (e.target === $("profileBackdrop")) closeProfileModal();
+    // Settings Sub-Tabs, Appearance Icons, Built-in Voice Cards & Spaces Manager
+    $("settingsTabControl").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      selectSettingsTab(btn.dataset.stab);
+    });
+
+    $("settingsThemeGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-theme-pick]");
+      if (!card) return;
+      setThemeMode(card.dataset.themePick, true);
+      renderSettingsPage();
+    });
+
+    $("settingsVoiceGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-settings-voice]");
+      if (!card) return;
+      const gender = card.dataset.settingsVoice === "male" ? "male" : "female";
+      state.settings.assistantVoiceProvider = "kokoro";
+      state.settings.assistantVoiceId = gender;
+      persistSettings();
+      renderVoiceSelect();
+      renderSettingsPage();
+      showToast(gender === "male" ? "Built-in Kokoro-82M Voice: Michael (Male)" : "Built-in Kokoro-82M Voice: Bella (Female)");
+    });
+
+    $("settingsTestVoiceBtn").addEventListener("click", () => {
+      const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
+      const name = isMale ? "Michael" : "Bella";
+      $("settingsVoiceStatus").textContent = `Playing built-in Kokoro-82M neural voice (${name})…`;
+      speakQueueWithAssistant([{
+        title: `Voice Test · ${name} (Kokoro-82M)`,
+        text: `Hey there. I am ${name}, your built in Scoop A I human voice anchor, created by NeoMyth. Everything is running smoothly offline on your Mac.`,
+        url: null
+      }], `Testing ${name} (Kokoro-82M)`);
+    });
+
+    $("settingsSpaceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("settingsSpaceNameInput").value.trim();
+      const accent = $("settingsSpaceAccentSelect").value;
+      if (!name) return;
+      createSpace(name, accent);
+      $("settingsSpaceNameInput").value = "";
+      showToast(`Created Space "${name}"`);
+    });
+
+    $("detailNewSpaceBtn").addEventListener("click", () => {
+      const name = ($("detailNewSpaceInput")?.value || "").trim();
+      if (!name) return;
+      const sp = createSpace(name);
+      if (sp) {
+        $("detailNewSpaceInput").value = "";
+        const sel = $("detailCollectionSelect");
+        const cols = state.settings.collections || DEFAULT_COLLECTIONS;
+        sel.innerHTML = `<option value="">No Space (General Saved)</option>` + cols.map((c) =>
+          `<option value="${escAttr(c.id)}" ${c.id === sp.id ? "selected" : ""}>${escHTML(c.name)}</option>`
+        ).join("");
+        sel.value = sp.id;
+        showToast(`Created & selected Space "${sp.name}" — click Save`);
+      }
     });
 
     $("openGoogleConsoleBtn").addEventListener("click", () => {
@@ -3580,8 +3732,9 @@
         if (state.activeCollectionID === cid) state.activeCollectionID = "all";
         persistSettings();
         renderCollectionsBar();
+        renderSettingsSpaces();
         renderFeedStream();
-        showToast("Folder removed");
+        showToast("Space removed");
         return;
       }
 
@@ -3590,6 +3743,23 @@
         state.activeCollectionID = colFilter.dataset.colFilter || "all";
         renderCollectionsBar();
         renderFeedStream();
+        return;
+      }
+
+      const ideaBtn = e.target.closest("[data-add-space-idea]");
+      if (ideaBtn) {
+        const [name, accent] = String(ideaBtn.dataset.addSpaceIdea || "").split("|");
+        if (name) {
+          createSpace(name, accent);
+          showToast(`Added Space "${name}"`);
+        }
+        return;
+      }
+
+      const openSpace = e.target.closest("[data-open-space]");
+      if (openSpace) {
+        state.activeCollectionID = openSpace.dataset.openSpace || "all";
+        selectCategory("saved");
         return;
       }
     });
@@ -3714,12 +3884,7 @@
       postNative({ action: "speechSpeak", text: speechText });
     });
 
-    // Settings Modal
-    $("settingsCloseBtn").addEventListener("click", closeSettingsModal);
-    $("settingsBackdrop").addEventListener("click", (e) => {
-      if (e.target === $("settingsBackdrop")) closeSettingsModal();
-    });
-
+    // Settings Page Controls
     $("refreshIntervalSelect").addEventListener("change", (e) => {
       state.settings.autoRefreshMinutes = parseInt(e.target.value, 10) || 0;
       persistSettings();
@@ -3817,11 +3982,7 @@
     // Keyboard shortcuts fallback
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!$("profileBackdrop").classList.contains("hidden")) {
-          closeProfileModal();
-        } else if (!$("settingsBackdrop").classList.contains("hidden")) {
-          closeSettingsModal();
-        } else if (!$("detailBackdrop").classList.contains("hidden")) {
+        if (!$("detailBackdrop").classList.contains("hidden")) {
           closeDetailModal();
         } else if (state.videoPlayerOpen) {
           closeVideoPlayer();

@@ -44,7 +44,9 @@
   - **Instagram AI Filmmaking Reels Hub** (curated pages + `#hashtag` explore + embedded native WebKit stage)
   - **Ad-Free In-App Browser & Clean Focus Reader** (WebKit `WKContentRuleList` ad-blocker)
   - **macOS Menu Bar Quick-Scoop** + **GPU-Lightweight Interactive Mouse-Reactive Background**
-- **Adaptive Liquid Glass Typography:** Bundled offline **Google Sans Flex** body typography + minimal **Geist** headings, 3D colored category vector icons, and fluid responsive layouts down to split-screen `760px` width.
+- **Dedicated Full-Page Settings, Profile & Spaces Hub (`⌘,`):** Manage your Google Cloud Sync profile, create and organize custom **Spaces** (with one-click **Suggested Space Ideas** and inline `+ New Space` inside any story inspector), switch Light/Dark/Auto themes & live 3D Dock icons, preview Kokoro-82M voices (`▶ Test Voice`), customize live RSS wires, and install in-app updates.
+- **Ultra-Low Idle CPU, RAM & Battery Architecture:** Automatically pauses ambient canvas animation, `NSVisualEffectView` blur work, and off-screen DOM bitmaps whenever Scoop.ai is unfocused, minimized, or idle — keeping background CPU near `0%` so it runs all day like butter.
+- **Adaptive Liquid Glass Typography:** Bundled offline **Google Sans Flex** body typography + minimal **Geist** headings, 3D colored category vector icons, high-contrast solid bold Spotlight cards, and fluid responsive layouts down to split-screen `760px` width.
 
 ---
 

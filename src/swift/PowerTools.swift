@@ -402,6 +402,33 @@ struct SpeechStatusPayload: Codable, Sendable {
     let currentURL: String?
 }
 
+private final class ProcessRegistry: @unchecked Sendable {
+    private let lock = NSLock()
+    private var procs: [Process] = []
+
+    func add(_ proc: Process) {
+        lock.lock()
+        procs.append(proc)
+        lock.unlock()
+    }
+
+    func remove(_ proc: Process) {
+        lock.lock()
+        procs.removeAll { $0 === proc }
+        lock.unlock()
+    }
+
+    func terminateAll() {
+        lock.lock()
+        let toKill = procs
+        procs.removeAll()
+        lock.unlock()
+        for proc in toKill where proc.isRunning {
+            proc.terminate()
+        }
+    }
+}
+
 @MainActor
 final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     private let synth = AVSpeechSynthesizer()
@@ -410,9 +437,9 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     private var queue: [SpeechSegment] = []
     private var currentIndex: Int = 0
-    private var activeProvider: String = "apple"
-    private var activeVoiceID: String = "auto"
-    private var activeVoiceName: String = "Siri Neural"
+    private var activeProvider: String = "kokoro"
+    private var activeVoiceID: String = "female"
+    private var activeVoiceName: String = "Bella · Built-in Neural"
     private var activeRate: Double = 1.0
     private var activeElevenKey: String = ""
     private var activeGeminiKey: String = ""
@@ -452,7 +479,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         VoiceOption(id: "male", name: "Michael · Male", provider: "kokoro", subtitle: "Built-in Kokoro-82M Neural Human Voice · Offline", qualityTier: 3)
     ]
 
-    private var activeProcess: Process?
+    private let procRegistry = ProcessRegistry()
     private var prefetchCache: [Int: URL] = [:]
     private var prefetchInFlight: Set<Int> = []
 
@@ -649,10 +676,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     private func stopEnginesOnly() {
         isLoadingAudio = false
-        if let proc = activeProcess, proc.isRunning {
-            proc.terminate()
-        }
-        activeProcess = nil
+        procRegistry.terminateAll()
         if synth.isSpeaking || synth.isPaused {
             synth.stopSpeaking(at: .immediate)
         }
@@ -714,32 +738,38 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         return (1, "Bella · Built-in Neural")
     }
 
-    private func synthesizeKokoroWAV(text: String, sid: Int, speed: Double, outURL: URL, paths: (bin: URL, lib: URL, model: URL, voices: URL, tokens: URL, dataDir: URL)) async -> Bool {
-        await Task.detached(priority: .userInitiated) {
+    private func synthesizeKokoroWAV(text: String, sid: Int, speed: Double, threads: Int, outURL: URL, paths: (bin: URL, lib: URL, model: URL, voices: URL, tokens: URL, dataDir: URL)) async -> Bool {
+        let registry = procRegistry
+        return await Task.detached(priority: threads >= 4 ? .userInitiated : .utility) {
             let proc = Process()
             proc.executableURL = paths.bin
             var env = ProcessInfo.processInfo.environment
             env["DYLD_LIBRARY_PATH"] = paths.lib.path
             proc.environment = env
-            let clampedSpeed = String(format: "%.2f", min(max(speed, 0.80), 1.35))
+            let clampedSpeed = min(max(speed, 0.80), 1.35)
+            // sherpa-onnx Kokoro uses --kokoro-length-scale (larger = slower, smaller = faster)
+            let lengthScale = String(format: "%.2f", 1.0 / clampedSpeed)
             proc.arguments = [
                 "--kokoro-model=\(paths.model.path)",
                 "--kokoro-voices=\(paths.voices.path)",
                 "--kokoro-tokens=\(paths.tokens.path)",
                 "--kokoro-data-dir=\(paths.dataDir.path)",
                 "--sid=\(sid)",
-                "--kokoro-speed=\(clampedSpeed)",
-                "--num-threads=4",
+                "--kokoro-length-scale=\(lengthScale)",
+                "--num-threads=\(threads)",
                 "--output-filename=\(outURL.path)",
                 text
             ]
-            proc.standardOutput = Pipe()
-            proc.standardError = Pipe()
+            proc.standardOutput = FileHandle.nullDevice
+            proc.standardError = FileHandle.nullDevice
             do {
+                registry.add(proc)
                 try proc.run()
                 proc.waitUntilExit()
+                registry.remove(proc)
                 return proc.terminationStatus == 0 && FileManager.default.fileExists(atPath: outURL.path)
             } catch {
+                registry.remove(proc)
                 return false
             }
         }.value
@@ -753,7 +783,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         let outURL = URL(fileURLWithPath: "/tmp/scoop_kokoro_\(token)_\(index).wav")
         Task { [weak self] in
             guard let self else { return }
-            let ok = await self.synthesizeKokoroWAV(text: nextText, sid: sid, speed: speed, outURL: outURL, paths: paths)
+            let ok = await self.synthesizeKokoroWAV(text: nextText, sid: sid, speed: speed, threads: 2, outURL: outURL, paths: paths)
             self.prefetchInFlight.remove(index)
             guard self.playbackToken == token else {
                 try? FileManager.default.removeItem(at: outURL)
@@ -801,7 +831,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
             let outURL = URL(fileURLWithPath: "/tmp/scoop_kokoro_\(token)_\(idx).wav")
             Task { [weak self] in
                 guard let self else { return }
-                let ok = await self.synthesizeKokoroWAV(text: speechText, sid: speaker.sid, speed: rate, outURL: outURL, paths: paths)
+                let ok = await self.synthesizeKokoroWAV(text: speechText, sid: speaker.sid, speed: rate, threads: 4, outURL: outURL, paths: paths)
                 guard self.playbackToken == token else {
                     try? FileManager.default.removeItem(at: outURL)
                     return

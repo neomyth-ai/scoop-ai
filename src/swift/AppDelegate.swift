@@ -47,6 +47,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     private var popupWindows: [ObjectIdentifier: NSWindow] = [:]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Cap shared URLCache RAM so WebKit & feed thumbnails stay lean in background
+        URLCache.shared = URLCache(memoryCapacity: 16 * 1024 * 1024, diskCapacity: 64 * 1024 * 1024, directory: nil)
         settings = engine.loadSettings()
         setupWindow()
         setupMenuBarQuickScoop()
@@ -71,6 +73,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         return false
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        speechReader.stop()
+        refreshTimer?.invalidate()
+        cloudSyncDebounceTimer?.invalidate()
+    }
+
+    // MARK: - Window Power-Saving Lifecycle (0% Background GPU/CPU Drain!)
+
+    func windowDidBecomeKey(_ notification: Notification) {
+        pushWindowActiveState(true)
+    }
+
+    func windowDidResignKey(_ notification: Notification) {
+        pushWindowActiveState(false)
+    }
+
+    func windowDidMiniaturize(_ notification: Notification) {
+        pushWindowActiveState(false)
+    }
+
+    func windowDidDeminiaturize(_ notification: Notification) {
+        pushWindowActiveState(true)
+    }
+
+    func windowDidChangeOcclusionState(_ notification: Notification) {
+        let visible = window.occlusionState.contains(.visible) && window.isKeyWindow
+        pushWindowActiveState(visible)
+    }
+
+    private func pushWindowActiveState(_ active: Bool) {
+        evalJS("window.ScoopNative && window.ScoopNative.onWindowActive(\(active ? "true" : "false"));")
     }
 
     // MARK: - Shared Passkey Fallback Script for Embedded WKWebViews
@@ -132,11 +167,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window.setFrameAutosaveName("ScoopAIMainWindow")
         window.tabbingMode = .disallowed
 
-        // Root native vibrancy layer for true macOS Liquid Glass backdrop
+        // Root native vibrancy layer — followsWindowActiveState eliminates WindowServer blur drain in background!
         visualEffectView = NSVisualEffectView(frame: window.contentView!.bounds)
         visualEffectView.autoresizingMask = [.width, .height]
         visualEffectView.blendingMode = .behindWindow
-        visualEffectView.state = .active
+        visualEffectView.state = .followsWindowActiveState
         visualEffectView.material = .underWindowBackground
 
         // 1. Main Scoop.AI Bento UI WebView

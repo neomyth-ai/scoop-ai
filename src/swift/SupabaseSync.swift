@@ -40,10 +40,10 @@ struct SupabaseTokens: Codable, Sendable {
 }
 
 final class SupabaseCloudSync: @unchecked Sendable {
-    // Embed your public Supabase Project URL & Public Anon Key here for zero-config 1-click Google SSO for ALL GitHub users!
-    // (Supabase Anon Key is safely public when Row Level Security is enabled via docs/supabase_schema.sql)
-    static let embeddedProjectURL: String = ""
-    static let embeddedAnonKey: String = ""
+    // Embedded public Supabase Project URL & Public Anon Key for zero-config 1-click Google SSO for all Scoop.ai users
+    // (Protected by Postgres Row Level Security: auth.uid() = user_id)
+    static let embeddedProjectURL: String = "https://kzesypyxwlnhcspvqimh.supabase.co"
+    static let embeddedAnonKey: String = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZXN5cHl4d2xuaGNzcHZxaW1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDkyMDgsImV4cCI6MjExMjMyNTIwOH0.6lo6rPeOucWr_FQVTaSaGS0h1Xwc8KA_zBhpo2uAZuo"
 
     private let keychainService = "ai.neomyth.scoop.supabase.sso"
     private let keychainAccount = "session_v1"

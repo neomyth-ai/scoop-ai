@@ -225,6 +225,19 @@
           <span class="nav-label">Prompt Vault</span>
           <span class="nav-count" id="count-vault">4</span>
         </button>
+
+        <button class="nav-item" data-cat="settings" data-accent="dark" title="Settings, Profile &amp; Customizations (⌘,)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icSet" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#94A3B8"/><stop offset="0.55" stop-color="#475569"/><stop offset="1" stop-color="#1E293B"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSet)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <circle cx="12" cy="12" r="3" stroke="#FFFFFF" stroke-width="1.8"/>
+              <path d="M12 6.4V8M12 16V17.6M6.4 12H8M16 12H17.6M8.1 8.1L9.2 9.2M14.8 14.8L15.9 15.9M15.9 8.1L14.8 9.2M9.2 14.8L8.1 15.9" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
       </nav>
 
       <!-- Pinned Sidebar Footer: Theme + Wires Health + Google Profile -->
@@ -815,6 +828,319 @@
             </div>
           </section>
 
+          <!-- ===============================================================
+               DEDICATED FULL-PAGE SETTINGS, PROFILE & CUSTOMIZATION HUB
+               =============================================================== -->
+          <section class="settings-page hidden" id="settingsPage">
+            <div class="videos-header-card glass-card">
+              <div class="videos-header-top">
+                <div>
+                  <div class="eyebrow-row" style="margin-bottom:6px;">
+                    <span class="corner-pip pip-orange"></span>
+                    <span class="eyebrow-label">ACCOUNT · CUSTOMIZATION · VOICE · SOURCES</span>
+                  </div>
+                  <h2 class="videos-hub-title">Settings &amp; <span class="pill-highlight" style="font-size:0.9em;padding:0 14px 2px;">Profile</span></h2>
+                  <p class="section-desc">Manage your creator profile, Supabase Google SSO, Light/Dark icons, built-in Kokoro-82M voices, live wires, and in-app updates.</p>
+                </div>
+                <div class="seg-control" id="settingsTabControl">
+                  <button class="seg-btn active" data-stab="profile">Profile &amp; Cloud</button>
+                  <button class="seg-btn" data-stab="spaces">Spaces</button>
+                  <button class="seg-btn" data-stab="appearance">Appearance &amp; Voice</button>
+                  <button class="seg-btn" data-stab="sources">Live Sources</button>
+                  <button class="seg-btn" data-stab="updates">Updates</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 1: PROFILE & CLOUD SYNC -->
+            <div class="settings-panel" id="settingsTab-profile">
+              <div class="settings-page-grid">
+                <div class="glass-card settings-card">
+                  <div class="profile-hero-card" style="margin-bottom:16px;">
+                    <div class="profile-hero-left">
+                      <div class="profile-avatar-lg" id="profileAvatarLg">C</div>
+                      <div>
+                        <div class="profile-hero-name" id="profileHeroName">Creator</div>
+                        <div class="profile-hero-email" id="profileHeroEmail">Local Mac Profile · Sign in to sync across Macs</div>
+                        <div class="profile-sync-badge" id="profileSyncBadge">Local Only</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="profile-stats-grid" style="margin-bottom:18px;">
+                    <div class="pstat-card pstat-orange">
+                      <div class="pstat-val" id="pstatSaved">0</div>
+                      <div class="pstat-lbl">Saved in Cloud</div>
+                    </div>
+                    <div class="pstat-card pstat-violet">
+                      <div class="pstat-val" id="pstatFeeds">0</div>
+                      <div class="pstat-lbl">Custom Feeds</div>
+                    </div>
+                    <div class="pstat-card pstat-lime">
+                      <div class="pstat-val" id="pstatIG">12</div>
+                      <div class="pstat-lbl">Instagram Pages</div>
+                    </div>
+                  </div>
+
+                  <div class="settings-block-title">Creator Profile</div>
+                  <form class="profile-edit-form" id="profileEditForm">
+                    <div class="profile-field-row">
+                      <label>Display Name
+                        <input type="text" id="profileNameInput" placeholder="Your name" />
+                      </label>
+                      <label>Role / Studio
+                        <input type="text" id="profileRoleInput" placeholder="e.g. Executive Producer · NeoMyth" />
+                      </label>
+                    </div>
+                    <label>Creative Focus / Bio
+                      <input type="text" id="profileBioInput" placeholder="AI filmmaking, ComfyUI workflows, editing tools…" />
+                    </label>
+                    <div class="profile-form-footer">
+                      <button type="submit" class="btn-primary">Save Profile</button>
+                      <div class="backup-btn-group">
+                        <button type="button" class="btn-glass-sm" id="exportBackupBtn">Export JSON</button>
+                        <button type="button" class="btn-glass-sm" id="importBackupBtn">Import JSON</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="glass-card settings-card">
+                  <div class="settings-block-title">Public Google SSO &amp; Supabase Cloud Sync (Free Tier)</div>
+                  <div id="googleSignedOutPanel">
+                    <div class="google-signin-row">
+                      <button class="btn-google" id="googleSignInBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24">
+                          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                      </button>
+                      <button class="btn-glass-sm" id="openGoogleConsoleBtn" title="Open Supabase Dashboard">Supabase Dashboard ↗</button>
+                    </div>
+                    <div class="oauth-setup-box">
+                      <div class="oauth-setup-note">
+                        <strong>Zero-Setup NeoMyth Cloud Sync Active:</strong> Click <strong>Continue with Google</strong> above to sync your Saved Library, Spaces, Director Notes, Prompt Vault &amp; Watchlist across every Mac (protected by Row-Level Security).
+                      </div>
+                      <details style="margin-top:8px;">
+                        <summary class="row-sub" style="cursor:pointer;">Advanced: Self-host with your own Supabase or Google Drive credentials</summary>
+                        <div class="oauth-inputs" style="margin-top:8px;">
+                          <input type="url" id="supabaseUrlInput" placeholder="Custom Supabase Project URL (optional override)" autocomplete="off" spellcheck="false" />
+                          <input type="text" id="supabaseAnonKeyInput" placeholder="Custom Supabase Public Anon Key (optional override)" autocomplete="off" spellcheck="false" />
+                        </div>
+                        <div class="oauth-inputs" style="margin-top:8px;">
+                          <input type="text" id="googleClientIdInput" placeholder="Google OAuth Desktop Client ID (optional fallback)" autocomplete="off" spellcheck="false" />
+                          <input type="password" id="googleClientSecretInput" placeholder="Client Secret (optional)" autocomplete="off" spellcheck="false" />
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+
+                  <div id="googleSignedInPanel" class="hidden">
+                    <div class="google-connected-actions">
+                      <button class="btn-primary" id="googleSyncNowBtn">↻ Sync Cloud Now</button>
+                      <label class="autosync-toggle">
+                        <input type="checkbox" id="cloudAutoSyncCheck" checked />
+                        <span>Auto-sync saves &amp; profile</span>
+                      </label>
+                      <button class="btn-glass-sm" id="googleSignOutBtn">Sign Out</button>
+                    </div>
+                  </div>
+
+                  <div class="cloud-status-msg hidden" id="cloudStatusMsg"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 1B: CUSTOM SPACES & TOPIC FOLDERS -->
+            <div class="settings-panel hidden" id="settingsTab-spaces">
+              <div class="settings-page-grid">
+                <div class="glass-card settings-card">
+                  <div class="settings-block-title">Create a New Space</div>
+                  <p class="row-sub" style="margin-bottom:14px;">Organize saved stories, repos, skills, and director notes into dedicated project or topic Spaces — synced across all your Macs.</p>
+                  <form class="space-create-form" id="settingsSpaceForm">
+                    <input type="text" id="settingsSpaceNameInput" placeholder="Space name (e.g. Paritala Ravi EP05, ComfyUI R&D)…" required autocomplete="off" />
+                    <select class="glass-select" id="settingsSpaceAccentSelect">
+                      <option value="orange">Tangerine</option>
+                      <option value="violet">Electric Violet</option>
+                      <option value="lime">Acid Lime</option>
+                      <option value="obsidian">Obsidian</option>
+                    </select>
+                    <button type="submit" class="btn-primary">+ Create Space</button>
+                  </form>
+
+                  <div class="settings-divider"></div>
+                  <div class="settings-block-title">Suggested Space Ideas (1-Click Add)</div>
+                  <div class="space-ideas-wrap" id="spaceIdeasWrap">
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Show Bible &amp; Moodboards|orange">+ Show Bible &amp; Moodboards</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="ComfyUI Workflows|violet">+ ComfyUI Workflows</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Camera &amp; Lighting Refs|orange">+ Camera &amp; Lighting Refs</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Lip-Sync &amp; Voice Tech|lime">+ Lip-Sync &amp; Voice Tech</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Short Film Inspo|violet">+ Short Film Inspo</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Post &amp; Color Grading|obsidian">+ Post &amp; Color Grading</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Agent Skills &amp; MCP|lime">+ Agent Skills &amp; MCP</button>
+                    <button type="button" class="space-idea-pill" data-add-space-idea="Sound Design &amp; Foley|obsidian">+ Sound Design &amp; Foley</button>
+                  </div>
+                </div>
+
+                <div class="glass-card settings-card">
+                  <div class="settings-block-title">Your Active Spaces</div>
+                  <p class="row-sub" style="margin-bottom:12px;">Click any Space to open its saved drops immediately, or remove spaces you no longer need.</p>
+                  <div class="settings-spaces-list" id="settingsSpacesList"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 2: APPEARANCE, CUSTOMIZATION & BUILT-IN HUMAN VOICE -->
+            <div class="settings-panel hidden" id="settingsTab-appearance">
+              <div class="settings-page-grid">
+                <div class="glass-card settings-card">
+                  <div class="settings-block-title">Appearance &amp; Dynamic macOS App Icon</div>
+                  <p class="row-sub" style="margin-bottom:14px;">Switching theme updates both the Liquid Glass workspace and your live macOS Dock icon automatically.</p>
+                  <div class="theme-preview-grid" id="settingsThemeGrid">
+                    <button type="button" class="theme-preview-card" data-theme-pick="auto">
+                      <div class="theme-icon-pair">
+                        <img src="icon_light.png" alt="Light Icon" />
+                        <img src="icon_dark.png" alt="Dark Icon" />
+                      </div>
+                      <div class="row-label">Auto (macOS)</div>
+                      <div class="row-sub">Follows system</div>
+                    </button>
+                    <button type="button" class="theme-preview-card" data-theme-pick="light">
+                      <img class="theme-icon-single" src="icon_light.png" alt="Light Icon" />
+                      <div class="row-label">Light Mode</div>
+                      <div class="row-sub">Porcelain 3D Icon</div>
+                    </button>
+                    <button type="button" class="theme-preview-card" data-theme-pick="dark">
+                      <img class="theme-icon-single" src="icon_dark.png" alt="Dark Icon" />
+                      <div class="row-label">Dark Mode</div>
+                      <div class="row-sub">Obsidian 3D Icon</div>
+                    </button>
+                  </div>
+
+                  <div class="settings-divider"></div>
+                  <div class="settings-row" style="margin-bottom:12px;">
+                    <div>
+                      <div class="row-label">Interactive Mouse-Reactive Background</div>
+                      <div class="row-sub">Auto-pauses at 0% CPU when idle or in the background to preserve battery.</div>
+                    </div>
+                    <label class="autosync-toggle">
+                      <input type="checkbox" id="interactiveBgCheck" checked />
+                      <span>Enabled</span>
+                    </label>
+                  </div>
+                  <div class="settings-row" style="margin-bottom:12px;">
+                    <div>
+                      <div class="row-label">Auto-Refresh Interval</div>
+                      <div class="row-sub">Keep live feeds fresh quietly in the background.</div>
+                    </div>
+                    <select class="glass-select" id="refreshIntervalSelect">
+                      <option value="5">Every 5 min</option>
+                      <option value="15">Every 15 min</option>
+                      <option value="30">Every 30 min</option>
+                      <option value="60">Every 60 min</option>
+                      <option value="0">Manual only</option>
+                    </select>
+                  </div>
+                  <div class="settings-row">
+                    <div>
+                      <div class="row-label">Watchlist macOS Notifications</div>
+                      <div class="row-sub">Native alert banner when new drops match your pinned Watchlist keywords.</div>
+                    </div>
+                    <label class="autosync-toggle">
+                      <input type="checkbox" id="notificationsCheck" checked />
+                      <span>Enabled</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="glass-card settings-card">
+                  <div class="settings-block-title">Built-In Offline Human Voice (Kokoro-82M Neural)</div>
+                  <p class="row-sub" style="margin-bottom:14px;">100% on-device realistic human voices bundled inside Scoop.ai — zero external API required.</p>
+                  <div class="voice-card-grid" id="settingsVoiceGrid">
+                    <button type="button" class="voice-choice-card active" data-settings-voice="female">
+                      <span class="voice-badge-pill">FEMALE</span>
+                      <div class="row-label">Bella · Natural Human</div>
+                      <div class="row-sub">Warm studio anchor · Kokoro-82M</div>
+                    </button>
+                    <button type="button" class="voice-choice-card" data-settings-voice="male">
+                      <span class="voice-badge-pill is-male">MALE</span>
+                      <div class="row-label">Michael · Natural Human</div>
+                      <div class="row-sub">Crisp cinema narrator · Kokoro-82M</div>
+                    </button>
+                  </div>
+                  <div class="settings-row" style="margin:14px 0;">
+                    <div>
+                      <div class="row-label">Verify Built-In Human Voice</div>
+                      <div class="row-sub" id="settingsVoiceStatus">Kokoro-82M Neural ready offline (Bella &amp; Michael).</div>
+                    </div>
+                    <button type="button" class="btn-primary" id="settingsTestVoiceBtn" style="height:34px;padding:0 15px;font-size:12px;">▶ Test Voice</button>
+                  </div>
+
+                  <div class="settings-divider"></div>
+                  <div class="settings-block-title">Optional Cloud AI Keys (Local Mac Only)</div>
+                  <div class="settings-row" style="margin-bottom:12px;">
+                    <div style="flex:1;">
+                      <div class="row-label">Gemini API Key</div>
+                      <div class="row-sub">Optional: upgrades Morning Brief &amp; Voice Q&amp;A to Gemini 2.5 Flash.</div>
+                    </div>
+                    <input type="password" class="glass-input-sm" id="geminiKeyInput" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+                  </div>
+                  <div class="settings-row">
+                    <div style="flex:1;">
+                      <div class="row-label">ElevenLabs API Key</div>
+                      <div class="row-sub">Optional: unlocks ElevenLabs Flash v2.5 cloud voices.</div>
+                    </div>
+                    <input type="password" class="glass-input-sm" id="elevenLabsKeyInput" placeholder="sk_…" autocomplete="off" spellcheck="false" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 3: LIVE SOURCES & CUSTOM FEEDS -->
+            <div class="settings-panel hidden" id="settingsTab-sources">
+              <div class="glass-card settings-card" style="margin-bottom:16px;">
+                <div class="settings-block-title">Add Custom RSS / Atom Feed</div>
+                <form class="custom-feed-form" id="customFeedForm">
+                  <input type="text" id="customFeedName" placeholder="Source Name (e.g. Runway Blog)" required />
+                  <input type="url" id="customFeedURL" placeholder="https://example.com/feed.xml" required />
+                  <select class="glass-select" id="customFeedCat">
+                    <option value="filmmaking">AI Filmmaking</option>
+                    <option value="repos">GitHub Repos</option>
+                    <option value="skills">Agent Skills</option>
+                    <option value="tools">Editing Tools</option>
+                    <option value="models">Models &amp; Papers</option>
+                  </select>
+                  <button type="submit" class="btn-primary">Add Feed</button>
+                </form>
+                <div class="custom-sources-list" id="customSourcesList"></div>
+              </div>
+
+              <div class="glass-card settings-card">
+                <div class="settings-block-title">Live Built-In Wires Health</div>
+                <div class="sources-health-grid" id="sourcesHealthGrid"></div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 4: SOFTWARE UPDATES & ABOUT -->
+            <div class="settings-panel hidden" id="settingsTab-updates">
+              <div class="glass-card settings-card">
+                <div class="settings-row">
+                  <div>
+                    <div class="row-label">Scoop.ai v2.4.0 · Created by NeoMyth</div>
+                    <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates download and install automatically inside the app.</div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" class="btn-glass-sm" id="settingsCheckUpdateBtn">Check for Updates</button>
+                    <button type="button" class="btn-primary hidden" id="settingsInstallUpdateBtn" style="height:32px;padding:0 14px;font-size:12px;">Update &amp; Relaunch</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- FOOTER -->
           <footer class="app-footer">
             <div class="footer-left">
@@ -854,13 +1180,17 @@
         </div>
       </div>
 
-      <!-- Project Collection & Director Note Editor -->
+      <!-- Project Space & Director Note Editor -->
       <div class="detail-project-box" id="detailProjectBox">
-        <div class="clone-label">PROJECT COLLECTION &amp; DIRECTOR NOTE (CLOUD-SYNCED)</div>
+        <div class="clone-label">SAVE TO SPACE &amp; DIRECTOR NOTE (CLOUD-SYNCED)</div>
         <div class="detail-project-row">
           <select class="glass-select" id="detailCollectionSelect"></select>
           <input type="text" id="detailNoteInput" placeholder="Add a 1-line Director Note (e.g. Test for EP05 fire VFX)…" />
-          <button type="button" class="btn-glass-sm" id="detailSaveNoteBtn">Save Note</button>
+          <button type="button" class="btn-glass-sm" id="detailSaveNoteBtn">Save</button>
+        </div>
+        <div class="detail-inline-space-row">
+          <input type="text" id="detailNewSpaceInput" placeholder="Or create a new Space right here (e.g. Lighting Refs)…" autocomplete="off" />
+          <button type="button" class="btn-glass-sm" id="detailNewSpaceBtn">+ New Space</button>
         </div>
       </div>
 
@@ -884,218 +1214,6 @@
         <button class="btn-glass-lg" id="detailListenBtn">Listen</button>
         <button class="btn-glass-lg" id="detailCopyLinkBtn">Copy Link</button>
         <button class="btn-glass-lg" id="detailBookmarkBtn">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIQUID GLASS SETTINGS & LIVE SOURCES MODAL -->
-  <div class="modal-backdrop hidden" id="settingsBackdrop" role="dialog" aria-modal="true">
-    <div class="settings-modal glass-modal" id="settingsModal">
-      <div class="modal-top-bar">
-        <div>
-          <div class="eyebrow-label">SCOOP.AI CONTROL CENTER</div>
-          <h2 class="settings-title">Live Sources & Preferences</h2>
-        </div>
-        <button class="icon-glass-btn modal-close-btn" id="settingsCloseBtn" aria-label="Close">×</button>
-      </div>
-
-      <div class="settings-body">
-        <div class="settings-block">
-          <div class="settings-block-title">Appearance, Alerts &amp; AI Morning Brief</div>
-          <div class="settings-row" style="margin-bottom:12px;">
-            <div>
-              <div class="row-label">Auto-Refresh Interval</div>
-              <div class="row-sub">Keep AI filmmaking news, repos, and skills fresh automatically.</div>
-            </div>
-            <select class="glass-select" id="refreshIntervalSelect">
-              <option value="5">Every 5 min</option>
-              <option value="15">Every 15 min</option>
-              <option value="30">Every 30 min</option>
-              <option value="60">Every 60 min</option>
-              <option value="0">Manual only</option>
-            </select>
-          </div>
-          <div class="settings-row" style="margin-bottom:12px;">
-            <div>
-              <div class="row-label">Watchlist macOS Notifications</div>
-              <div class="row-sub">Notify natively when new drops match your Watchlist Radar keywords.</div>
-            </div>
-            <label class="autosync-toggle">
-              <input type="checkbox" id="notificationsCheck" checked />
-              <span>Enabled</span>
-            </label>
-          </div>
-          <div class="settings-row" style="margin-bottom:12px;">
-            <div>
-              <div class="row-label">Interactive Mouse-Reactive Background</div>
-              <div class="row-sub">GPU-lightweight luminous cinema constellation &amp; liquid refraction waves that react to your cursor.</div>
-            </div>
-            <label class="autosync-toggle">
-              <input type="checkbox" id="interactiveBgCheck" checked />
-              <span>Enabled</span>
-            </label>
-          </div>
-          <div class="settings-row" style="margin-bottom:12px;">
-            <div style="flex:1;">
-              <div class="row-label">Gemini API Key (Optional · AI Brief + Gemini Neural Voice)</div>
-              <div class="row-sub">Unlocks Gemini 2.5 Flash executive briefs, Voice Q&amp;A, and studio Gemini 2.5 Neural human voices.</div>
-            </div>
-            <input type="password" class="glass-input-sm" id="geminiKeyInput" placeholder="AIza…" autocomplete="off" spellcheck="false" />
-          </div>
-          <div class="settings-row">
-            <div style="flex:1;">
-              <div class="row-label">ElevenLabs API Key (Optional · Studio Human Voice)</div>
-              <div class="row-sub">Unlocks ElevenLabs Flash v2.5 ultra-realistic studio voices (Aria, Roger, Sarah, George, Brian).</div>
-            </div>
-            <input type="password" class="glass-input-sm" id="elevenLabsKeyInput" placeholder="sk_…" autocomplete="off" spellcheck="false" />
-          </div>
-        </div>
-
-        <div class="settings-block">
-          <div class="settings-block-title">Software Updates (In-App · GitHub Releases)</div>
-          <div class="settings-row">
-            <div>
-              <div class="row-label">Scoop.ai v2.3.0 · Automatic In-App Updates</div>
-              <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates install in 1 click without redownloading a DMG.</div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" class="btn-glass-sm" id="settingsCheckUpdateBtn">Check Now</button>
-              <button type="button" class="btn-primary hidden" id="settingsInstallUpdateBtn" style="height:30px;padding:0 12px;font-size:11.5px;">Install Update</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="settings-block">
-          <div class="settings-block-title">Add Custom RSS / Atom Feed</div>
-          <form class="custom-feed-form" id="customFeedForm">
-            <input type="text" id="customFeedName" placeholder="Source Name (e.g. Runway Blog)" required />
-            <input type="url" id="customFeedURL" placeholder="https://example.com/feed.xml" required />
-            <select class="glass-select" id="customFeedCat">
-              <option value="filmmaking">AI Filmmaking</option>
-              <option value="repos">GitHub Repos</option>
-              <option value="skills">Agent Skills</option>
-              <option value="tools">Editing Tools</option>
-              <option value="models">Models & Papers</option>
-            </select>
-            <button type="submit" class="btn-primary">Add Feed</button>
-          </form>
-          <div class="custom-sources-list" id="customSourcesList"></div>
-        </div>
-
-        <div class="settings-block">
-          <div class="settings-block-title">Live Built-In Wires Health</div>
-          <div class="sources-health-grid" id="sourcesHealthGrid"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIQUID GLASS PROFILE & GOOGLE CLOUD SYNC MODAL -->
-  <div class="modal-backdrop hidden" id="profileBackdrop" role="dialog" aria-modal="true">
-    <div class="profile-modal glass-modal" id="profileModal">
-      <div class="modal-top-bar">
-        <div>
-          <div class="eyebrow-label">ACCOUNT · CLOUD LIBRARY · SYNC</div>
-          <h2 class="settings-title">Profile & Google Cloud</h2>
-        </div>
-        <button class="icon-glass-btn modal-close-btn" id="profileCloseBtn" aria-label="Close">×</button>
-      </div>
-
-      <div class="profile-hero-card">
-        <div class="profile-hero-left">
-          <div class="profile-avatar-lg" id="profileAvatarLg">C</div>
-          <div>
-            <div class="profile-hero-name" id="profileHeroName">Creator</div>
-            <div class="profile-hero-email" id="profileHeroEmail">Local Mac Profile · Sign in to sync across Macs</div>
-            <div class="profile-sync-badge" id="profileSyncBadge">Local Only</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="profile-stats-grid">
-        <div class="pstat-card pstat-orange">
-          <div class="pstat-val" id="pstatSaved">0</div>
-          <div class="pstat-lbl">Saved in Cloud</div>
-        </div>
-        <div class="pstat-card pstat-violet">
-          <div class="pstat-val" id="pstatFeeds">0</div>
-          <div class="pstat-lbl">Custom Feeds</div>
-        </div>
-        <div class="pstat-card pstat-lime">
-          <div class="pstat-val" id="pstatIG">12</div>
-          <div class="pstat-lbl">Instagram Pages</div>
-        </div>
-      </div>
-
-      <div class="settings-block">
-        <div class="settings-block-title">Public Google SSO &amp; Supabase Cloud Sync (Free Tier)</div>
-        <div id="googleSignedOutPanel">
-          <div class="google-signin-row">
-            <button class="btn-google" id="googleSignInBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24">
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              </svg>
-              <span>Continue with Google</span>
-            </button>
-            <button class="btn-glass-sm" id="openGoogleConsoleBtn" title="Open Supabase Dashboard">Supabase Dashboard ↗</button>
-          </div>
-          <div class="oauth-setup-box">
-            <div class="oauth-setup-note">
-              <strong>Supabase Free Tier Cloud (50,000 MAU free · Row-Level Security):</strong> Paste your Supabase Project URL &amp; Public Anon Key once (or embed them in <code>SupabaseSync.swift</code> for zero-config public SSO across all GitHub users):
-            </div>
-            <div class="oauth-inputs">
-              <input type="url" id="supabaseUrlInput" placeholder="Supabase Project URL (https://xxxx.supabase.co)" autocomplete="off" spellcheck="false" />
-              <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Public Anon Key (eyJ…)" autocomplete="off" spellcheck="false" />
-            </div>
-            <details style="margin-top:8px;">
-              <summary class="row-sub" style="cursor:pointer;">Advanced: Direct Google Drive AppData fallback credentials</summary>
-              <div class="oauth-inputs" style="margin-top:8px;">
-                <input type="text" id="googleClientIdInput" placeholder="Google OAuth Desktop Client ID (optional fallback)" autocomplete="off" spellcheck="false" />
-                <input type="password" id="googleClientSecretInput" placeholder="Client Secret (optional)" autocomplete="off" spellcheck="false" />
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div id="googleSignedInPanel" class="hidden">
-          <div class="google-connected-actions">
-            <button class="btn-primary" id="googleSyncNowBtn">↻ Sync Cloud Now</button>
-            <label class="autosync-toggle">
-              <input type="checkbox" id="cloudAutoSyncCheck" checked />
-              <span>Auto-sync saves & profile</span>
-            </label>
-            <button class="btn-glass-sm" id="googleSignOutBtn">Sign Out</button>
-          </div>
-        </div>
-
-        <div class="cloud-status-msg hidden" id="cloudStatusMsg"></div>
-      </div>
-
-      <div class="settings-block">
-        <div class="settings-block-title">Creator Profile</div>
-        <form class="profile-edit-form" id="profileEditForm">
-          <div class="profile-field-row">
-            <label>Display Name
-              <input type="text" id="profileNameInput" placeholder="Your name" />
-            </label>
-            <label>Role / Studio
-              <input type="text" id="profileRoleInput" placeholder="e.g. Executive Producer · NeoMyth" />
-            </label>
-          </div>
-          <label>Creative Focus / Bio
-            <input type="text" id="profileBioInput" placeholder="AI filmmaking, ComfyUI workflows, editing tools…" />
-          </label>
-          <div class="profile-form-footer">
-            <button type="submit" class="btn-primary">Save Profile</button>
-            <div class="backup-btn-group">
-              <button type="button" class="btn-glass-sm" id="exportBackupBtn">Export JSON</button>
-              <button type="button" class="btn-glass-sm" id="importBackupBtn">Import JSON</button>
-            </div>
-          </div>
-        </form>
       </div>
     </div>
   </div>

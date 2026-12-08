@@ -5705,7 +5705,7 @@ html[data-theme="dark"] .disclosure-icon.icon-lime {
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
 }
 
-/* Single-Line Personal Greeting Hero (Never Wraps to 2 Lines!) */
+/* Single-Line Personal Greeting Hero (Never Wraps, Zero Hover Clipping!) */
 .hero-title.hero-single-line {
   display: flex !important;
   align-items: center;
@@ -5713,14 +5713,16 @@ html[data-theme="dark"] .disclosure-icon.icon-lime {
   gap: 10px;
   white-space: nowrap;
   font-size: clamp(20px, 2.35vw, 34px) !important;
-  line-height: 1.12 !important;
+  line-height: 1.18 !important;
   max-width: 100%;
-  overflow: hidden;
+  overflow: visible !important;
+  padding: 6px 2px;
 }
 
 .hero-title.hero-single-line #homeGreeting {
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .hero-dash {
@@ -5915,5 +5917,295 @@ html[data-theme="dark"] .disclosure-icon.icon-lime {
   }
   .index-row > span.index-sub {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   v2.4 DEDICATED SETTINGS & PROFILE PAGE + DEEP CPU / GPU / BATTERY SAVINGS
+   ========================================================================== */
+
+/* Remove expensive per-card GPU backdrop-filter readbacks on scrollable content cards */
+.glass-card,
+.feed-container.view-index {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(160deg, var(--surface-card-hover) 0%, var(--surface-card) 100%);
+}
+
+/* Keep crisp, lighter blur ONLY on floating chrome */
+.sidebar.glass-surface,
+.topbar,
+.assistant-fab,
+.glass-modal {
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+}
+
+/* Freeze ALL infinite animations at 0% CPU when Scoop.ai is unfocused / in background */
+html.window-inactive *,
+html.window-inactive *::before,
+html.window-inactive *::after {
+  animation-play-state: paused !important;
+}
+
+/* Dedicated Full-Page Settings & Profile Hub */
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.settings-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.settings-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-xl);
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 16px 0;
+}
+
+.theme-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-preview-card {
+  padding: 14px 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--pill-bg);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.22s var(--spring), border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-preview-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--surface-card-hover);
+}
+
+.theme-preview-card.active {
+  border-color: var(--orange);
+  background: rgba(250, 104, 30, 0.10);
+  box-shadow: 0 8px 22px rgba(250, 104, 30, 0.16);
+}
+
+.theme-icon-single {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  object-fit: contain;
+  display: block;
+}
+
+.theme-icon-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+}
+
+.theme-icon-pair img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.theme-icon-pair img:last-child {
+  margin-left: -12px;
+}
+
+.voice-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.voice-choice-card {
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--pill-bg);
+  color: var(--ink-primary);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.22s var(--spring), border-color 0.2s ease, background 0.2s ease;
+}
+
+.voice-choice-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.voice-choice-card.active {
+  border-color: var(--orange);
+  background: rgba(250, 104, 30, 0.11);
+  box-shadow: 0 8px 20px rgba(250, 104, 30, 0.15);
+}
+
+.voice-badge-pill {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 104, 30, 0.18);
+  color: var(--orange);
+  margin-bottom: 3px;
+}
+
+.voice-badge-pill.is-male {
+  background: rgba(141, 111, 247, 0.18);
+  color: var(--violet);
+}
+
+@media (max-width: 720px) {
+  .theme-preview-grid,
+  .voice-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Spaces Manager & Inline Create Space */
+.space-create-form {
+  display: grid;
+  grid-template-columns: 1fr 130px auto;
+  gap: 8px;
+}
+
+.space-create-form input,
+.detail-inline-space-row input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+}
+
+.space-create-form input:focus,
+.detail-inline-space-row input:focus {
+  border-color: var(--orange);
+}
+
+.detail-inline-space-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.detail-inline-space-row input {
+  flex: 1;
+  height: 32px;
+  font-size: 12px;
+}
+
+.space-ideas-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.space-idea-pill {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--pill-bg);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), border-color 0.18s ease, background 0.18s ease;
+}
+
+.space-idea-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--orange);
+  background: rgba(250, 104, 30, 0.12);
+}
+
+.settings-spaces-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-space-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.settings-space-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+  flex: 1;
+}
+
+.settings-space-name {
+  font-weight: 680;
+  font-size: 13px;
+}
+
+/* Solid Bold Opaque Spotlight Cards (Zero Muddy Opacity Behind Text!) */
+.notch-card.theme-orange {
+  background: linear-gradient(145deg, #FF7A30 0%, #FA681E 62%, #E0500D 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.notch-card.theme-violet {
+  background: linear-gradient(145deg, #9B7FFF 0%, #8362F7 62%, #6B49E8 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.notch-card.theme-lime {
+  background: linear-gradient(145deg, #D1FD57 0%, #C2F542 62%, #ACE622 100%) !important;
+  color: #11130C !important;
+}
+
+.notch-card .notch-title {
+  font-size: clamp(19px, 1.75vw, 23px) !important;
+  font-weight: 680 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.028em !important;
+  margin-top: 10px !important;
+}
+
+@media (max-width: 780px) {
+  .space-create-form {
+    grid-template-columns: 1fr;
   }
 }

@@ -19,5 +19,8 @@ src/tts/
 # Temporary / Generated Build Artifacts
 src/AppIconPreview.png
 src/dmg_bg.png
+# Local Raw Brand Assets & Credentials (NEVER commit)
+Assets/
+*client_secret*.json
 .env
 *.local
