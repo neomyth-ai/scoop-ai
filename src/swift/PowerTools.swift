@@ -151,28 +151,48 @@ final class PowerToolsEngine: @unchecked Sendable {
     private func buildInstantSmartBrief(items: [FeedItem], videos: [YouTubeVideo], keywords: [String]) -> MorningBriefPayload {
         var bullets: [MorningBriefBullet] = []
 
+        func biteSizeDetail(_ raw: String, fallback: String) -> String {
+            var s = raw
+                .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if s.isEmpty { return fallback }
+            // Keep just the first crisp, natural sentence (~125 chars max) — never an awkward mid-word cut!
+            if let dotRange = s.range(of: #"(?<=[a-z0-9])[\.\!\?](?=\s|$)"#, options: .regularExpression),
+               s.distance(from: s.startIndex, to: dotRange.upperBound) >= 35,
+               s.distance(from: s.startIndex, to: dotRange.upperBound) <= 145 {
+                return String(s[..<dotRange.upperBound])
+            }
+            if s.count > 135 {
+                let prefix = String(s.prefix(132))
+                if let lastSpace = prefix.lastIndex(of: " ") {
+                    return String(prefix[..<lastSpace]).trimmingCharacters(in: CharacterSet(charactersIn: " ,;:-")) + "."
+                }
+                return prefix + "."
+            }
+            return s.hasSuffix(".") || s.hasSuffix("!") || s.hasSuffix("?") ? s : s + "."
+        }
+
         if let film = items.first(where: { $0.category == .filmmaking }) {
             bullets.append(MorningBriefBullet(
                 tag: "AI CINEMA",
                 headline: film.title,
-                detail: "\(film.sourceName) — \(String(film.summary.prefix(145)))",
+                detail: biteSizeDetail(film.summary, fallback: "Fresh filmmaking story out of \(film.sourceName) worth a quick look before your next shoot."),
                 url: film.url
             ))
         }
         if let repo = items.first(where: { $0.category == .repos }) {
-            let stars = repo.metrics.stars.map { "★ \($0) · " } ?? ""
             bullets.append(MorningBriefBullet(
-                tag: "TOP REPO",
+                tag: "CINEMA REPO",
                 headline: repo.title,
-                detail: "\(stars)\(String(repo.summary.prefix(140)))",
+                detail: biteSizeDetail(repo.summary, fallback: "Trending open-source filmmaking repository gaining traction on GitHub."),
                 url: repo.url
             ))
         }
         if let skill = items.first(where: { $0.category == .skills || $0.category == .tools }) {
             bullets.append(MorningBriefBullet(
-                tag: "SKILL & TOOL",
+                tag: "SKILL & MCP",
                 headline: skill.title,
-                detail: "\(skill.sourceName) — \(String(skill.summary.prefix(140)))",
+                detail: biteSizeDetail(skill.summary, fallback: "New filmmaking agent skill and post-production workflow tool from \(skill.sourceName)."),
                 url: skill.url
             ))
         }
@@ -180,15 +200,15 @@ final class PowerToolsEngine: @unchecked Sendable {
             bullets.append(MorningBriefBullet(
                 tag: "OPEN MODEL",
                 headline: model.title,
-                detail: String(model.summary.prefix(145)),
+                detail: biteSizeDetail(model.summary, fallback: "Fresh open-weight cinema model trending on Hugging Face for local video or audio pipelines."),
                 url: model.url
             ))
         }
         if let vid = videos.first {
             bullets.append(MorningBriefBullet(
-                tag: "MUST WATCH",
+                tag: "ON SCREEN",
                 headline: vid.title,
-                detail: "\(vid.channelName) · \(vid.views) views on YouTube — watch directly in Scoop.AI Cinema.",
+                detail: "\(vid.channelName) just dropped a new breakdown that's catching fire with AI filmmakers.",
                 url: vid.url
             ))
         }
@@ -201,7 +221,7 @@ final class PowerToolsEngine: @unchecked Sendable {
         return MorningBriefPayload(
             mode: "smart",
             generatedAt: Date().timeIntervalSince1970,
-            subtitle: "Synthesized from \(items.count) live drops & \(videos.count) top videos · \(kwHits) Watchlist hits (add a free Gemini key in Settings for deep AI synthesis)",
+            subtitle: "Bite-sized director's rundown from \(items.count) AI cinema drops · \(kwHits) Watchlist hits",
             bullets: bullets
         )
     }
@@ -227,10 +247,10 @@ final class PowerToolsEngine: @unchecked Sendable {
         let kwList = keywords.joined(separator: ", ")
 
         let prompt = """
-        You are LastKing, an Executive Producer briefing an AI filmmaker in 60 seconds.
-        Watchlist keywords: \(kwList)
-        From today's live drops below, output STRICT JSON array of 5 concise high-signal bullets:
-        [{"tag":"AI CINEMA|TOP REPO|SKILL & TOOL|OPEN MODEL|MUST WATCH","headline":"short crisp title","detail":"1-sentence actionable takeaway for a filmmaker","url":"exact URL from list"}]
+        You are a warm, sharp creative producer chatting with an AI film director over morning coffee.
+        Watchlist focus: \(kwList)
+        From today's AI filmmaking drops below, write a STRICT JSON array of 5 bite-sized, conversational takeaways (never robotic, no clickbait punctuation or question marks, written to sound natural when spoken aloud):
+        [{"tag":"AI CINEMA|CINEMA REPO|SKILL & MCP|OPEN MODEL|ON SCREEN","headline":"clean short takeaway title","detail":"1 short conversational sentence explaining why a filmmaker should care right now","url":"exact URL from list"}]
         Return ONLY valid JSON array, no markdown fences.
 
         LIVE DROPS:
@@ -439,7 +459,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
     private var currentIndex: Int = 0
     private var activeProvider: String = "kokoro"
     private var activeVoiceID: String = "female"
-    private var activeVoiceName: String = "Bella · Built-in Neural"
+    private var activeVoiceName: String = "Maya · Built-in Neural"
     private var activeRate: Double = 1.0
     private var activeElevenKey: String = ""
     private var activeGeminiKey: String = ""
@@ -475,8 +495,8 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
     ]
 
     static let kokoroVoices: [VoiceOption] = [
-        VoiceOption(id: "female", name: "Bella · Female", provider: "kokoro", subtitle: "Built-in Kokoro-82M Neural Human Voice · Offline", qualityTier: 3),
-        VoiceOption(id: "male", name: "Michael · Male", provider: "kokoro", subtitle: "Built-in Kokoro-82M Neural Human Voice · Offline", qualityTier: 3)
+        VoiceOption(id: "female", name: "Maya · Female", provider: "kokoro", subtitle: "Built-in Neural Human Voice · Warm Studio Producer", qualityTier: 3),
+        VoiceOption(id: "male", name: "Dev · Male", provider: "kokoro", subtitle: "Built-in Neural Human Voice · Crisp Cinema Anchor", qualityTier: 3)
     ]
 
     private let procRegistry = ProcessRegistry()
@@ -713,29 +733,64 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         if let rxURL = try? NSRegularExpression(pattern: #"https?://\S+"#) {
             s = rxURL.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "")
         }
-        s = s.replacingOccurrences(of: "★", with: " ")
+        // Remove bracketed meta tags like [NEW], [2026], (Updated)
+        if let rxBrackets = try? NSRegularExpression(pattern: #"\[[^\]]{1,28}\]"#) {
+            s = rxBrackets.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "")
+        }
+        // Turn GitHub owner/repo into natural speech ("repo by owner")
+        if let rxRepo = try? NSRegularExpression(pattern: #"\b([A-Za-z0-9_-]{2,28})/([A-Za-z0-9_.-]{2,36})\b"#) {
+            s = rxRepo.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "$2 by $1")
+        }
+        // Soften robotic punctuation chains (?!, ..., :, ;, quotes, slashes) into smooth human breath pauses
+        s = s.replacingOccurrences(of: "…", with: ", ")
+            .replacingOccurrences(of: "...", with: ", ")
+            .replacingOccurrences(of: "?!", with: ".")
+            .replacingOccurrences(of: "!?", with: ".")
+            .replacingOccurrences(of: "?", with: ".")
+            .replacingOccurrences(of: "!", with: ".")
+            .replacingOccurrences(of: ":", with: ", ")
+            .replacingOccurrences(of: ";", with: ", ")
+            .replacingOccurrences(of: "★", with: " ")
             .replacingOccurrences(of: "✦", with: " ")
             .replacingOccurrences(of: "•", with: ", ")
             .replacingOccurrences(of: "·", with: ", ")
             .replacingOccurrences(of: "—", with: ", ")
+            .replacingOccurrences(of: "–", with: ", ")
             .replacingOccurrences(of: "|", with: ", ")
+            .replacingOccurrences(of: "\"", with: "")
+            .replacingOccurrences(of: "“", with: "")
+            .replacingOccurrences(of: "”", with: "")
+            .replacingOccurrences(of: "‘", with: "'")
+            .replacingOccurrences(of: "’", with: "'")
             .replacingOccurrences(of: "#", with: "")
             .replacingOccurrences(of: "*", with: "")
+            .replacingOccurrences(of: "_", with: " ")
             .replacingOccurrences(of: "Scoop.AI", with: "Scoop A I")
             .replacingOccurrences(of: "Scoop.ai", with: "Scoop A I")
             .replacingOccurrences(of: "NeoMyth.AI", with: "NeoMyth")
             .replacingOccurrences(of: "NeoMyth.ai", with: "NeoMyth")
             .replacingOccurrences(of: "ComfyUI", with: "Comfy U I")
             .replacingOccurrences(of: "GitHub", with: "Git Hub")
+            .replacingOccurrences(of: "MCP", with: "M C P")
+            .replacingOccurrences(of: "VFX", with: "V F X")
+            .replacingOccurrences(of: "SFX", with: "sound effects")
+            .replacingOccurrences(of: "I2V", with: "image to video")
+            .replacingOccurrences(of: "T2V", with: "text to video")
+            .replacingOccurrences(of: "LoRA", with: "Lora")
+            .replacingOccurrences(of: "FPS", with: "frames per second")
+            .replacingOccurrences(of: "fps", with: "frames per second")
+        if let rxMultiPunct = try? NSRegularExpression(pattern: #"([,\.])\s*[,\.]+"#) {
+            s = rxMultiPunct.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: "$1")
+        }
         while s.contains("  ") { s = s.replacingOccurrences(of: "  ", with: " ") }
-        return String(s.trimmingCharacters(in: .whitespacesAndNewlines).prefix(3200))
+        return String(s.trimmingCharacters(in: .whitespacesAndNewlines).prefix(2600))
     }
 
     private func kokoroSpeakerID(for voiceId: String) -> (sid: Int, label: String) {
         if voiceId.lowercased() == "male" {
-            return (6, "Michael · Built-in Neural")
+            return (6, "Dev · Built-in Neural")
         }
-        return (1, "Bella · Built-in Neural")
+        return (1, "Maya · Built-in Neural")
     }
 
     private func synthesizeKokoroWAV(text: String, sid: Int, speed: Double, threads: Int, outURL: URL, paths: (bin: URL, lib: URL, model: URL, voices: URL, tokens: URL, dataDir: URL)) async -> Bool {

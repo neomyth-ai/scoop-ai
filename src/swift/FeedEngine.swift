@@ -49,6 +49,13 @@ final class FeedEngine: @unchecked Sendable {
         if decoded.itemNotes == nil { decoded.itemNotes = [:] }
         if decoded.promptVault == nil || decoded.promptVault?.isEmpty == true {
             decoded.promptVault = VaultPrompt.starterPrompts
+        } else if var existing = decoded.promptVault {
+            // Merge any newly curated v2.5 filmmaking prompts without touching user's custom prompts
+            let existingIDs = Set(existing.map { $0.id })
+            for p in VaultPrompt.starterPrompts where !existingIDs.contains(p.id) {
+                existing.append(p)
+            }
+            decoded.promptVault = existing
         }
         if decoded.watchlistKeywords == nil { decoded.watchlistKeywords = AppSettings.defaultWatchlist }
         if decoded.notificationsEnabled == nil { decoded.notificationsEnabled = true }
@@ -117,22 +124,22 @@ final class FeedEngine: @unchecked Sendable {
         }
 
         var jobs: [SourceJob] = [
-            // 1. AI Filmmaking & Video Models News
+            // 1. AI Filmmaking, Directing & Video Models News (Strict Cinema Focus)
             SourceJob(
                 id: "gnews_ai_film",
-                name: "AI Cinema Wire",
+                name: "AI Cinema Desk",
                 category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking%22+OR+%22AI+video%22+OR+Runway+OR+Kling+OR+%22Google+Veo%22+OR+Sora)+video+when:14d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking%22+OR+%22AI+video+generator%22+OR+%22Runway+Gen%22+OR+%22Kling+AI%22+OR+%22Google+Veo%22+OR+%22OpenAI+Sora%22)+when:14d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
-                id: "petapixel",
-                name: "PetaPixel",
+                id: "gnews_open_video",
+                name: "Open Video Models",
                 category: .filmmaking,
-                kind: .rss("https://petapixel.com/feed/")
+                kind: .rss("https://news.google.com/rss/search?q=(ComfyUI+OR+Seedance+OR+Higgsfield+OR+%22Luma+Ray%22+OR+HunyuanVideo+OR+Wan2+OR+LTX-Video+OR+Hailuo)+video+when:30d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "cined",
-                name: "CineD",
+                name: "CineD Cinema",
                 category: .filmmaking,
                 kind: .rss("https://www.cined.com/feed/")
             ),
@@ -143,118 +150,134 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .rss("https://www.fxguide.com/feed/")
             ),
             SourceJob(
-                id: "verge_ai",
-                name: "The Verge AI",
+                id: "petapixel",
+                name: "PetaPixel Cinema",
                 category: .filmmaking,
-                kind: .rss("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml")
+                kind: .rss("https://petapixel.com/feed/")
             ),
             SourceJob(
-                id: "gnews_open_video",
-                name: "Open Video AI Wire",
+                id: "gnews_vfx_virtual",
+                name: "Virtual Prod & VFX",
                 category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(ComfyUI+OR+Seedance+OR+Higgsfield+OR+%22Luma+Dream+Machine%22+OR+HunyuanVideo+OR+Wan2)+when:30d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22virtual+production%22+OR+%22AI+VFX%22+OR+%22AI+cinematography%22+OR+%22Gaussian+splatting%22+OR+%22Unreal+Engine+film%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
             ),
 
-            // 2. Trending & New GitHub Repos (AI Video, ComfyUI, VFX) — max 4 ORs per GitHub API rule
+            // 2. AI Filmmaking GitHub Repos (Video Models, ComfyUI, VFX, Lip-Sync, Storyboards)
             SourceJob(
                 id: "gh_video_repos",
-                name: "GitHub AI Video",
+                name: "GitHub AI Cinema",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "(comfyui OR \"video generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
+                    query: "(comfyui OR \"video-generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
                     sort: "stars",
                     perPage: 16,
-                    tagHint: "Repo"
+                    tagHint: "Cinema Repo"
                 )
             ),
             SourceJob(
                 id: "gh_fresh_repos",
-                name: "GitHub New Drops",
+                name: "GitHub Video Engines",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "video generation ai created:>\(d90)",
+                    query: "(wan2 OR ltx-video OR hunyuanvideo OR framepack OR liveportrait) pushed:>\(d60)",
                     sort: "stars",
                     perPage: 14,
-                    tagHint: "New Repo"
+                    tagHint: "Video Engine"
                 )
             ),
             SourceJob(
                 id: "gh_comfy_nodes",
-                name: "GitHub ComfyUI Nodes",
+                name: "ComfyUI Film Nodes",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "comfyui video pushed:>\(d30)",
+                    query: "comfyui (video OR cinema OR camera OR audio) pushed:>\(d30)",
                     sort: "updated",
                     perPage: 14,
                     tagHint: "ComfyUI"
                 )
             ),
-
-            // 3. New Agent Skills, MCP Servers & Workflows
             SourceJob(
-                id: "gh_agent_skills",
-                name: "GitHub Agent Skills",
+                id: "gh_vfx_3d_repos",
+                name: "GitHub VFX & Lip-Sync",
+                category: .repos,
+                kind: .githubRepos(
+                    query: "(\"lip-sync\" OR \"talking-head\" OR storyboard OR \"gaussian-splatting\") ai pushed:>\(d60)",
+                    sort: "stars",
+                    perPage: 12,
+                    tagHint: "VFX / 3D"
+                )
+            ),
+
+            // 3. AI Filmmaking Agent Skills, Cinema MCP Servers & Director Workflows
+            SourceJob(
+                id: "gh_mcp_creative",
+                name: "Cinema MCP Servers",
                 category: .skills,
                 kind: .githubRepos(
-                    query: "claude skills pushed:>\(d60)",
+                    query: "mcp (blender OR comfyui OR ffmpeg OR davinci) pushed:>\(d90)",
                     sort: "stars",
                     perPage: 16,
-                    tagHint: "Skill"
+                    tagHint: "Film MCP"
                 )
             ),
             SourceJob(
-                id: "gh_mcp_creative",
-                name: "GitHub Creative MCP",
+                id: "gh_agent_skills",
+                name: "Video & Audio MCP",
                 category: .skills,
                 kind: .githubRepos(
-                    query: "mcp-server (video OR ffmpeg OR blender OR audio) pushed:>\(d90)",
+                    query: "mcp (video OR elevenlabs OR unreal OR cinema) pushed:>\(d90)",
                     sort: "stars",
                     perPage: 14,
-                    tagHint: "MCP"
+                    tagHint: "Cinema MCP"
+                )
+            ),
+            SourceJob(
+                id: "gh_film_skills",
+                name: "Filmmaker Agent Skills",
+                category: .skills,
+                kind: .githubRepos(
+                    query: "(\"agent\" OR \"claude\") (filmmaking OR storyboard OR \"video-editing\" OR cinema) pushed:>\(d90)",
+                    sort: "stars",
+                    perPage: 12,
+                    tagHint: "Film Skill"
                 )
             ),
             SourceJob(
                 id: "gnews_skills_mcp",
-                name: "Skills & MCP Wire",
+                name: "Filmmaking MCP Wire",
                 category: .skills,
-                kind: .rss("https://news.google.com/rss/search?q=(%22Claude+skills%22+OR+%22agent+skills%22+OR+%22MCP+server%22+OR+%22Model+Context+Protocol%22)+when:14d&hl=en-US&gl=US&ceid=US:en")
-            ),
-            SourceJob(
-                id: "hn_creative_ai",
-                name: "Hacker News AI",
-                category: .skills,
-                kind: .hackerNews(query: "video AI")
+                kind: .rss("https://news.google.com/rss/search?q=(%22Blender+MCP%22+OR+%22ComfyUI+MCP%22+OR+%22ElevenLabs+MCP%22+OR+%22video+MCP%22+OR+%22filmmaking+agent%22+OR+%22AI+storyboard+agent%22)+when:45d&hl=en-US&gl=US&ceid=US:en")
             ),
 
-            // 4. Editing Tools, Audio, VFX & Post-Production
+            // 4. Editing Tools, Color Grading, Audio, Foley & Post-Production
             SourceJob(
                 id: "gnews_editing_tools",
-                name: "Post & Edit Wire",
+                name: "Post, Edit & Sound",
                 category: .tools,
-                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+ElevenLabs+OR+%22AI+video+editor%22+OR+Remotion)+when:21d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+ElevenLabs+OR+%22Topaz+Video%22+OR+Remotion+OR+%22AI+foley%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "gh_editing_tools",
-                name: "GitHub Edit & Audio",
+                name: "GitHub Post & Foley",
                 category: .tools,
                 kind: .githubRepos(
-                    query: "video editor ai pushed:>\(d30)",
+                    query: "(ffmpeg OR \"video-editor\" OR \"foley\" OR \"color-grading\") ai pushed:>\(d60)",
                     sort: "stars",
                     perPage: 14,
-                    tagHint: "Tool"
+                    tagHint: "Post Tool"
                 )
             ),
 
-            // 5. Research Papers & New Open Models
+            // 5. Open Cinema Models & Media Research Papers
             SourceJob(
                 id: "hf_daily_papers",
-                name: "HF Daily Papers",
+                name: "Cinema AI Papers",
                 category: .models,
                 kind: .hfDailyPapers
             ),
             SourceJob(
                 id: "hf_video_models",
-                name: "HF Video Models",
+                name: "HF Text-to-Video",
                 category: .models,
                 kind: .hfModels(pipelineTag: "text-to-video")
             ),
@@ -265,10 +288,10 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .hfModels(pipelineTag: "image-to-video")
             ),
             SourceJob(
-                id: "hf_blog",
-                name: "HuggingFace Blog",
+                id: "hf_audio_models",
+                name: "HF Foley & Audio AI",
                 category: .models,
-                kind: .rss("https://huggingface.co/blog/feed.xml")
+                kind: .hfModels(pipelineTag: "text-to-audio")
             )
         ]
 
@@ -321,13 +344,21 @@ final class FeedEngine: @unchecked Sendable {
             }
         }
 
+        // Always include curated Studio-Grade AI Filmmaking MCPs & Skills so the Skills tab is rich and 100% cinema-focused
+        allItems.append(contentsOf: curatedFilmmakingSkillsMCP(nowEpoch: Date().timeIntervalSince1970))
+
         // Retain previously cached items for any source that temporarily failed (e.g., GitHub 10/min rate limit)
         if let prevCache = loadCachedPayload() {
             let failedSourceNames = Set(statuses.filter { !$0.ok || $0.count == 0 }.map { $0.name })
             if !failedSourceNames.isEmpty {
-                let retained = prevCache.items.filter { failedSourceNames.contains($0.sourceName) }
+                let retained = prevCache.items.filter { failedSourceNames.contains($0.sourceName) && isCinemaRelevant(title: $0.title, summary: $0.summary, tags: $0.tags, category: $0.category) }
                 allItems.append(contentsOf: retained)
             }
+        }
+
+        // Strict AI Filmmaking Relevance Gate (eliminates generic SaaS / corporate AI / unrelated tech clutter!)
+        allItems = allItems.filter { item in
+            isCinemaRelevant(title: item.title, summary: item.summary, tags: item.tags, category: item.category)
         }
 
         // Deduplicate by normalized URL and normalized title
@@ -625,8 +656,9 @@ final class FeedEngine: @unchecked Sendable {
             let rawSummary = (w.summary ?? paper.summary ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             let combined = (title + " " + rawSummary).lowercased()
 
+            let mediaKeywords = ["video", "film", "cinema", "vfx", "diffusion", "3d", "audio", "foley", "speech", "voice", "camera", "motion", "avatar", "lipsync", "lip-sync", "render", "gaussian", "splat", "storyboard", "lighting", "relighting", "inpainting", "character", "world model"]
             let isRelevant = mediaKeywords.contains { combined.contains($0) }
-            if !isRelevant && items.count >= 6 { continue }
+            if !isRelevant { continue }
 
             var summary = XMLFeedParser.cleanHTML(rawSummary)
             if summary.count > 250 { summary = String(summary.prefix(247)) + "…" }
@@ -686,8 +718,12 @@ final class FeedEngine: @unchecked Sendable {
             let ts = XMLFeedParser.parseDate(m.lastModified ?? "")
             let likes = m.likes ?? 0
             let dls = m.downloads ?? 0
-            let label = pipelineTag == "text-to-video" ? "Text → Video" : "Image → Video"
-            let summary = "Trending \(label) model on Hugging Face with \(formatCompact(dls)) downloads and \(formatCompact(likes)) likes. Ready to test, download weights, or wire into ComfyUI."
+            let label: String
+            if pipelineTag == "text-to-video" { label = "Text → Video" }
+            else if pipelineTag == "image-to-video" { label = "Image → Video" }
+            else if pipelineTag == "text-to-audio" { label = "Text → Foley/SFX" }
+            else { label = "Cinema Model" }
+            let summary = "Trending \(label) open-weight model on Hugging Face with \(formatCompact(dls)) downloads and \(formatCompact(likes)) likes — ready for local ComfyUI or studio pipelines."
             let score = computeScore(publishedAt: ts, engagement: Double(likes) * 0.4 + 45.0, categoryBoost: 1.1)
 
             items.append(FeedItem(
@@ -810,6 +846,122 @@ final class FeedEngine: @unchecked Sendable {
             return nil
         } catch {
             return nil
+        }
+    }
+
+    // MARK: - AI Filmmaking Strict Relevance Filter & Curated Cinema Skills/MCP
+
+    private func isCinemaRelevant(title: String, summary: String, tags: [String], category: FeedCategory) -> Bool {
+        let hay = (title + " " + summary + " " + tags.joined(separator: " ")).lowercased()
+        // Always allow curated filmmaking skills/models/repos with clear cinema DNA
+        let cinemaKeywords: [String] = [
+            "film", "cinema", "video", "vfx", "camera", "lens", "lighting", "relight", "director",
+            "storyboard", "shot", "edit", "editing", "color grad", "colour grad", "lut", "davinci",
+            "premiere", "after effects", "blender", "unreal", "houdini", "nuke", "maya", "3d",
+            "gaussian", "splat", "comfyui", "veo", "kling", "runway", "sora", "seedance", "luma",
+            "hailuo", "pika", "higgsfield", "wan2", "wan 2", "ltx", "hunyuan", "cogvideo", "framepack",
+            "liveportrait", "lip-sync", "lipsync", "dubbing", "voice", "elevenlabs", "kokoro", "foley",
+            "sfx", "sound design", "audio", "music gen", "ffmpeg", "remotion", "topaz", "capcut",
+            "descript", "midjourney", "flux", "diffusion", "controlnet", "lora", "ip-adapter", "avatar",
+            "motion", "animation", "animate", "render", "shader", "virtual production", "green screen",
+            "rotoscop", "upscal", "keyframe", "screenplay", "script", "actor", "character", "cinematog",
+            "movie", "documentary", "reel", "short film", "production", "post-prod", "studio", "frame"
+        ]
+        if cinemaKeywords.contains(where: { hay.contains($0) }) {
+            return true
+        }
+        return false
+    }
+
+    private func curatedFilmmakingSkillsMCP(nowEpoch: Double) -> [FeedItem] {
+        let picks: [(title: String, summary: String, url: String, stars: Int, tags: [String], badge: String)] = [
+            (
+                "ahujasid/blender-mcp",
+                "Connect your AI agent directly to Blender 3D via Model Context Protocol to block camera rigs, sculpt studio lighting, build 3D sets, and render previs plates on demand.",
+                "https://github.com/ahujasid/blender-mcp",
+                14800,
+                ["Blender", "MCP", "3D Previs"],
+                "FILM MCP"
+            ),
+            (
+                "elevenlabs/elevenlabs-mcp",
+                "Official ElevenLabs MCP server for directed character voiceovers, voice cloning, cinema Foley SFX generation, and broadcast audio cleanup right inside your agent workflow.",
+                "https://github.com/elevenlabs/elevenlabs-mcp",
+                2600,
+                ["ElevenLabs", "Voice & SFX", "MCP"],
+                "AUDIO MCP"
+            ),
+            (
+                "Comfy-Org/ComfyUI",
+                "The industry-standard node-based AI filmmaking engine powering local Wan 2.2, LTX-Video, Flux Kontext, ControlNet, and camera-controlled cinema pipelines.",
+                "https://github.com/Comfy-Org/ComfyUI",
+                76000,
+                ["ComfyUI", "Video Nodes", "Workflow"],
+                "STUDIO CORE"
+            ),
+            (
+                "remotion-dev/remotion",
+                "Programmatic React-to-MP4 cinema motion graphics, kinetic typography, and AI agent video assembly engine for automated title cards and trailer cuts.",
+                "https://github.com/remotion-dev/remotion",
+                22500,
+                ["Remotion", "Motion GFX", "Video Agent"],
+                "FILM SKILL"
+            ),
+            (
+                "video-creator/ffmpeg-mcp",
+                "Model Context Protocol server exposing FFmpeg frame-exact 24fps cuts, LUFS loudness normalization, subtitle burn-in, and contact-sheet extraction to AI agents.",
+                "https://github.com/video-creator/ffmpeg-mcp",
+                1250,
+                ["FFmpeg", "Post-Prod", "MCP"],
+                "POST MCP"
+            ),
+            (
+                "samuelgursky/davinci-resolve-mcp",
+                "Control DaVinci Resolve timelines, media bins, color grade nodes, and XML exports directly from an AI filmmaking copilot via MCP.",
+                "https://github.com/samuelgursky/davinci-resolve-mcp",
+                940,
+                ["DaVinci", "Color Grade", "MCP"],
+                "EDIT MCP"
+            ),
+            (
+                "chongdashu/unreal-mcp",
+                "Bridge AI directors directly into Unreal Engine 5 for live virtual production cameras, CineCameraActor blocking, volumetric fog lighting, and sequencer renders.",
+                "https://github.com/chongdashu/unreal-mcp",
+                2100,
+                ["Unreal 5", "Virtual Prod", "MCP"],
+                "3D MCP"
+            ),
+            (
+                "runwayml/sdk-python",
+                "Official Runway Gen-4 video generation SDK & agent tooling for automated shot generation, camera motion control, and image-to-video studio pipelines.",
+                "https://github.com/runwayml/sdk-python",
+                1100,
+                ["Runway", "Video Gen", "SDK"],
+                "FILM SKILL"
+            )
+        ]
+
+        return picks.enumerated().map { idx, p in
+            let ts = nowEpoch - Double(idx * 1800 + 900)
+            return FeedItem(
+                id: stableID(p.url),
+                title: p.title,
+                summary: p.summary,
+                url: p.url,
+                sourceName: "Curated Cinema MCP",
+                sourceDomain: "github.com",
+                category: .skills,
+                publishedAt: ts,
+                imageURL: nil,
+                author: p.title.split(separator: "/").first.map(String.init),
+                tags: p.tags,
+                metrics: FeedMetrics(
+                    stars: p.stars,
+                    cloneURL: p.url + ".git",
+                    badge: p.badge
+                ),
+                score: computeScore(publishedAt: ts, engagement: 115.0, categoryBoost: 1.15)
+            )
         }
     }
 

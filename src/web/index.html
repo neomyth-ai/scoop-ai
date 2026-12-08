@@ -48,193 +48,109 @@
       </div>
 
       <nav class="sidebar-nav" id="categoryBar">
-        <div class="nav-group-label">OVERVIEW</div>
-        <button class="nav-item active" data-cat="home" data-accent="orange" title="Home Briefing (⌘1)">
+        <div class="nav-group-label">STUDIO DESK</div>
+        <button class="nav-item active" data-cat="home" data-accent="orange" title="Director's Call Sheet · Home (⌘1)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="icHome" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9B52"/><stop offset="0.55" stop-color="#FA681E"/><stop offset="1" stop-color="#C93B08"/></linearGradient>
-                <linearGradient id="icShine" x1="12" y1="2" x2="12" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
-              </defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icHome)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M7 11.4L12 7.2L17 11.4V16.6C17 17.15 16.55 17.6 16 17.6H13.6V14.2H10.4V17.6H8C7.45 17.6 7 17.15 7 16.6V11.4Z" fill="#FFFFFF" fill-opacity="0.96"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_home.png" alt="" />
           </span>
           <span class="nav-label">Home</span>
           <span class="nav-badge badge-live">LIVE</span>
         </button>
 
-        <button class="nav-item" data-cat="all" data-accent="dark" title="All Live Feed (⌘2)">
+        <button class="nav-item" data-cat="all" data-accent="dark" title="All AI Filmmaking Feed (⌘2)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icAll" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset="0.55" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icAll)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <rect x="6.5" y="7.5" width="11" height="2.1" rx="1.05" fill="#FFFFFF"/>
-              <rect x="6.5" y="11" width="11" height="2.1" rx="1.05" fill="#FFFFFF" fill-opacity="0.9"/>
-              <rect x="6.5" y="14.5" width="7.2" height="2.1" rx="1.05" fill="#FFFFFF" fill-opacity="0.82"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_all.png" alt="" />
           </span>
-          <span class="nav-label">All Live Feed</span>
+          <span class="nav-label">All Cinema Feed</span>
           <span class="nav-count" id="count-all">0</span>
         </button>
 
-        <div class="nav-group-label">DISCOVER</div>
-        <button class="nav-item" data-cat="filmmaking" data-accent="orange" title="AI Filmmaking (⌘3)">
+        <div class="nav-group-label">AI FILMMAKING</div>
+        <button class="nav-item" data-cat="filmmaking" data-accent="orange" title="AI Filmmaking & Directing (⌘3)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icFilm" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB168"/><stop offset="0.5" stop-color="#FA681E"/><stop offset="1" stop-color="#D94206"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icFilm)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <rect x="6.2" y="8.2" width="11.6" height="8.4" rx="2.4" fill="#FFFFFF" fill-opacity="0.95"/>
-              <path d="M10.4 10.4L14.4 12.4L10.4 14.4V10.4Z" fill="#FA681E"/>
-              <path d="M7.5 7L10.2 5.8M11.6 7L14.3 5.8M15.4 7L17.2 6.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_filmmaking.png" alt="" />
           </span>
           <span class="nav-label">AI Filmmaking</span>
           <span class="nav-count" id="count-filmmaking">0</span>
         </button>
 
-        <button class="nav-item" data-cat="repos" data-accent="violet" title="GitHub Repos (⌘4)">
+        <button class="nav-item" data-cat="repos" data-accent="violet" title="AI Cinema GitHub Repos (⌘4)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icRepo" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#B89BFF"/><stop offset="0.55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4F2FE6"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icRepo)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <circle cx="9" cy="8.2" r="1.8" fill="#FFFFFF"/>
-              <circle cx="9" cy="15.8" r="1.8" fill="#FFFFFF"/>
-              <circle cx="15.4" cy="11.8" r="1.8" fill="#FFFFFF"/>
-              <path d="M9 10V14M10.6 8.8C12.8 9 13.8 10 14.2 10.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_repos.png" alt="" />
           </span>
-          <span class="nav-label">GitHub Repos</span>
+          <span class="nav-label">Cinema Repos</span>
           <span class="nav-count" id="count-repos">0</span>
         </button>
 
-        <button class="nav-item" data-cat="skills" data-accent="lime" title="Agent Skills & MCP (⌘5)">
+        <button class="nav-item" data-cat="skills" data-accent="lime" title="AI Filmmaking Skills & MCP Servers (⌘5)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icSkill" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#DEFF70"/><stop offset="0.55" stop-color="#A8E820"/><stop offset="1" stop-color="#65A30D"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSkill)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M13 6.2L7.8 12.8H11.8L11 17.8L16.2 11.2H12.2L13 6.2Z" fill="#131908"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_skills.png" alt="" />
           </span>
-          <span class="nav-label">Skills & MCP</span>
+          <span class="nav-label">Film Skills &amp; MCP</span>
           <span class="nav-count" id="count-skills">0</span>
         </button>
 
-        <button class="nav-item" data-cat="tools" data-accent="obsidian" title="Editing & Audio Tools (⌘6)">
+        <button class="nav-item" data-cat="tools" data-accent="obsidian" title="Editing, VFX, Color & Foley Tools (⌘6)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icTool" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.55" stop-color="#0284C7"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icTool)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M6.8 9.2H17.2M6.8 14.8H17.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
-              <circle cx="10.2" cy="9.2" r="2.1" fill="#FFFFFF"/>
-              <circle cx="14.2" cy="14.8" r="2.1" fill="#FFFFFF"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_tools.png" alt="" />
           </span>
-          <span class="nav-label">Editing Tools</span>
+          <span class="nav-label">Post &amp; Audio</span>
           <span class="nav-count" id="count-tools">0</span>
         </button>
 
-        <button class="nav-item" data-cat="models" data-accent="lilac" title="Open Models & Papers (⌘7)">
+        <button class="nav-item" data-cat="models" data-accent="lilac" title="Open Video, 3D & Audio Models (⌘7)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icModel" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#F0ABFC"/><stop offset="0.55" stop-color="#C026D3"/><stop offset="1" stop-color="#86198F"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icModel)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M12 6.4L17 9.4V15L12 18L7 15V9.4L12 6.4Z" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M12 12.2L17 9.4M12 12.2L7 9.4M12 12.2V18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_models.png" alt="" />
           </span>
-          <span class="nav-label">Models & Papers</span>
+          <span class="nav-label">Cinema Models</span>
           <span class="nav-count" id="count-models">0</span>
         </button>
 
-        <div class="nav-group-label">SOCIAL & LIBRARY</div>
-        <button class="nav-item" data-cat="videos" data-accent="yt" title="YouTube AI Cinema Videos (⌘8)">
+        <div class="nav-group-label">SCREEN &amp; SPACES</div>
+        <button class="nav-item" data-cat="videos" data-accent="yt" title="YouTube AI Cinema Channels (⌘8)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icYT" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FF6B72"/><stop offset="0.5" stop-color="#EF233C"/><stop offset="1" stop-color="#B91C1C"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icYT)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M9.8 8.3L16.2 12L9.8 15.7V8.3Z" fill="#FFFFFF"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_videos.png" alt="" />
           </span>
-          <span class="nav-label">YouTube Videos</span>
+          <span class="nav-label">YouTube Cinema</span>
           <span class="nav-count" id="count-videos">10</span>
         </button>
 
-        <button class="nav-item" data-cat="instagram" data-accent="ig" title="Instagram AI Reels (⌘9)">
+        <button class="nav-item" data-cat="instagram" data-accent="ig" title="Instagram AI Filmmaking Reels (⌘9)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icIG" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset="0.45" stop-color="#EC4899"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icIG)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <rect x="6.8" y="6.8" width="10.4" height="10.4" rx="3.2" stroke="#FFFFFF" stroke-width="1.8"/>
-              <circle cx="12" cy="12" r="2.4" stroke="#FFFFFF" stroke-width="1.7"/>
-              <circle cx="15" cy="9" r="0.9" fill="#FFFFFF"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_instagram.png" alt="" />
           </span>
-          <span class="nav-label">Instagram Reels</span>
+          <span class="nav-label">Cinema Reels</span>
           <span class="nav-count" id="count-instagram">12</span>
         </button>
 
-        <button class="nav-item" data-cat="saved" data-accent="orange" title="Saved Library & Project Collections (⌘0)">
+        <button class="nav-item" data-cat="saved" data-accent="orange" title="Saved Drops & Project Spaces (⌘0)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icSave" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FCD34D"/><stop offset="0.55" stop-color="#F59E0B"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSave)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M8.2 7.2C8.2 6.65 8.65 6.2 9.2 6.2H14.8C15.35 6.2 15.8 6.65 15.8 7.2V17.4L12 14.8L8.2 17.4V7.2Z" fill="#FFFFFF"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_saved.png" alt="" />
           </span>
-          <span class="nav-label">Saved & Projects</span>
+          <span class="nav-label">Saved &amp; Spaces</span>
           <span class="nav-count" id="count-saved">0</span>
         </button>
 
-        <div class="nav-group-label">STUDIO TOOLS</div>
-        <button class="nav-item" data-cat="radar" data-accent="violet" title="AI Model & Tool Version Radar">
+        <div class="nav-group-label">DIRECTOR TOOLS</div>
+        <button class="nav-item" data-cat="radar" data-accent="violet" title="AI Cinema Model & Tool Radar">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icRadar" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#5EEAD4"/><stop offset="0.55" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icRadar)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <circle cx="12" cy="12" r="5.4" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
-              <circle cx="12" cy="12" r="2.3" stroke="#FFFFFF" stroke-width="1.5"/>
-              <path d="M12 12L16.2 7.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_radar.png" alt="" />
           </span>
           <span class="nav-label">Model Radar</span>
           <span class="nav-count" id="count-radar">12</span>
         </button>
 
-        <button class="nav-item" data-cat="vault" data-accent="lime" title="Cloud-Synced Prompt & ComfyUI Workflow Vault">
+        <button class="nav-item" data-cat="vault" data-accent="lime" title="Director Prompt & ComfyUI Recipe Vault">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icVault" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4ADE80"/><stop offset="0.55" stop-color="#16A34A"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icVault)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <path d="M12 6.6L17.4 9.5L12 12.4L6.6 9.5L12 6.6Z" fill="#FFFFFF"/>
-              <path d="M7.2 12.6L12 15.2L16.8 12.6M7.2 15.4L12 18L16.8 15.4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_vault.png" alt="" />
           </span>
           <span class="nav-label">Prompt Vault</span>
-          <span class="nav-count" id="count-vault">4</span>
+          <span class="nav-count" id="count-vault">20</span>
         </button>
 
-        <button class="nav-item" data-cat="settings" data-accent="dark" title="Settings, Profile &amp; Customizations (⌘,)">
+        <button class="nav-item" data-cat="settings" data-accent="dark" title="Settings, Profile, Spaces &amp; Voice (⌘,)">
           <span class="nav-icon-3d" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs><linearGradient id="icSet" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#94A3B8"/><stop offset="0.55" stop-color="#475569"/><stop offset="1" stop-color="#1E293B"/></linearGradient></defs>
-              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSet)"/>
-              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
-              <circle cx="12" cy="12" r="3" stroke="#FFFFFF" stroke-width="1.8"/>
-              <path d="M12 6.4V8M12 16V17.6M6.4 12H8M16 12H17.6M8.1 8.1L9.2 9.2M14.8 14.8L15.9 15.9M15.9 8.1L14.8 9.2M9.2 14.8L8.1 15.9" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
+            <img class="clay-icon-img" src="icons/icon_settings.png" alt="" />
           </span>
           <span class="nav-label">Settings</span>
         </button>
@@ -347,6 +263,50 @@
               <button class="btn-primary" id="updateInstallBtn" style="height:32px;padding:0 14px;font-size:12px;">Update &amp; Relaunch</button>
               <button class="icon-glass-btn" id="updateDismissBtn" style="width:28px;height:28px;font-size:14px;" title="Later">×</button>
             </div>
+          </div>
+
+          <!-- AI FILMMAKING DISCIPLINE TOP CATEGORY STRIP (1-Click Studio Lens) -->
+          <div class="top-category-strip" id="topCategoryStrip" role="tablist" aria-label="AI Filmmaking Disciplines">
+            <button type="button" class="top-cat-pill active" data-topic-filter="all">
+              <img class="top-cat-icon" src="icons/icon_home.png" alt="" />
+              <span>All Cinema</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="videogen">
+              <img class="top-cat-icon" src="icons/icon_filmmaking.png" alt="" />
+              <span>Video Models</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="comfyui">
+              <img class="top-cat-icon" src="icons/icon_repos.png" alt="" />
+              <span>ComfyUI &amp; Nodes</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="camera">
+              <img class="top-cat-icon" src="icons/icon_instagram.png" alt="" />
+              <span>Camera &amp; Lighting</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="vfx3d">
+              <img class="top-cat-icon" src="icons/icon_models.png" alt="" />
+              <span>VFX &amp; 3D</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="characters">
+              <img class="top-cat-icon" src="icons/icon_radar.png" alt="" />
+              <span>Characters &amp; Lip-Sync</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="audio">
+              <img class="top-cat-icon" src="icons/icon_voice.png" alt="" />
+              <span>Voice &amp; Foley</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="editing">
+              <img class="top-cat-icon" src="icons/icon_tools.png" alt="" />
+              <span>Editing &amp; Grade</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="mcpskills">
+              <img class="top-cat-icon" src="icons/icon_skills.png" alt="" />
+              <span>Film Skills &amp; MCP</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="storyboard">
+              <img class="top-cat-icon" src="icons/icon_reel.png" alt="" />
+              <span>Storyboards</span>
+            </button>
           </div>
 
           <!-- ===============================================================
@@ -693,16 +653,36 @@
                     </div>
                   </div>
                   <div class="ig-stage-right">
-                    <div class="seg-control" id="igModeControl">
+                    <div class="seg-control" id="igViewControl">
+                      <button class="seg-btn active" data-ig-view="curated">✦ Curated Reels</button>
+                      <button class="seg-btn" data-ig-view="live">Live IG Stage</button>
+                    </div>
+                    <div class="seg-control hidden" id="igModeControl">
                       <button class="seg-btn active" data-ig-mode="reels">Reels</button>
                       <button class="seg-btn" data-ig-mode="posts">Posts</button>
                     </div>
-                    <button class="btn-glass-sm" id="igResetLoginBtn" title="Clear stuck Instagram login and sign in with password / 2FA">Reset Login</button>
+                    <button class="btn-glass-sm hidden" id="igResetLoginBtn" title="Clear stuck Instagram login and sign in with password / 2FA">Reset Login</button>
                     <button class="btn-primary ig-ext-btn" id="igOpenExternalBtn">Open IG ↗</button>
                   </div>
                 </div>
 
-                <div class="ig-viewport-shell glass-card" id="igNativeViewport">
+                <!-- CURATED AI FILMMAKING REELS DECK (Saveable to Spaces!) -->
+                <div class="curated-reels-stage" id="curatedReelsStage">
+                  <div class="curated-reels-head">
+                    <div class="curated-reels-pills" id="curatedReelsPills">
+                      <button type="button" class="reel-cat-pill active" data-reel-cat="all">All Reels</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="filmmaking">AI Filmmaking</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="skills">New Skills &amp; MCP</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="repos">Cinema Repos</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="news">Cinema News</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="vfx">VFX &amp; Breakdowns</button>
+                    </div>
+                    <span class="row-sub" id="curatedReelsCount">14 curated reels</span>
+                  </div>
+                  <div class="curated-reels-grid" id="curatedReelsGrid"></div>
+                </div>
+
+                <div class="ig-viewport-shell glass-card hidden" id="igNativeViewport">
                   <div class="ig-viewport-placeholder">
                     <div class="ig-loader-ring"></div>
                     <div>Loading live Instagram AI Filmmaking feed…</div>
@@ -753,11 +733,13 @@
                 </div>
                 <div class="seg-control" id="vaultCatControl">
                   <button class="seg-btn active" data-vault-cat="all">All</button>
-                  <button class="seg-btn" data-vault-cat="Lighting">Lighting</button>
                   <button class="seg-btn" data-vault-cat="Camera">Camera</button>
+                  <button class="seg-btn" data-vault-cat="Lighting">Lighting</button>
+                  <button class="seg-btn" data-vault-cat="Characters">Characters</button>
                   <button class="seg-btn" data-vault-cat="VFX">VFX</button>
                   <button class="seg-btn" data-vault-cat="Audio">Audio</button>
                   <button class="seg-btn" data-vault-cat="ComfyUI">ComfyUI</button>
+                  <button class="seg-btn" data-vault-cat="Color & Edit">Color &amp; Edit</button>
                 </div>
               </div>
 
@@ -765,12 +747,13 @@
                 <div class="vault-form-top">
                   <input type="text" id="vaultTitleInput" placeholder="Recipe title (e.g. Rainy Night 50mm Anamorphic)" required />
                   <select class="glass-select" id="vaultCatSelect">
-                    <option value="Lighting">Lighting</option>
                     <option value="Camera">Camera</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Characters">Characters</option>
                     <option value="VFX">VFX</option>
-                    <option value="Dialogue">Dialogue</option>
                     <option value="Audio">Audio</option>
                     <option value="ComfyUI">ComfyUI</option>
+                    <option value="Color & Edit">Color &amp; Edit</option>
                   </select>
                   <input type="text" id="vaultModelInput" placeholder="Target model (e.g. Veo 3.1 / Kling)" />
                   <button type="submit" class="btn-primary">+ Save to Vault</button>
@@ -1057,24 +1040,24 @@
                 </div>
 
                 <div class="glass-card settings-card">
-                  <div class="settings-block-title">Built-In Offline Human Voice (Kokoro-82M Neural)</div>
-                  <p class="row-sub" style="margin-bottom:14px;">100% on-device realistic human voices bundled inside Scoop.ai — zero external API required.</p>
+                  <div class="settings-block-title">Built-In Offline Human Voices (Maya &amp; Dev)</div>
+                  <p class="row-sub" style="margin-bottom:14px;">Natural conversational studio producers running 100% locally on your Mac — summarizing news into human, bite-sized rundowns.</p>
                   <div class="voice-card-grid" id="settingsVoiceGrid">
                     <button type="button" class="voice-choice-card active" data-settings-voice="female">
                       <span class="voice-badge-pill">FEMALE</span>
-                      <div class="row-label">Bella · Natural Human</div>
-                      <div class="row-sub">Warm studio anchor · Kokoro-82M</div>
+                      <div class="row-label">Maya · Warm Producer</div>
+                      <div class="row-sub">Conversational female voice · Offline Neural</div>
                     </button>
                     <button type="button" class="voice-choice-card" data-settings-voice="male">
                       <span class="voice-badge-pill is-male">MALE</span>
-                      <div class="row-label">Michael · Natural Human</div>
-                      <div class="row-sub">Crisp cinema narrator · Kokoro-82M</div>
+                      <div class="row-label">Dev · Cinema Anchor</div>
+                      <div class="row-sub">Crisp natural male voice · Offline Neural</div>
                     </button>
                   </div>
                   <div class="settings-row" style="margin:14px 0;">
                     <div>
-                      <div class="row-label">Verify Built-In Human Voice</div>
-                      <div class="row-sub" id="settingsVoiceStatus">Kokoro-82M Neural ready offline (Bella &amp; Michael).</div>
+                      <div class="row-label">Preview Maya or Dev</div>
+                      <div class="row-sub" id="settingsVoiceStatus">Maya &amp; Dev neural voices ready offline on your Mac.</div>
                     </div>
                     <button type="button" class="btn-primary" id="settingsTestVoiceBtn" style="height:34px;padding:0 15px;font-size:12px;">▶ Test Voice</button>
                   </div>
@@ -1129,7 +1112,7 @@
               <div class="glass-card settings-card">
                 <div class="settings-row">
                   <div>
-                    <div class="row-label">Scoop.ai v2.4.0 · Created by NeoMyth</div>
+                    <div class="row-label">Scoop.ai v2.5.0 · Created by NeoMyth</div>
                     <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates download and install automatically inside the app.</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
@@ -1325,10 +1308,10 @@
         </span>
         <div>
           <div class="assistant-title-row">
-            <h3 class="assistant-title">Scoop AI Voice</h3>
-            <span class="assistant-live-badge" id="assistantVoiceBadge">Siri Neural</span>
+            <h3 class="assistant-title">Maya &amp; Dev · Studio Voice</h3>
+            <span class="assistant-live-badge" id="assistantVoiceBadge">Maya</span>
           </div>
-          <div class="assistant-sub" id="assistantSubStatus">Realistic human voice anchor · Ready</div>
+          <div class="assistant-sub" id="assistantSubStatus">Bite-sized human cinema briefing · Ready</div>
         </div>
       </div>
       <button class="icon-glass-btn modal-close-btn" id="assistantCloseBtn" aria-label="Close AI Assistant" style="width:30px;height:30px;font-size:17px;">×</button>
@@ -1399,19 +1382,19 @@
     </form>
     <div class="assistant-related hidden" id="assistantRelatedList"></div>
 
-    <!-- Built-in Realistic Human Voice Picker (Female / Male — 100% On-Device, Zero API) -->
+    <!-- Built-in Realistic Human Voice Picker (Maya & Dev — 100% On-Device, Zero API) -->
     <div class="assistant-voice-bar">
       <div class="assistant-gender-row">
-        <span class="assistant-voice-label">Built-in Human Voice</span>
-        <div class="seg-control asst-gender-control" id="assistantGenderControl" title="Choose built-in natural neural human voice (zero external API)">
-          <button type="button" class="seg-btn active" data-kokoro-voice="female">Female · Bella</button>
-          <button type="button" class="seg-btn" data-kokoro-voice="male">Male · Michael</button>
+        <span class="assistant-voice-label">Studio Voice</span>
+        <div class="seg-control asst-gender-control" id="assistantGenderControl" title="Choose Maya (Female) or Dev (Male) — 100% local human voice">
+          <button type="button" class="seg-btn active" data-kokoro-voice="female">Maya · Female</button>
+          <button type="button" class="seg-btn" data-kokoro-voice="male">Dev · Male</button>
         </div>
       </div>
       <div class="assistant-voice-extra">
         <select class="glass-select asst-voice-select" id="assistantVoiceSelect" title="All available voices">
-          <option value="kokoro|female">Built-in Neural · Bella (Female)</option>
-          <option value="kokoro|male">Built-in Neural · Michael (Male)</option>
+          <option value="kokoro|female">Maya · Female (Built-in)</option>
+          <option value="kokoro|male">Dev · Male (Built-in)</option>
         </select>
         <button type="button" class="btn-glass-sm" id="assistantMoreVoicesBtn" title="macOS System Voices" style="height:28px;padding:0 9px;font-size:10.5px;">System</button>
       </div>

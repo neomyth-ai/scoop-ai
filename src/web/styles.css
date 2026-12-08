@@ -4133,16 +4133,20 @@ select:focus-visible,
   place-items: center;
 }
 
-/* Toast Stack */
+/* Toast Stack — Centered cleanly on app's horizontal axis (never overlaps Voice FAB!) */
 .toast-stack {
   position: fixed;
-  bottom: 22px;
-  right: 24px;
-  z-index: 120;
+  bottom: 26px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 950;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
   pointer-events: none;
+  max-width: min(520px, calc(100vw - 380px));
 }
 
 .toast {
@@ -6208,4 +6212,334 @@ html.window-inactive *::after {
   .space-create-form {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================================
+   v2.5.0: TACTILE 3D MATTE-CLAY ICONS & TOP AI FILMMAKING CATEGORY RIBBON
+   ========================================================================= */
+
+.nav-icon-3d {
+  width: 26px !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.clay-icon-img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.24s var(--spring), box-shadow 0.24s ease;
+}
+
+.nav-item:hover .clay-icon-img {
+  transform: scale(1.09) translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
+}
+
+.nav-item.active .clay-icon-img {
+  transform: scale(1.06);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.36);
+}
+
+.top-category-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+}
+
+.top-category-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.top-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 13px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.22s var(--spring), background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.22s ease;
+}
+
+.top-cat-pill:hover {
+  transform: translateY(-1px);
+  background: var(--surface-card-hover);
+  border-color: var(--border-strong);
+}
+
+.top-cat-pill.active {
+  background: var(--orange);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(250, 104, 30, 0.32);
+}
+
+.top-cat-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.index-thumb {
+  width: 48px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   v2.5.0: CRISP READ TICK INDICATOR & CURATED SAVEABLE CINEMA REELS DECK
+   ========================================================================= */
+
+.read-tick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.90);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+  flex-shrink: 0;
+}
+
+.read-tick-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.curated-reels-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curated-reels-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.curated-reels-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.reel-cat-pill {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.18s ease, color 0.18s ease;
+}
+
+.reel-cat-pill:hover {
+  transform: translateY(-1px);
+  background: var(--surface-card-hover);
+}
+
+.reel-cat-pill.active {
+  background: var(--orange);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(250, 104, 30, 0.28);
+}
+
+.curated-reels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.reel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.24s var(--spring), box-shadow 0.24s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.reel-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.reel-media {
+  position: relative;
+  aspect-ratio: 9 / 12;
+  background: #101016;
+  overflow: hidden;
+}
+
+.reel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--spring);
+}
+
+.reel-card:hover .reel-media img {
+  transform: scale(1.05);
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 12, 0.45) 0%, rgba(8, 8, 12, 0.08) 42%, rgba(8, 8, 12, 0.88) 100%);
+  pointer-events: none;
+}
+
+.reel-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  z-index: 2;
+}
+
+.reel-cat-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 15, 22, 0.72);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.reel-play-center {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(250, 104, 30, 0.92);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  padding-left: 2px;
+  box-shadow: 0 8px 22px rgba(250, 104, 30, 0.45);
+  transition: transform 0.22s var(--spring);
+  z-index: 2;
+}
+
+.reel-card:hover .reel-play-center {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.reel-overlay-copy {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 11px;
+  z-index: 2;
+  color: #FFFFFF;
+}
+
+.reel-creator-handle {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFB48A;
+  margin-bottom: 3px;
+}
+
+.reel-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reel-footer {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reel-takeaway {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reel-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
 }

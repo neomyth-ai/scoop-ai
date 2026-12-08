@@ -7,19 +7,45 @@
   "use strict";
 
   const CATEGORY_META = {
-    home: { label: "Home", sub: "AI Filmmaking Daily Briefing", short: "HOME" },
-    all: { label: "All Live Feed", sub: "Real-time stream across all 19 wires", short: "ALL" },
-    filmmaking: { label: "AI Filmmaking", sub: "Runway, Veo, Kling, Sora, Seedance & cinema tech", short: "AI FILM" },
-    repos: { label: "GitHub Repos", sub: "Trending AI video, ComfyUI & VFX repositories", short: "REPO" },
-    skills: { label: "Skills & MCP", sub: "Agent skills, workflows & creative MCP servers", short: "SKILL" },
-    tools: { label: "Editing Tools", sub: "DaVinci, Premiere, ElevenLabs, Remotion & post-prod", short: "TOOL" },
-    models: { label: "Models & Papers", sub: "Hugging Face daily papers & open video weights", short: "MODEL" },
-    videos: { label: "YouTube Videos", sub: "Top 10+ best & 5 latest per AI filmmaking channel", short: "VIDEO" },
-    instagram: { label: "Instagram Reels", sub: "Live AI filmmaking pages, Reels & Posts", short: "IG REEL" },
-    saved: { label: "Saved & Projects", sub: "Cloud-synced bookmarks, project folders & director notes", short: "SAVED" },
+    home: { label: "Home", sub: "Director's AI Filmmaking Briefing", short: "HOME" },
+    all: { label: "All Cinema Feed", sub: "100% AI filmmaking news, models, repos & post craft", short: "CINEMA" },
+    filmmaking: { label: "AI Filmmaking", sub: "Veo, Kling, Runway, Seedance, Sora & virtual production", short: "AI FILM" },
+    repos: { label: "Cinema Repos", sub: "Open-source AI video engines, ComfyUI, VFX & lip-sync", short: "REPO" },
+    skills: { label: "Film Skills & MCP", sub: "Blender, DaVinci, ComfyUI, ElevenLabs & director MCPs", short: "FILM MCP" },
+    tools: { label: "Post & Audio", sub: "DaVinci Resolve, Premiere, After Effects, Foley & VO", short: "POST" },
+    models: { label: "Cinema Models", sub: "Open video, image-to-video, 3D & foley audio weights", short: "MODEL" },
+    videos: { label: "YouTube Cinema", sub: "Top AI filmmaking breakdowns & latest director drops", short: "VIDEO" },
+    instagram: { label: "Cinema Reels", sub: "Live AI filmmaking creators, Reels & visual experiments", short: "REELS" },
+    saved: { label: "Saved & Spaces", sub: "Your cloud-synced project Spaces & director notes", short: "SAVED" },
     radar: { label: "Model Radar", sub: "Live AI cinema model & tool version matrix", short: "RADAR" },
-    vault: { label: "Prompt Vault", sub: "Cloud-synced prompts, lighting & ComfyUI workflows", short: "VAULT" },
-    settings: { label: "Settings & Profile", sub: "Account, Spaces, appearance, built-in voice & updates", short: "SETTINGS" }
+    vault: { label: "Prompt Vault", sub: "20+ director-tested camera, lighting, VFX & ComfyUI recipes", short: "VAULT" },
+    settings: { label: "Settings & Profile", sub: "Account, Spaces, appearance, Maya & Dev voice & updates", short: "SETTINGS" }
+  };
+
+  const TOPIC_FILTER_KEYWORDS = {
+    all: [],
+    videogen: ["veo", "kling", "runway", "sora", "seedance", "luma", "hailuo", "pika", "higgsfield", "wan2", "wan 2", "ltx", "hunyuan", "text-to-video", "image-to-video", "video generation", "ai video"],
+    comfyui: ["comfyui", "comfy", "node", "workflow", "lora", "controlnet", "framepack", "wan2", "ltx", "flux"],
+    camera: ["camera", "lens", "lighting", "relight", "anamorphic", "cinematog", "shot", "dolly", "crane", "cined", "petapixel", "arri", "red "],
+    vfx3d: ["vfx", "fxguide", "blender", "unreal", "3d", "gaussian", "splat", "houdini", "nuke", "rotoscop", "virtual production", "shader", "render"],
+    characters: ["character", "lip-sync", "lipsync", "liveportrait", "talking-head", "avatar", "face", "consistency", "actor", "dubbing", "performance"],
+    audio: ["audio", "foley", "sfx", "voice", "elevenlabs", "kokoro", "sound", "music", "dialogue", "speech", "dubbing"],
+    editing: ["davinci", "resolve", "premiere", "after effects", "ffmpeg", "remotion", "color grad", "lut", "edit", "topaz", "capcut", "post-prod"],
+    mcpskills: ["mcp", "skill", "claude", "agent", "blender-mcp", "elevenlabs-mcp", "davinci-resolve-mcp", "ffmpeg-mcp", "unreal-mcp"],
+    storyboard: ["storyboard", "previs", "script", "screenplay", "director", "blocking", "shot list", "animatic", "short film"]
+  };
+
+  const TOPIC_FILTER_LABELS = {
+    all: "All Cinema",
+    videogen: "Video Models",
+    comfyui: "ComfyUI & Nodes",
+    camera: "Camera & Lighting",
+    vfx3d: "VFX & 3D",
+    characters: "Characters & Lip-Sync",
+    audio: "Voice & Foley",
+    editing: "Editing & Grade",
+    mcpskills: "Film Skills & MCP",
+    storyboard: "Storyboards"
   };
 
   const DEFAULT_COLLECTIONS = [
@@ -156,6 +182,163 @@
     { id: "neomyth.ai", handle: "neomyth.ai", name: "NeoMyth", tagline: "Studio Feed & Releases", accent: "orange" }
   ];
 
+  const CURATED_AI_REELS = [
+    {
+      id: "reel_runway_gen4",
+      cat: "filmmaking",
+      catLabel: "AI Filmmaking",
+      handle: "runwayapp",
+      title: "Gen-4 Multi-Angle Character Lock & Relighting Reels",
+      takeaway: "Watch consistent character blocking, camera orbits, and live Aleph relighting passes from Runway's research showcase.",
+      url: "https://www.instagram.com/runwayapp/reels/",
+      cover: "covers/cover_video_gen.jpg",
+      tags: ["Runway Gen-4", "Consistency", "Reels"]
+    },
+    {
+      id: "reel_higgsfield_cam",
+      cat: "filmmaking",
+      catLabel: "AI Filmmaking",
+      handle: "higgsfield.ai",
+      title: "Crash-Zoom, Crane & FPV Director Camera Presets",
+      takeaway: "High-energy 9:16 cinema camera choreography reels designed for trailers, teasers, and vertical micro-dramas.",
+      url: "https://www.instagram.com/higgsfield.ai/reels/",
+      cover: "covers/cover_camera_set.jpg",
+      tags: ["Higgsfield", "Camera Moves", "9:16"]
+    },
+    {
+      id: "reel_kling_action",
+      cat: "news",
+      catLabel: "Cinema News",
+      handle: "klingai_official",
+      title: "Kling 2.6 Native Audio, Lip-Sync & Motion Control Drops",
+      takeaway: "Latest official feature reveals, start-to-end keyframe morphs, and synchronized dialogue performance tests.",
+      url: "https://www.instagram.com/klingai_official/reels/",
+      cover: "covers/cover_character_actor.jpg",
+      tags: ["Kling", "Lip-Sync", "Release"]
+    },
+    {
+      id: "reel_dor_brothers",
+      cat: "filmmaking",
+      catLabel: "AI Filmmaking",
+      handle: "dorbrothers",
+      title: "Viral AI Short Films & High-Concept Visual Storytelling",
+      takeaway: "Pacing, surreal match-cuts, and satirical trailer editing rhythm from one of AI cinema's most-watched directing duos.",
+      url: "https://www.instagram.com/dorbrothers/reels/",
+      cover: "covers/cover_action_embers.jpg",
+      tags: ["Short Films", "Editing", "Directing"]
+    },
+    {
+      id: "reel_blender_mcp_skills",
+      cat: "skills",
+      catLabel: "New Skills & MCP",
+      handle: "explore_blenderskills",
+      title: "Blender MCP & AI Agent 3D Set Blocking Demos",
+      takeaway: "Real-time AI agents controlling Blender cameras, studio lighting rigs, and 3D previs scenes via Model Context Protocol.",
+      url: "https://www.instagram.com/explore/tags/blendermcp/",
+      cover: "covers/cover_skills_mcp.jpg",
+      tags: ["Blender MCP", "Agent Skills", "3D Previs"]
+    },
+    {
+      id: "reel_comfyui_repos",
+      cat: "repos",
+      catLabel: "Cinema Repos",
+      handle: "explore_comfyui",
+      title: "Wan 2.2, LTX-Video & ComfyUI Custom Node Breakdowns",
+      takeaway: "Open-source local video pipelines, ControlNet depth-locked camera moves, and node graphs shared by workflow builders.",
+      url: "https://www.instagram.com/explore/tags/comfyui/",
+      cover: "covers/cover_comfy_nodes.jpg",
+      tags: ["ComfyUI", "Wan 2.2", "Open Source"]
+    },
+    {
+      id: "reel_luma_ray3",
+      cat: "news",
+      catLabel: "Cinema News",
+      handle: "lumalabsai",
+      title: "Luma Ray 3 HDR / 16-Bit EXR Lighting & Draft-to-HiFi",
+      takeaway: "Color-gradeable AI cinema plates, visual keyframe annotations, and theatrical lighting comparisons.",
+      url: "https://www.instagram.com/lumalabsai/reels/",
+      cover: "covers/cover_models_prism.jpg",
+      tags: ["Luma Ray 3", "HDR", "Lighting"]
+    },
+    {
+      id: "reel_elevenlabs_foley",
+      cat: "skills",
+      catLabel: "New Skills & MCP",
+      handle: "elevenlabsio",
+      title: "ElevenLabs v3 Directed Voice Acting, SFX & Audio MCP",
+      takeaway: "Whispered emotion tags, custom foley soundscapes, and automated voiceover dubbing demos for filmmakers.",
+      url: "https://www.instagram.com/elevenlabsio/reels/",
+      cover: "covers/cover_audio_foley.jpg",
+      tags: ["ElevenLabs", "Foley SFX", "Audio MCP"]
+    },
+    {
+      id: "reel_pj_breakdowns",
+      cat: "vfx",
+      catLabel: "VFX & Breakdowns",
+      handle: "pjaccetturo",
+      title: "Shot-by-Shot AI Commercial & VFX Pipeline Breakdowns",
+      takeaway: "Behind-the-scenes prompt recipes, start/end frame transitions, and real-world client production tips.",
+      url: "https://www.instagram.com/pjaccetturo/reels/",
+      cover: "covers/cover_storyboard.jpg",
+      tags: ["Breakdown", "Commercials", "VFX"]
+    },
+    {
+      id: "reel_kavan_craft",
+      cat: "vfx",
+      catLabel: "VFX & Breakdowns",
+      handle: "kavan.the.kid",
+      title: "Anamorphic Lighting, Color Grade & Live-Action AI Blending",
+      takeaway: "How to make generated frames cut seamlessly beside real cinema camera plates with film halation and grain.",
+      url: "https://www.instagram.com/kavan.the.kid/reels/",
+      cover: "covers/cover_editing_grade.jpg",
+      tags: ["Color Grade", "Anamorphic", "VFX"]
+    },
+    {
+      id: "reel_curious_refuge",
+      cat: "news",
+      catLabel: "Cinema News",
+      handle: "curiousrefuge",
+      title: "Weekly AI Film Festival Winners & Studio Launches",
+      takeaway: "Curated festival-grade short film clips, new AI tool announcements, and filmmaker spotlights.",
+      url: "https://www.instagram.com/curiousrefuge/reels/",
+      cover: "covers/cover_reels_gimbal.jpg",
+      tags: ["AI Cinema", "Festival", "News"]
+    },
+    {
+      id: "reel_gaussian_repos",
+      cat: "repos",
+      catLabel: "Cinema Repos",
+      handle: "explore_3dgs",
+      title: "3D Gaussian Splatting & Virtual Production Camera Rigs",
+      takeaway: "Turn single location videos into fly-through photoreal 3D cinema sets using open-source splatting repos.",
+      url: "https://www.instagram.com/explore/tags/gaussiansplatting/",
+      cover: "covers/cover_vfx_3d.jpg",
+      tags: ["Gaussian Splat", "Virtual Prod", "Repos"]
+    },
+    {
+      id: "reel_neural_viz",
+      cat: "filmmaking",
+      catLabel: "AI Filmmaking",
+      handle: "neuralviz",
+      title: "Serialized AI Character Comedy & Worldbuilding Shorts",
+      takeaway: "Masterclass in keeping recurring cast faces, voices, and comedic timing locked across multi-episode drops.",
+      url: "https://www.instagram.com/neuralviz/reels/",
+      cover: "covers/cover_character_actor.jpg",
+      tags: ["Series", "Characters", "Storytelling"]
+    },
+    {
+      id: "reel_ai_agents_film",
+      cat: "skills",
+      catLabel: "New Skills & MCP",
+      handle: "explore_aifilmmaking",
+      title: "Agent Skills, Storyboard Automation & MCP Film Tools",
+      takeaway: "New Claude & Antigravity filmmaking skills, FFmpeg edit agents, and automated shot-list workflows.",
+      url: "https://www.instagram.com/explore/tags/aifilmmaking/",
+      cover: "covers/cover_skills_mcp.jpg",
+      tags: ["Skills", "MCP", "Automation"]
+    }
+  ];
+
   const LAUNCHPAD_TOOLS = [
     {
       num: "1",
@@ -241,6 +424,7 @@
       cloudAutoSync: true
     },
     activeCategory: "home",
+    activeTopicFilter: "all",
     sidebarCollapsed: false,
     userToggledSidebar: false,
     searchQuery: "",
@@ -250,6 +434,8 @@
     selectedItem: null,
     igActiveHandle: "runwayapp",
     igMode: "reels",
+    igViewMode: "curated",
+    igReelCat: "all",
     igCurrentURL: "https://www.instagram.com/runwayapp/reels/",
     browserOpen: false,
     browserCleanMode: true,
@@ -273,7 +459,7 @@
     speechStatus: {
       state: "idle",
       provider: "kokoro",
-      voiceName: "Bella · Built-in Neural",
+      voiceName: "Maya · Built-in Neural",
       segmentIndex: 0,
       totalSegments: 0,
       currentTitle: "",
@@ -855,8 +1041,78 @@
     return uri;
   }
 
+  const CINEMA_COVERS = [
+    "covers/cover_video_gen.jpg",
+    "covers/cover_comfy_nodes.jpg",
+    "covers/cover_vfx_3d.jpg",
+    "covers/cover_audio_foley.jpg",
+    "covers/cover_editing_grade.jpg",
+    "covers/cover_character_actor.jpg",
+    "covers/cover_camera_set.jpg",
+    "covers/cover_skills_mcp.jpg",
+    "covers/cover_models_prism.jpg",
+    "covers/cover_storyboard.jpg",
+    "covers/cover_reels_gimbal.jpg",
+    "covers/cover_action_embers.jpg"
+  ];
+
+  function pickTopicCinemaCover(item) {
+    if (!item) return "covers/cover_video_gen.jpg";
+    const hay = `${item.title || ""} ${item.summary || ""} ${(item.tags || []).join(" ")} ${item.sourceName || ""}`.toLowerCase();
+    let h = 0;
+    const seed = item.id || item.title || "scoop";
+    for (let i = 0; i < seed.length; i++) h = ((h << 5) - h + seed.charCodeAt(i)) | 0;
+    const pick = (arr) => arr[Math.abs(h) % arr.length];
+
+    if (/foley|audio|sound|voice|elevenlabs|kokoro|sfx|music|dubbing|speech/.test(hay)) {
+      return "covers/cover_audio_foley.jpg";
+    }
+    if (/comfyui|comfy|workflow|node|lora|controlnet|framepack/.test(hay)) {
+      return pick(["covers/cover_comfy_nodes.jpg", "covers/cover_models_prism.jpg"]);
+    }
+    if (/davinci|resolve|premiere|after effects|color grad|lut|edit|ffmpeg|topaz|remotion/.test(hay)) {
+      return pick(["covers/cover_editing_grade.jpg", "covers/cover_comfy_nodes.jpg"]);
+    }
+    if (/vfx|blender|unreal|3d|gaussian|splat|houdini|nuke|virtual production|shader/.test(hay)) {
+      return pick(["covers/cover_vfx_3d.jpg", "covers/cover_action_embers.jpg"]);
+    }
+    if (/character|actor|lip-sync|lipsync|liveportrait|talking-head|avatar|face|portrait/.test(hay)) {
+      return "covers/cover_character_actor.jpg";
+    }
+    if (/mcp|skill|claude|agent/.test(hay) || item.category === "skills") {
+      return pick(["covers/cover_skills_mcp.jpg", "covers/cover_storyboard.jpg"]);
+    }
+    if (/storyboard|previs|script|screenplay|director|blocking/.test(hay)) {
+      return "covers/cover_storyboard.jpg";
+    }
+    if (/camera|lens|lighting|crane|anamorphic|cined|petapixel|set /.test(hay)) {
+      return pick(["covers/cover_camera_set.jpg", "covers/cover_video_gen.jpg"]);
+    }
+    if (/reel|vertical|9:16|gimbal|shorts|instagram/.test(hay)) {
+      return "covers/cover_reels_gimbal.jpg";
+    }
+    if (/fire|ember|rain|storm|action|slow-motion|explosion|spark/.test(hay)) {
+      return "covers/cover_action_embers.jpg";
+    }
+    if (item.category === "models") {
+      return pick(["covers/cover_models_prism.jpg", "covers/cover_video_gen.jpg", "covers/cover_action_embers.jpg"]);
+    }
+    if (item.category === "repos") {
+      return pick(["covers/cover_comfy_nodes.jpg", "covers/cover_vfx_3d.jpg", "covers/cover_skills_mcp.jpg"]);
+    }
+    if (item.category === "tools") {
+      return pick(["covers/cover_editing_grade.jpg", "covers/cover_audio_foley.jpg", "covers/cover_camera_set.jpg"]);
+    }
+    return pick(["covers/cover_video_gen.jpg", "covers/cover_camera_set.jpg", "covers/cover_reels_gimbal.jpg", "covers/cover_storyboard.jpg", "covers/cover_vfx_3d.jpg"]);
+  }
+
   function getItemVisualSrc(item) {
-    return (item && item.imageURL) ? item.imageURL : buildContextualArtSVG(item || { category: "filmmaking", title: "Scoop" });
+    // Prefer real source photography; skip generic text-heavy GitHub/HF social banners in favor of our topic-matched cinema artwork when missing
+    const url = (item && item.imageURL) ? String(item.imageURL).trim() : "";
+    if (url && !url.includes("opengraph.githubassets.com") && !url.includes("cdn-thumbnails.huggingface.co")) {
+      return url;
+    }
+    return pickTopicCinemaCover(item);
   }
 
   function toggleHomeDisclosure(key, forceOpen) {
@@ -950,13 +1206,14 @@
       const chipShort = (CATEGORY_META[item.category] || {}).short || "LIVE";
       const metric = formatPrimaryMetric(item);
       const src = getItemVisualSrc(item);
-      const fb = buildContextualArtSVG(item);
+      const fb = pickTopicCinemaCover(item);
+      const isRead = (state.settings.readIds || []).includes(item.id);
       return `
-        <div class="trending-mini-row" data-launch-url="${escAttr(item.url)}" data-mark-read="${escAttr(item.id)}">
+        <div class="trending-mini-row ${isRead ? "is-read" : ""}" data-launch-url="${escAttr(item.url)}" data-mark-read="${escAttr(item.id)}">
           <span class="trending-rank">0${idx + 1}</span>
           <img class="trending-thumb" src="${escAttr(src)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${escAttr(fb)}'" />
           <div class="trending-text">
-            <div class="trending-row-title">${escHTML(item.title)}</div>
+            <div class="trending-row-title">${escHTML(item.title)}${isRead ? `<span class="read-tick-inline">✓ Read</span>` : ""}</div>
             <div class="trending-row-meta">${escHTML(chipShort)} · ${escHTML(item.sourceName)}${metric ? ` · ${escHTML(metric)}` : ""}</div>
           </div>
         </div>
@@ -1090,9 +1347,9 @@
     if (!obsidianPick) return;
 
     const metricLabel = formatPrimaryMetric(obsidianPick);
-    const bgMedia = obsidianPick.imageURL
-      ? `<img class="obsidian-bg-img" src="${escAttr(obsidianPick.imageURL)}" alt="" loading="lazy" onerror="this.remove()" /><div class="obsidian-bg-scrim"></div>`
-      : "";
+    const obsImg = getItemVisualSrc(obsidianPick);
+    const obsFb = pickTopicCinemaCover(obsidianPick);
+    const bgMedia = `<img class="obsidian-bg-img" src="${escAttr(obsImg)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${escAttr(obsFb)}'" /><div class="obsidian-bg-scrim"></div>`;
     $("featureObsidianCard").dataset.openDetail = obsidianPick.id;
     $("featureObsidianCard").innerHTML = `
       ${bgMedia}
@@ -1163,6 +1420,14 @@
         return false;
       }
 
+      if (state.activeTopicFilter && state.activeTopicFilter !== "all") {
+        const kws = TOPIC_FILTER_KEYWORDS[state.activeTopicFilter] || [];
+        if (kws.length > 0) {
+          const topicHay = `${item.title} ${item.summary} ${item.sourceName} ${(item.tags || []).join(" ")} ${item.category}`.toLowerCase();
+          if (!kws.some((kw) => topicHay.includes(kw))) return false;
+        }
+      }
+
       if (state.timeFilter === "24h" && (nowSec - item.publishedAt) > 86400) return false;
       if (state.timeFilter === "7d" && (nowSec - item.publishedAt) > 86400 * 7) return false;
 
@@ -1219,15 +1484,19 @@
       : "";
 
     const artSrc = getItemVisualSrc(item);
-    const artFallback = buildContextualArtSVG(item);
+    const artFallback = pickTopicCinemaCover(item);
     const hasMedia = true;
+    const readTickBadge = isRead ? `<span class="read-tick-pill" title="You've read this story">✓ Read</span>` : "";
     const mediaBlock = `
       <div class="feed-card-media">
         <img src="${escAttr(artSrc)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escAttr(artFallback)}'" />
         <div class="feed-card-media-overlay"></div>
         <div class="feed-card-media-badges">
           <span class="media-glass-chip accent-${escAttr(item.category)}">${escHTML(chipLabel)}</span>
-          <span class="media-time-chip">${escHTML(formatRelativeTime(item.publishedAt))}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${readTickBadge}
+            <span class="media-time-chip">${escHTML(formatRelativeTime(item.publishedAt))}</span>
+          </div>
         </div>
       </div>
     `;
@@ -1313,6 +1582,9 @@
     $("vaultHub").classList.toggle("hidden", !isVault);
     $("settingsPage").classList.toggle("hidden", !isSettings);
     $("feedSection").classList.toggle("hidden", !showFeed);
+    if ($("topCategoryStrip")) {
+      $("topCategoryStrip").classList.toggle("hidden", isSettings || isIG || isVideos || isRadar || isVault);
+    }
     $("collectionsBar").classList.toggle("hidden", !(showFeed && state.activeCategory === "saved" && !hasSearch));
 
     // Reclaim off-screen decoded image DOM memory when switching views (saves 150-300 MB RAM!)
@@ -1357,7 +1629,7 @@
 
     if (isIG) {
       renderInstagramCreators();
-      requestAnimationFrame(() => syncNativeInstagramViewport(true));
+      setInstagramViewMode(state.igViewMode || "curated");
       return;
     } else {
       postNative({ action: "igHide" });
@@ -1383,7 +1655,10 @@
 
     const timeTag = state.timeFilter === "24h" ? " · Last 24h" : (state.timeFilter === "7d" ? " · Last 7d" : "");
     const sortTag = state.sortBy === "latest" ? " · Newest first" : (state.sortBy === "stars" ? " · Top rated" : "");
-    $("feedSectionHeading").textContent = hasSearch ? `Results for "${state.searchQuery.trim()}"` : meta.label;
+    const topicSuffix = (state.activeTopicFilter && state.activeTopicFilter !== "all")
+      ? ` · ${TOPIC_FILTER_LABELS[state.activeTopicFilter] || state.activeTopicFilter}`
+      : "";
+    $("feedSectionHeading").textContent = hasSearch ? `Results for "${state.searchQuery.trim()}"` : `${meta.label}${topicSuffix}`;
     $("feedResultCount").textContent = `${items.length} ${items.length === 1 ? "drop" : "drops"}${timeTag}${sortTag}`;
 
     if (items.length === 0) {
@@ -1416,9 +1691,9 @@
       html = slice.map((item, idx) => {
         const chipLabel = (CATEGORY_META[item.category] || {}).short || "LIVE";
         const metric = formatPrimaryMetric(item);
-        const thumbHTML = item.imageURL
-          ? `<img class="index-thumb" src="${escAttr(item.imageURL)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />`
-          : "";
+        const idxSrc = getItemVisualSrc(item);
+        const idxFb = pickTopicCinemaCover(item);
+        const thumbHTML = `<img class="index-thumb" src="${escAttr(idxSrc)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escAttr(idxFb)}'" />`;
         return `
           <div class="index-row ${readSet.has(item.id) ? "is-read" : ""}" data-open-detail="${escAttr(item.id)}">
             <span class="index-num">${String(idx + 1).padStart(2, "0")}.</span>
@@ -1426,7 +1701,7 @@
             <div class="index-title-cell">
               ${thumbHTML}
               <div style="min-width:0">
-                <div class="index-title">${escHTML(item.title)}</div>
+                <div class="index-title">${escHTML(item.title)}${readSet.has(item.id) ? `<span class="read-tick-inline">✓ Read</span>` : ""}</div>
                 <div class="index-sub">${escHTML(item.sourceName)} · ${escHTML(formatRelativeTime(item.publishedAt))}${metric ? ` · ${escHTML(metric)}` : ""}</div>
               </div>
             </div>
@@ -1743,11 +2018,11 @@
 
     let html = "";
     if (kokoroVoices.length > 0) {
-      html += `<optgroup label="Built-in Realistic Human Voices (Offline · Zero API)">` +
+      html += `<optgroup label="Built-in Human Studio Voices (Offline · Zero API)">` +
         kokoroVoices.map((v) => `<option value="kokoro|${escAttr(v.id)}">${escHTML(v.name)}</option>`).join("") +
         `</optgroup>`;
     } else {
-      html += `<option value="kokoro|female">Bella · Female (Built-in Neural)</option><option value="kokoro|male">Michael · Male (Built-in Neural)</option>`;
+      html += `<option value="kokoro|female">Maya · Female (Built-in)</option><option value="kokoro|male">Dev · Male (Built-in)</option>`;
     }
     if (appleVoices.length > 0) {
       html += `<optgroup label="macOS System Voices (Backup)">` +
@@ -1809,7 +2084,7 @@
       drawer.classList.toggle("is-loading", isLoading);
     }
 
-    const voiceLabel = st.voiceName || "Siri Neural";
+    const voiceLabel = st.voiceName || "Maya · Built-in Neural";
     if (badge) badge.textContent = voiceLabel;
 
     if (isLoading) {
@@ -1880,29 +2155,72 @@
     if (toastMsg) showToast(toastMsg);
   }
 
+  function humanizeHeadlineForVoice(rawTitle) {
+    let t = String(rawTitle || "").trim();
+    // Convert GitHub owner/repo to conversational form
+    t = t.replace(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/, (_, owner, repo) => `${repo.replace(/[-_]+/g, " ")} from ${owner}`);
+    // Strip publisher suffixes (" - The Verge", " | CineD"), brackets, clickbait question marks
+    t = t.replace(/\s*[\|\-–—]\s*[A-Za-z0-9 .]{2,26}$/, "");
+    t = t.replace(/\[[^\]]{1,24}\]/g, "");
+    t = t.replace(/[“”"'`]/g, "");
+    t = t.replace(/[?!]+/g, "");
+    t = t.replace(/\s*:\s*/g, ", ");
+    t = t.replace(/\s+/g, " ").trim();
+    if (t.length > 96) {
+      const cut = t.slice(0, 94);
+      t = cut.slice(0, Math.max(40, cut.lastIndexOf(" "))).trim();
+    }
+    return t;
+  }
+
+  function humanizeBiteSizedTakeaway(rawSummary, fallbackLine) {
+    let s = String(rawSummary || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+    // Strip boilerplate publisher prefixes ("PetaPixel — ...", "★ 1.2k · ...")
+    s = s.replace(/^[^—·\-]{2,28}\s*[—·]\s*/, "");
+    s = s.replace(/★\s*[\d\.kKmM]+\s*·?\s*/g, "");
+    s = s.replace(/[“”"'`]/g, "").replace(/[?!]+/g, ".").replace(/…|\.\.\./g, ", ");
+    if (!s || s.length < 18 || /^latest drop from/i.test(s) || /^open-source repository/i.test(s)) {
+      return fallbackLine || "Worth checking out if you are building AI cinema pipelines.";
+    }
+    // Extract just the first clean conversational sentence (~18-28 words max)
+    const firstSentence = s.split(/(?<=[a-z0-9])\.\s+/)[0] || s;
+    const words = firstSentence.trim().split(/\s+/);
+    const trimmed = words.length > 26 ? words.slice(0, 25).join(" ") : firstSentence.trim();
+    return trimmed.replace(/[,;:\-]+$/, "").trim() + ".";
+  }
+
   function playMorningBriefVoice() {
     if (!state.latestBrief || !Array.isArray(state.latestBrief.bullets) || state.latestBrief.bullets.length === 0) {
       state.pendingBriefAutoPlay = true;
       toggleAssistantDrawer(true);
-      $("assistantSubStatus").textContent = "Generating your 60-second Morning Brief…";
+      $("assistantSubStatus").textContent = "Putting together your quick studio rundown…";
       postNative({ action: "generateBrief" });
       return;
     }
     const bullets = state.latestBrief.bullets;
     const greet = getGreetingAnchorPhrase();
-    const transitions = ["First up in", "Next in", "Third, under", "Fourth, in", "And wrapping up in"];
+    const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
+    const host = isMale ? "Dev" : "Maya";
+    const openers = [
+      `${greet}, it's ${host}. Here's your quick filmmaking rundown. Starting off,`,
+      "Next up,",
+      "Also catching attention today,",
+      "On the open model side,",
+      "And wrapping up your brief,"
+    ];
     const segments = bullets.map((b, idx) => {
-      const lead = idx === 0
-        ? `${greet}. Here is your Scoop A I morning brief. ${transitions[0]} ${b.tag}.`
-        : `${transitions[idx] || "Next in"} ${b.tag}.`;
+      const headline = humanizeHeadlineForVoice(b.headline);
+      const takeaway = humanizeBiteSizedTakeaway(b.detail, "Tap the card if you want the full breakdown.");
+      const lead = openers[idx] || "Next up,";
+      const closer = idx === bullets.length - 1 ? " That's your wrap for now." : "";
       return {
         title: `${b.tag}: ${b.headline}`,
-        text: `${lead} ${b.headline}. ${b.detail}`,
+        text: `${lead} ${headline}. ${takeaway}${closer}`,
         url: b.url || null
       };
     });
     toggleAssistantDrawer(true);
-    speakQueueWithAssistant(segments, "Playing Morning Brief");
+    speakQueueWithAssistant(segments, `${host} is reading your bite-sized brief`);
   }
 
   function playLatestDropsVoice() {
@@ -1911,18 +2229,26 @@
       .sort((a, b) => b.publishedAt - a.publishedAt)
       .slice(0, 5);
     const greet = getGreetingAnchorPhrase();
+    const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
+    const host = isMale ? "Dev" : "Maya";
+    const segLeads = [
+      `${greet}, ${host} here with the five freshest cinema drops. First up,`,
+      "Second,",
+      "Next,",
+      "Fourth on the list,",
+      "And finally,"
+    ];
     const segments = latest.map((item, idx) => {
-      const intro = idx === 0
-        ? `${greet}. Here are the 5 latest A I filmmaking drops right now. Number one, from ${item.sourceName}.`
-        : `Number ${idx + 1}, from ${item.sourceName}.`;
+      const headline = humanizeHeadlineForVoice(item.title);
+      const takeaway = humanizeBiteSizedTakeaway(item.summary, `Fresh drop from ${item.sourceName}.`);
       return {
         title: item.title,
-        text: `${intro} ${item.title}. ${String(item.summary || "").slice(0, 175)}`,
+        text: `${segLeads[idx] || "Next,"} ${headline}. ${takeaway}`,
         url: item.url
       };
     });
     toggleAssistantDrawer(true);
-    speakQueueWithAssistant(segments, "Reading Latest 5 Drops");
+    speakQueueWithAssistant(segments, `${host} · 5 Latest Cinema Bites`);
   }
 
   function playTrendingVoice() {
@@ -1930,18 +2256,26 @@
       .slice()
       .sort((a, b) => b.score - a.score)
       .slice(0, 5);
+    const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
+    const host = isMale ? "Dev" : "Maya";
+    const segLeads = [
+      `Here's what filmmakers are buzzing about right now. Leading the board,`,
+      "Right behind it,",
+      "Also trending,",
+      "Another big pickup,",
+      "And rounding out the top five,"
+    ];
     const segments = top.map((item, idx) => {
-      const intro = idx === 0
-        ? `Here are the top 5 trending stories and repositories on Scoop A I right now. Number one, from ${item.sourceName}.`
-        : `Number ${idx + 1}, from ${item.sourceName}.`;
+      const headline = humanizeHeadlineForVoice(item.title);
+      const takeaway = humanizeBiteSizedTakeaway(item.summary, `Trending right now on ${item.sourceName}.`);
       return {
         title: item.title,
-        text: `${intro} ${item.title}. ${String(item.summary || "").slice(0, 175)}`,
+        text: `${segLeads[idx] || "Also trending,"} ${headline}. ${takeaway}`,
         url: item.url
       };
     });
     toggleAssistantDrawer(true);
-    speakQueueWithAssistant(segments, "Reading Top 5 Trending");
+    speakQueueWithAssistant(segments, `${host} · Top 5 Trending Bites`);
   }
 
   function playCurrentViewVoice() {
@@ -1959,19 +2293,21 @@
       playLatestDropsVoice();
       return;
     }
-    const catLabel = (CATEGORY_META[state.activeCategory] || {}).label || "this feed";
+    const catLabel = (CATEGORY_META[state.activeCategory] || {}).label || "this desk";
     const segments = items.map((item, idx) => {
+      const headline = humanizeHeadlineForVoice(item.title);
+      const takeaway = humanizeBiteSizedTakeaway(item.summary, `From ${item.sourceName}.`);
       const intro = idx === 0
-        ? `Reading the top ${items.length} drops in ${catLabel}. First, from ${item.sourceName}.`
-        : `Next, from ${item.sourceName}.`;
+        ? `Quick bite-sized summary of ${catLabel}. Starting with`
+        : (idx === items.length - 1 ? "And lastly," : "Next up,");
       return {
         title: item.title,
-        text: `${intro} ${item.title}. ${String(item.summary || "").slice(0, 170)}`,
+        text: `${intro} ${headline}. ${takeaway}`,
         url: item.url
       };
     });
     toggleAssistantDrawer(true);
-    speakQueueWithAssistant(segments, `Reading ${catLabel}`);
+    speakQueueWithAssistant(segments, `Summarizing ${catLabel}`);
   }
 
   // =========================================================================
@@ -2538,6 +2874,100 @@
       : `https://www.instagram.com/${clean}/reels/`;
   }
 
+  function getAllCuratedReels() {
+    return CURATED_AI_REELS.map((r) => ({
+      ...r,
+      // FeedItem-compatible shape so saving a Reel drops it cleanly into Saved & Spaces + Supabase Cloud!
+      asFeedItem: {
+        id: r.id,
+        title: `${r.title} (@${r.handle})`,
+        summary: r.takeaway,
+        url: r.url,
+        sourceName: `Instagram Reels · @${r.handle}`,
+        sourceDomain: "instagram.com",
+        category: r.cat === "skills" ? "skills" : (r.cat === "repos" ? "repos" : "filmmaking"),
+        publishedAt: Math.floor(Date.now() / 1000),
+        imageURL: r.cover,
+        author: `@${r.handle}`,
+        tags: r.tags,
+        metrics: { badge: "REEL" },
+        score: 100
+      }
+    }));
+  }
+
+  function renderCuratedReels() {
+    const grid = $("curatedReelsGrid");
+    if (!grid) return;
+    const cat = state.igReelCat || "all";
+    const all = getAllCuratedReels();
+    const list = cat === "all" ? all : all.filter((r) => r.cat === cat);
+    const bookmarkSet = new Set(state.settings.bookmarks || []);
+    const readSet = new Set(state.settings.readIds || []);
+
+    if ($("curatedReelsCount")) {
+      $("curatedReelsCount").textContent = `${list.length} curated ${list.length === 1 ? "reel" : "reels"}`;
+    }
+
+    grid.innerHTML = list.map((r) => {
+      const isSaved = bookmarkSet.has(r.id);
+      const isRead = readSet.has(r.id);
+      return `
+        <article class="reel-card ${isRead ? "is-read" : ""}" data-watch-reel="${escAttr(r.id)}">
+          <div class="reel-media">
+            <img src="${escAttr(r.cover)}" alt="" loading="lazy" />
+            <div class="reel-scrim"></div>
+            <div class="reel-top-badges">
+              <span class="reel-cat-tag">${escHTML(r.catLabel)}</span>
+              ${isRead ? `<span class="read-tick-pill">✓ Read</span>` : ""}
+            </div>
+            <span class="reel-play-center" aria-hidden="true">▶</span>
+            <div class="reel-overlay-copy">
+              <div class="reel-creator-handle">@${escHTML(r.handle)}</div>
+              <div class="reel-title">${escHTML(r.title)}</div>
+            </div>
+          </div>
+          <div class="reel-footer">
+            <div class="reel-takeaway">${escHTML(r.takeaway)}</div>
+            <div class="reel-actions-row">
+              <button type="button" class="btn-primary" style="height:28px;padding:0 11px;font-size:11px;" data-watch-reel="${escAttr(r.id)}">▶ Watch</button>
+              <button type="button" class="card-mini-btn ${isSaved ? "bookmarked" : ""}" data-save-reel="${escAttr(r.id)}" title="${isSaved ? "Saved in Spaces" : "Save Reel to Spaces"}">
+                ${isSaved ? "Saved ★" : "★ Save"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function setInstagramViewMode(mode) {
+    const next = mode === "live" ? "live" : "curated";
+    state.igViewMode = next;
+    const isCurated = next === "curated";
+
+    if ($("curatedReelsStage")) $("curatedReelsStage").classList.toggle("hidden", !isCurated);
+    if ($("igNativeViewport")) $("igNativeViewport").classList.toggle("hidden", isCurated);
+    if ($("igModeControl")) $("igModeControl").classList.toggle("hidden", isCurated);
+    if ($("igResetLoginBtn")) $("igResetLoginBtn").classList.toggle("hidden", isCurated);
+
+    if ($("igViewControl")) {
+      $("igViewControl").querySelectorAll(".seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.igView === next);
+      });
+      requestAnimationFrame(() => syncSegmentedPill($("igViewControl")));
+    }
+
+    if (isCurated) {
+      postNative({ action: "igHide" });
+      if ($("igActiveHandle")) $("igActiveHandle").textContent = "Curated AI Cinema Reels";
+      if ($("igActiveSub")) $("igActiveSub").textContent = "Handpicked filmmaking, Skills & MCP, Repos & VFX reels · Save any Reel to Spaces";
+      renderCuratedReels();
+    } else {
+      requestAnimationFrame(() => syncNativeInstagramViewport(true));
+    }
+  }
+
   function selectInstagramCreator(handle, modeOverride) {
     const clean = handle.replace(/^@+/, "").trim();
     state.igActiveHandle = clean;
@@ -2555,11 +2985,12 @@
     });
 
     renderInstagramCreators();
+    setInstagramViewMode("live");
     syncNativeInstagramViewport(true, url);
   }
 
   function syncNativeInstagramViewport(show, navigateURL) {
-    if (state.activeCategory !== "instagram") {
+    if (state.activeCategory !== "instagram" || state.igViewMode !== "live") {
       postNative({ action: "igHide" });
       return;
     }
@@ -2690,13 +3121,14 @@
       ${metric ? `<span class="mini-tag star-tag">${escHTML(metric)}</span>` : ""}
     `;
     $("detailTitle").textContent = item.title;
-    if (item.imageURL) {
-      $("detailHeroImg").src = item.imageURL;
-      $("detailHeroImg").onerror = () => $("detailHeroWrap").classList.add("hidden");
-      $("detailHeroWrap").classList.remove("hidden");
-    } else {
-      $("detailHeroWrap").classList.add("hidden");
-    }
+    const detailImg = getItemVisualSrc(item);
+    const detailFb = pickTopicCinemaCover(item);
+    $("detailHeroImg").src = detailImg;
+    $("detailHeroImg").onerror = () => {
+      $("detailHeroImg").onerror = null;
+      $("detailHeroImg").src = detailFb;
+    };
+    $("detailHeroWrap").classList.remove("hidden");
     postNative({ action: "igHide" });
     $("detailMetaRow").innerHTML = `
       <span>${escHTML(item.sourceName)}</span>
@@ -2978,8 +3410,16 @@
   // Actions & Helpers
   // =========================================================================
 
-  function selectCategory(cat) {
+  function selectCategory(cat, keepTopic = false) {
     state.activeCategory = cat;
+    if (!keepTopic) {
+      state.activeTopicFilter = "all";
+      if ($("topCategoryStrip")) {
+        $("topCategoryStrip").querySelectorAll(".top-cat-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.topicFilter === "all");
+        });
+      }
+    }
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.cat === cat);
     });
@@ -3018,7 +3458,7 @@
     }
   }
 
-  function toggleBookmark(id) {
+  function toggleBookmark(id, itemOverride) {
     state.settings.savedItems = state.settings.savedItems || [];
     const idx = state.settings.bookmarks.indexOf(id);
     if (idx >= 0) {
@@ -3027,28 +3467,54 @@
       showToast("Removed from Saved");
     } else {
       state.settings.bookmarks.unshift(id);
-      const found = state.items.find((i) => i.id === id);
+      const found = itemOverride || state.items.find((i) => i.id === id);
       if (found && !state.settings.savedItems.some((i) => i.id === id)) {
         state.settings.savedItems.unshift(found);
       }
-      const cloudNote = state.settings.profile?.signedIn ? " & Syncing to Google Cloud ★" : " to Library ★";
+      const cloudNote = state.settings.profile?.signedIn ? " to Spaces & Cloud ★" : " to Saved & Spaces ★";
       showToast(`Saved${cloudNote}`);
     }
     persistSettings();
     renderProfileUI();
     updateCategoryCounts();
-    renderFeedStream();
+    if (state.activeCategory === "instagram") {
+      renderCuratedReels();
+    } else {
+      renderFeedStream();
+    }
     if (state.selectedItem && state.selectedItem.id === id) {
       $("detailBookmarkBtn").textContent = state.settings.bookmarks.includes(id) ? "Saved ★" : "Save";
     }
   }
 
   function markRead(id) {
+    if (!id) return;
     if (!state.settings.readIds.includes(id)) {
       state.settings.readIds.unshift(id);
       if (state.settings.readIds.length > 400) state.settings.readIds.length = 400;
       persistSettings();
     }
+    // Live-inject crisp ✓ Read tick badge on any currently visible card/row without full re-render flicker
+    document.querySelectorAll(`[data-open-detail="${CSS.escape(id)}"], [data-watch-reel="${CSS.escape(id)}"]`).forEach((el) => {
+      el.classList.add("is-read");
+      if (!el.querySelector(".read-tick-pill, .read-tick-inline")) {
+        const mediaBadges = el.querySelector(".feed-card-media-badges > div, .reel-top-badges");
+        if (mediaBadges) {
+          const tick = document.createElement("span");
+          tick.className = "read-tick-pill";
+          tick.textContent = "✓ Read";
+          mediaBadges.insertBefore(tick, mediaBadges.firstChild);
+        } else {
+          const titleEl = el.querySelector(".index-title, .trending-row-title");
+          if (titleEl) {
+            const tick = document.createElement("span");
+            tick.className = "read-tick-inline";
+            tick.textContent = "✓ Read";
+            titleEl.appendChild(tick);
+          }
+        }
+      }
+    });
   }
 
   function launchURL(url, readId) {
@@ -3200,8 +3666,31 @@
       state.settings.assistantVoiceId = gender;
       persistSettings();
       renderVoiceSelect();
-      showToast(gender === "male" ? "Built-in Human Voice: Michael (Male)" : "Built-in Human Voice: Bella (Female)");
+      showToast(gender === "male" ? "Studio Voice: Dev (Male)" : "Studio Voice: Maya (Female)");
     });
+
+    // Top AI Filmmaking Discipline Category Ribbon
+    if ($("topCategoryStrip")) {
+      $("topCategoryStrip").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-topic-filter]");
+        if (!pill) return;
+        const topic = pill.dataset.topicFilter || "all";
+        state.activeTopicFilter = topic;
+        $("topCategoryStrip").querySelectorAll(".top-cat-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.topicFilter === topic);
+        });
+        if (topic === "all" && state.activeCategory === "home") {
+          renderFeedStream();
+          return;
+        }
+        if (state.activeCategory === "home") {
+          selectCategory(topic === "mcpskills" ? "skills" : "all", true);
+        } else {
+          renderFeedStream();
+        }
+        $("mainScroll").scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     // Collapsible Home Summary Disclosures (click heading to expand/collapse)
     document.body.addEventListener("click", (e) => {
@@ -3405,18 +3894,18 @@
       persistSettings();
       renderVoiceSelect();
       renderSettingsPage();
-      showToast(gender === "male" ? "Built-in Kokoro-82M Voice: Michael (Male)" : "Built-in Kokoro-82M Voice: Bella (Female)");
+      showToast(gender === "male" ? "Studio Voice switched to Dev (Male)" : "Studio Voice switched to Maya (Female)");
     });
 
     $("settingsTestVoiceBtn").addEventListener("click", () => {
       const isMale = (state.settings.assistantVoiceProvider === "kokoro" && state.settings.assistantVoiceId === "male");
-      const name = isMale ? "Michael" : "Bella";
-      $("settingsVoiceStatus").textContent = `Playing built-in Kokoro-82M neural voice (${name})…`;
+      const name = isMale ? "Dev" : "Maya";
+      $("settingsVoiceStatus").textContent = `Playing ${name} — built-in neural voice running offline…`;
       speakQueueWithAssistant([{
-        title: `Voice Test · ${name} (Kokoro-82M)`,
-        text: `Hey there. I am ${name}, your built in Scoop A I human voice anchor, created by NeoMyth. Everything is running smoothly offline on your Mac.`,
+        title: `Voice Check · ${name}`,
+        text: `Hey, I'm ${name}, your studio producer inside Scoop A I, created by NeoMyth. Whenever you're in the edit, just tap listen and I'll give you the bite-sized cinema rundown.`,
         url: null
-      }], `Testing ${name} (Kokoro-82M)`);
+      }], `Testing ${name}'s voice`);
     });
 
     $("settingsSpaceForm").addEventListener("submit", (e) => {
@@ -3558,6 +4047,12 @@
     $("resetFiltersBtn").addEventListener("click", () => {
       state.searchQuery = "";
       state.timeFilter = "all";
+      state.activeTopicFilter = "all";
+      if ($("topCategoryStrip")) {
+        $("topCategoryStrip").querySelectorAll(".top-cat-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.topicFilter === "all");
+        });
+      }
       $("searchInput").value = "";
       $("searchClearBtn").classList.add("hidden");
       $("timeFilterControl").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.time === "all"));
@@ -3764,7 +4259,51 @@
       }
     });
 
-    // Instagram Hub Controls
+    // Instagram Hub Controls (Curated Saveable Reels + Live IG Stage)
+    if ($("igViewControl")) {
+      $("igViewControl").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        setInstagramViewMode(btn.dataset.igView);
+      });
+    }
+
+    if ($("curatedReelsPills")) {
+      $("curatedReelsPills").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-reel-cat]");
+        if (!pill) return;
+        state.igReelCat = pill.dataset.reelCat || "all";
+        $("curatedReelsPills").querySelectorAll(".reel-cat-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.reelCat === state.igReelCat);
+        });
+        renderCuratedReels();
+      });
+    }
+
+    if ($("curatedReelsGrid")) {
+      $("curatedReelsGrid").addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-save-reel]");
+        if (saveBtn) {
+          e.stopPropagation();
+          const reel = getAllCuratedReels().find((r) => r.id === saveBtn.dataset.saveReel);
+          if (reel) toggleBookmark(reel.id, reel.asFeedItem);
+          return;
+        }
+        const watchEl = e.target.closest("[data-watch-reel]");
+        if (watchEl) {
+          const reel = getAllCuratedReels().find((r) => r.id === watchEl.dataset.watchReel);
+          if (!reel) return;
+          markRead(reel.id);
+          state.igActiveHandle = reel.handle;
+          state.igCurrentURL = reel.url;
+          if ($("igActiveHandle")) $("igActiveHandle").textContent = reel.title;
+          if ($("igActiveSub")) $("igActiveSub").textContent = `@${reel.handle} · ${reel.catLabel}`;
+          setInstagramViewMode("live");
+          syncNativeInstagramViewport(true, reel.url);
+        }
+      });
+    }
+
     $("igModeControl").addEventListener("click", (e) => {
       const btn = e.target.closest(".seg-btn");
       if (!btn) return;

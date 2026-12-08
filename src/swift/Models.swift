@@ -150,6 +150,41 @@ struct VaultPrompt: Codable, Identifiable, Sendable {
     var createdAt: Double
 
     static let starterPrompts: [VaultPrompt] = [
+        // CAMERA & BLOCKING
+        VaultPrompt(
+            id: "vp_2",
+            title: "Locked 180° Over-the-Shoulder Reaction",
+            category: "Camera",
+            modelTag: "Veo 3.1 / Kling",
+            body: "Over-the-shoulder 50mm reaction shot preserving locked 180-degree eyeline and mirrored key-light cheek direction. Listener holds eye contact, subtle jaw tension and slow blink before exhaling; zero unwanted mouth movement or off-script speech, natural fabric shift.",
+            createdAt: 1765000100
+        ),
+        VaultPrompt(
+            id: "vp_5",
+            title: "Anamorphic Dolly-In Tension Push",
+            category: "Camera",
+            modelTag: "Runway Gen-4 / Veo 3.1",
+            body: "Slow, deliberate 40mm anamorphic dolly-in on a lone protagonist standing at the edge of a rain-washed concrete bridge at dusk. Background sodium streetlamps compress into oval bokeh as the camera closes from medium wide to tight chest-up; organic 24fps film grain, zero warp.",
+            createdAt: 1765000400
+        ),
+        VaultPrompt(
+            id: "vp_6",
+            title: "Steadicam One-Take Backstage Follow",
+            category: "Camera",
+            modelTag: "Seedance / Kling 2.1",
+            body: "Continuous handheld Steadicam tracking shot following behind a character's shoulder through a narrow backstage corridor into bright stage backlight. Seamless exposure shift from warm tungsten practicals to blinding volumetric spotlights, subtle footsteps sway, crisp 35mm depth.",
+            createdAt: 1765000500
+        ),
+        VaultPrompt(
+            id: "vp_7",
+            title: "Low-Angle Hero Reveal Crane Rise",
+            category: "Camera",
+            modelTag: "Veo 3.1 / Luma Ray 2",
+            body: "Starts inches above rain-slicked cobblestones looking up at a dramatic silhouette, rising smoothly on a Jib crane past billowing coat fabric to reveal the skyline behind. 28mm wide-angle lens, subtle wet lens reflections, dramatic overcast sky.",
+            createdAt: 1765000600
+        ),
+
+        // LIGHTING & MOOD
         VaultPrompt(
             id: "vp_1",
             title: "35mm Practical Firelight Close-Up",
@@ -159,13 +194,57 @@ struct VaultPrompt: Codable, Identifiable, Sendable {
             createdAt: 1765000000
         ),
         VaultPrompt(
-            id: "vp_2",
-            title: "Locked 180° Over-the-Shoulder Reaction",
-            category: "Camera",
-            modelTag: "Omni / Kling",
-            body: "Over-the-shoulder 50mm reaction shot preserving locked 180-degree eyeline and mirrored key-light cheek direction. Listener holds eye contact, subtle jaw tension and slow blink before exhaling; zero unwanted mouth movement or off-script speech, natural fabric shift.",
-            createdAt: 1765000100
+            id: "vp_8",
+            title: "Deakins Silhouette Through Haze",
+            category: "Lighting",
+            modelTag: "Nano Banana / Flux / Veo",
+            body: "Single hard amber Fresnel backlight piercing thick atmospheric haze behind a standing figure in a dark industrial warehouse. Deep crushed obsidian foreground, sharp rim light tracing hair and shoulders, dusty shafts of volumetric light, pure 2.39:1 cinema contrast.",
+            createdAt: 1765000700
         ),
+        VaultPrompt(
+            id: "vp_9",
+            title: "Motel Neon & Rain-Streaked Window Noir",
+            category: "Lighting",
+            modelTag: "Kling / Runway Gen-4",
+            body: "Interior medium shot of a weary detective seated beside a rain-beaded motel window at 2 AM. Flickering magenta and warm sodium neon light outside casts moving water-drop shadows across his face; muted teal shadows, practical bedside lamp off-frame, 50mm f/1.4.",
+            createdAt: 1765000800
+        ),
+        VaultPrompt(
+            id: "vp_10",
+            title: "Golden Hour Backlit Dust Motes",
+            category: "Lighting",
+            modelTag: "Veo 3.1 / Seedance",
+            body: "Late-afternoon golden sunlight streaming horizontally through tall wooden shutters into a quiet courtyard. Suspended golden dust particles drift lazily through warm shafts of light, natural lens halation, rich Kodachrome shadow warmth, gentle breeze moving sheer curtains.",
+            createdAt: 1765000900
+        ),
+
+        // CHARACTERS & PERFORMANCE
+        VaultPrompt(
+            id: "vp_11",
+            title: "3-Angle Character Consistency Turnaround",
+            category: "Characters",
+            modelTag: "Nano Banana / Flux Kontext",
+            body: "Photorealistic studio casting turnaround of an adult character (front, 3/4 profile, side profile) under neutral softbox lighting against a matte 18% grey backdrop. Identical facial bone structure, natural skin texture with pores and subtle expression lines, exact wardrobe folds and collar detail across all angles.",
+            createdAt: 1765001000
+        ),
+        VaultPrompt(
+            id: "vp_12",
+            title: "Silent Micro-Expression Emotional Beat",
+            category: "Characters",
+            modelTag: "Kling / Veo 3.1 / Omni",
+            body: "Intimate 85mm close-up holding quietly on an adult lead's eyes as bad news lands. No exaggerated acting—just a fractional widening of the eyes, a quiet swallow, eyes glancing down camera-left before hardening with resolve; natural skin micro-texture, soft window key light.",
+            createdAt: 1765001100
+        ),
+        VaultPrompt(
+            id: "vp_13",
+            title: "Period Drama Costume & Set Anchor Plate",
+            category: "Characters",
+            modelTag: "Nano Banana / Midjourney v7",
+            body: "Full-body 35mm wardrobe continuity plate of an adult character in weathered hand-loomed linen and aged leather standing on a dusty village verandah. Physically motivated overcast daylight, grounded shoe shadows on stone floor, authentic textile wear, zero plastic sheen.",
+            createdAt: 1765001200
+        ),
+
+        // VFX & PRACTICAL ACTION
         VaultPrompt(
             id: "vp_3",
             title: "Physical Storm Wind & Dust Plate",
@@ -175,12 +254,72 @@ struct VaultPrompt: Codable, Identifiable, Sendable {
             createdAt: 1765000200
         ),
         VaultPrompt(
+            id: "vp_14",
+            title: "120fps High-Speed Rain & Sparks Impact",
+            category: "VFX",
+            modelTag: "Veo 3.1 / Kling / Wan 2.2",
+            body: "Ultra-crisp 120fps slow-motion capture of heavy rain droplets shattering across hot metal as bright orange welding sparks arc across a dark workshop. Razor-thin depth of field, physical motion blur on fast embers, specular water streaks, photoreal IMAX texture.",
+            createdAt: 1765001300
+        ),
+        VaultPrompt(
+            id: "vp_15",
+            title: "Seamless Match-Cut Day-to-Night Wipe",
+            category: "VFX",
+            modelTag: "Runway / LTX-Video",
+            body: "Locked-off wide architectural shot of a narrow heritage alleyway; as a dark silhouette walks across the immediate foreground wiping the frame, daylight seamlessly transitions to rain-slicked midnight illuminated by warm glowing shopfronts. Exact perspective lock.",
+            createdAt: 1765001400
+        ),
+
+        // AUDIO, DIALOGUE & FOLEY
+        VaultPrompt(
             id: "vp_4",
             title: "Eleven v3 Directed Whispered VO",
             category: "Audio",
             modelTag: "ElevenLabs v3",
             body: "[low, tense whisper] [slow pace] Every silence in this courtyard has a memory... [quiet breath] and tonight, it remembers your name.",
             createdAt: 1765000300
+        ),
+        VaultPrompt(
+            id: "vp_16",
+            title: "Foley & Room-Tone Ambience Bed Prompt",
+            category: "Audio",
+            modelTag: "ElevenLabs SFX / MMAudio",
+            body: "Distant low rolling monsoon thunder over a quiet stone courtyard, soft rain pattering on terracotta roof tiles, subtle wooden door creak in the background, warm natural room tone, zero music, broadcast clean 48kHz stereo.",
+            createdAt: 1765001500
+        ),
+        VaultPrompt(
+            id: "vp_17",
+            title: "Emotional Dialogue Break & Breath Direction",
+            category: "Audio",
+            modelTag: "ElevenLabs v3 / Kokoro",
+            body: "[restrained anger, steady cadence] You didn't build this city to protect anyone. [short pause, exhale] You built it so nobody could leave.",
+            createdAt: 1765001600
+        ),
+
+        // COMFYUI & OPEN WORKFLOWS
+        VaultPrompt(
+            id: "vp_18",
+            title: "Wan 2.2 I2V Camera Motion Lock Recipe",
+            category: "ComfyUI",
+            modelTag: "ComfyUI · Wan 2.2",
+            body: "Workflow settings: Wan2.2-I2V-14B-FP8 | 720x1280 (9:16) | 81 frames @ 24fps | Shift 5.0 | CFG 3.5 | UniPC 28 steps | Nag/Teacache 0.15 | Start with locked keyframe PNG + subtle 15% camera dolly prompt to preserve face identity without morphing.",
+            createdAt: 1765001700
+        ),
+        VaultPrompt(
+            id: "vp_19",
+            title: "LTX-Video Fast Previs Animatic Graph",
+            category: "ComfyUI",
+            modelTag: "ComfyUI · LTX-Video",
+            body: "Workflow settings: LTX-Video-0.9.7-13B | 768x512 rapid blocking pass | 97 frames | STG guidance 1.0 | 20 Euler steps (~12s render on Apple Silicon / 4090) — ideal for testing blocking, 180-degree cuts, and pacing before spending credits on hero renders.",
+            createdAt: 1765001800
+        ),
+        VaultPrompt(
+            id: "vp_20",
+            title: "35mm Film Emulation Color Grade LUT Spec",
+            category: "Color & Edit",
+            modelTag: "DaVinci Resolve · ACES",
+            body: "Node tree: CST (Rec.709 -> DaVinci Wide Gamut) -> Exposure & Contrast Pivot (0.435) -> Split Tone (warm amber highlights +3%, cool cyan shadows -2%) -> Kodak 2383 D65 Print LUT @ 45% -> Subtle 35mm Halation (Red threshold 0.82) -> Fine organic grain 0.18 -> CST Out.",
+            createdAt: 1765001900
         )
     ]
 }

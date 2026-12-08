@@ -32,7 +32,7 @@
 ### Highlights
 
 - **Personal, Visual-First Home Deck:** Clean single-line greeting with collapsible summary disclosures (**Morning Scoop Brief**, **Watchlist Radar**, **Trending on the Web**, and **Featured Across the Web**) — click any summary heading to explore deeper, backed by live Open Graph photography + contextual cinema artwork across every card.
-- **Built-In Offline Human Voice Anchor (Zero API Keys):** Ships with an embedded universal **Kokoro-82M** neural voice engine featuring two natural human voices — **Bella (Female)** and **Michael (Male)** — with gapless background prefetching to read your Morning Brief, Latest 5 Drops, or any open article aloud while you edit.
+- **Built-In Offline Human Studio Voices — Maya & Dev (Zero API Keys):** Ships with an embedded universal **Kokoro-82M** neural voice engine featuring **Maya (Female)** and **Dev (Male)** — delivering conversational, bite-sized spoken cinema rundowns while you edit, with gapless background prefetching.
 - **1-Click In-App Auto-Updater:** Checks `github.com/neomyth-ai/scoop-ai` Releases automatically and installs new versions directly inside Scoop.ai with live progress and atomic relaunch — never manually redownload a DMG again.
 - **Public Google SSO & Supabase Cloud Sync:** Sign in with Google via OAuth 2.0 PKCE + Supabase Free Tier (`Row Level Security`) to sync your **Saved & Projects** folders, **Director Notes**, **Prompt & ComfyUI Vault**, **Watchlist Radar**, custom feeds, YouTube channels, and Instagram creators across every Mac.
 - **AI Filmmaker Power Suite:**
