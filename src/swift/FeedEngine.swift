@@ -168,16 +168,16 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .rss("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml")
             ),
 
-            // 2. GitHub Repos — AI Filmmaking Priority + Trending New AI Video/Creative Drops
+            // 2. Trending & New GitHub Repos (exact v2.4.0 live queries)
             SourceJob(
                 id: "gh_video_repos",
-                name: "GitHub AI Cinema",
+                name: "GitHub AI Video",
                 category: .repos,
                 kind: .githubRepos(
                     query: "(comfyui OR \"video generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
                     sort: "stars",
-                    perPage: 18,
-                    tagHint: "Cinema Repo"
+                    perPage: 16,
+                    tagHint: "Repo"
                 )
             ),
             SourceJob(
@@ -187,45 +187,23 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .githubRepos(
                     query: "video generation ai created:>\(d90)",
                     sort: "stars",
-                    perPage: 16,
+                    perPage: 14,
                     tagHint: "New Repo"
                 )
             ),
             SourceJob(
-                id: "gh_cinema_engines",
-                name: "GitHub Video Engines",
-                category: .repos,
-                kind: .githubRepos(
-                    query: "(wan2 OR ltx-video OR hunyuanvideo OR framepack OR liveportrait) pushed:>\(d60)",
-                    sort: "stars",
-                    perPage: 14,
-                    tagHint: "Video Engine"
-                )
-            ),
-            SourceJob(
                 id: "gh_comfy_nodes",
-                name: "ComfyUI Film Nodes",
+                name: "GitHub ComfyUI Nodes",
                 category: .repos,
                 kind: .githubRepos(
                     query: "comfyui video pushed:>\(d30)",
                     sort: "updated",
-                    perPage: 16,
+                    perPage: 14,
                     tagHint: "ComfyUI"
                 )
             ),
 
-            // 3. Agent Skills, Cinema MCP Servers & Broader MCP/Skills Ecosystem
-            SourceJob(
-                id: "gh_mcp_creative",
-                name: "Cinema MCP Servers",
-                category: .skills,
-                kind: .githubRepos(
-                    query: "mcp (blender OR comfyui OR ffmpeg OR davinci) pushed:>\(d90)",
-                    sort: "stars",
-                    perPage: 16,
-                    tagHint: "Film MCP"
-                )
-            ),
+            // 3. New Agent Skills, MCP Servers & Workflows (exact v2.4.0 live queries)
             SourceJob(
                 id: "gh_agent_skills",
                 name: "GitHub Agent Skills",
@@ -233,18 +211,18 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .githubRepos(
                     query: "claude skills pushed:>\(d60)",
                     sort: "stars",
-                    perPage: 18,
+                    perPage: 16,
                     tagHint: "Skill"
                 )
             ),
             SourceJob(
-                id: "gh_mcp_broad",
-                name: "GitHub MCP Servers",
+                id: "gh_mcp_creative",
+                name: "GitHub Creative MCP",
                 category: .skills,
                 kind: .githubRepos(
-                    query: "mcp-server (video OR audio OR image OR 3d) pushed:>\(d90)",
+                    query: "mcp-server (video OR ffmpeg OR blender OR audio) pushed:>\(d90)",
                     sort: "stars",
-                    perPage: 16,
+                    perPage: 14,
                     tagHint: "MCP"
                 )
             ),
@@ -252,7 +230,7 @@ final class FeedEngine: @unchecked Sendable {
                 id: "gnews_skills_mcp",
                 name: "Skills & MCP Wire",
                 category: .skills,
-                kind: .rss("https://news.google.com/rss/search?q=(%22Claude+skills%22+OR+%22agent+skills%22+OR+%22MCP+server%22+OR+%22Blender+MCP%22+OR+%22ComfyUI+MCP%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22Claude+skills%22+OR+%22agent+skills%22+OR+%22MCP+server%22+OR+%22Model+Context+Protocol%22)+when:14d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "hn_creative_ai",
@@ -362,9 +340,6 @@ final class FeedEngine: @unchecked Sendable {
             }
         }
 
-        // Always include curated Studio-Grade AI Filmmaking MCPs & Skills so the Skills tab is rich and 100% cinema-focused
-        allItems.append(contentsOf: curatedFilmmakingSkillsMCP(nowEpoch: Date().timeIntervalSince1970))
-
         // Retain previously cached items for any source that temporarily failed (e.g., GitHub 10/min rate limit)
         if let prevCache = loadCachedPayload() {
             let failedSourceNames = Set(statuses.filter { !$0.ok || $0.count == 0 }.map { $0.name })
@@ -374,8 +349,9 @@ final class FeedEngine: @unchecked Sendable {
             }
         }
 
-        // Priority-Boost AI Filmmaking items to the top WITHOUT dropping broader AI repos, skills, models, or news!
+        // Priority-boost AI Filmmaking news/models gently while preserving exact natural GitHub Repos & Skills/MCP ranking!
         allItems = allItems.map { item in
+            guard item.category != .repos && item.category != .skills else { return item }
             let isFilm = isCinemaRelevant(title: item.title, summary: item.summary, tags: item.tags, category: item.category)
             guard isFilm else { return item }
             return FeedItem(
@@ -391,7 +367,7 @@ final class FeedEngine: @unchecked Sendable {
                 author: item.author,
                 tags: item.tags,
                 metrics: item.metrics,
-                score: item.score * 1.45 + 35.0
+                score: item.score * 1.25 + 15.0
             )
         }
 

@@ -10,8 +10,8 @@
     home: { label: "Home", sub: "Director's AI Filmmaking Briefing", short: "HOME" },
     all: { label: "All Cinema Feed", sub: "100% AI filmmaking news, models, repos & post craft", short: "CINEMA" },
     filmmaking: { label: "AI Filmmaking", sub: "Veo, Kling, Runway, Seedance, Sora & virtual production", short: "AI FILM" },
-    repos: { label: "Cinema Repos", sub: "Open-source AI video engines, ComfyUI, VFX & lip-sync", short: "REPO" },
-    skills: { label: "Film Skills & MCP", sub: "Blender, DaVinci, ComfyUI, ElevenLabs & director MCPs", short: "FILM MCP" },
+    repos: { label: "Repos", sub: "Trending GitHub AI video, ComfyUI & open-source repos", short: "REPO" },
+    skills: { label: "Skills & MCP", sub: "Claude agent skills, workflows & creative MCP servers", short: "SKILL" },
     tools: { label: "Post & Audio", sub: "DaVinci Resolve, Premiere, After Effects, Foley & VO", short: "POST" },
     models: { label: "Cinema Models", sub: "Open video, image-to-video, 3D & foley audio weights", short: "MODEL" },
     videos: { label: "YouTube Cinema", sub: "Top AI filmmaking breakdowns & latest director drops", short: "VIDEO" },
@@ -1107,11 +1107,10 @@
   }
 
   function getItemVisualSrc(item) {
-    // Prefer real source photography; skip generic text-heavy GitHub/HF social banners in favor of our topic-matched cinema artwork when missing
+    // Always show the real site / GitHub repo / developer / HuggingFace OpenGraph preview when available;
+    // only fall back to our topic-matched cinema covers when an article truly has no image!
     const url = (item && item.imageURL) ? String(item.imageURL).trim() : "";
-    if (url && !url.includes("opengraph.githubassets.com") && !url.includes("cdn-thumbnails.huggingface.co")) {
-      return url;
-    }
+    if (url) return url;
     return pickTopicCinemaCover(item);
   }
 
