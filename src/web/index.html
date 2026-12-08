@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scoop.ai — created by NeoMyth</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Interactive Mouse-Reactive Liquid Cinema Canvas -->
+  <div class="ambient-stage" aria-hidden="true">
+    <canvas class="ambient-canvas" id="ambientCanvas"></canvas>
+    <div class="ambient-orb orb-orange"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-lime"></div>
+    <svg class="hero-ribbon" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M520 -40 C580 120, 740 200, 825 145 C895 100, 865 25, 795 40 C725 55, 725 180, 860 215 C990 250, 1110 210, 1240 270"
+            stroke="currentColor" stroke-width="26" stroke-linecap="round" opacity="0.065"/>
+    </svg>
+  </div>
+
+  <!-- APP SHELL: Floating Liquid Glass Sidebar + Main Viewport -->
+  <div class="app-shell" id="appShell">
+
+    <!-- LEFT FLOATING LIQUID GLASS SIDEBAR NAVIGATION -->
+    <aside class="sidebar glass-surface" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top-drag" id="sidebarDragZone">
+        <div class="traffic-light-spacer-side"></div>
+      </div>
+
+      <div class="sidebar-brand-row">
+        <div class="brand-lockup" id="brandHomeBtn" title="Scoop.ai — Go Home (⌘1)">
+          <span class="brand-mark-3d" aria-hidden="true">
+            <img src="logo_s.png" alt="Scoop.ai" class="brand-logo-s" />
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">Scoop<span class="brand-dot">.</span>ai</span>
+            <span class="brand-sub">created by <strong>NeoMyth</strong></span>
+          </div>
+        </div>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar (⌘\)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="16" rx="4"/>
+            <path d="M9 4v16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="categoryBar">
+        <div class="nav-group-label">OVERVIEW</div>
+        <button class="nav-item active" data-cat="home" data-accent="orange" title="Home Briefing (⌘1)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="icHome" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9B52"/><stop offset="0.55" stop-color="#FA681E"/><stop offset="1" stop-color="#C93B08"/></linearGradient>
+                <linearGradient id="icShine" x1="12" y1="2" x2="12" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icHome)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M7 11.4L12 7.2L17 11.4V16.6C17 17.15 16.55 17.6 16 17.6H13.6V14.2H10.4V17.6H8C7.45 17.6 7 17.15 7 16.6V11.4Z" fill="#FFFFFF" fill-opacity="0.96"/>
+            </svg>
+          </span>
+          <span class="nav-label">Home</span>
+          <span class="nav-badge badge-live">LIVE</span>
+        </button>
+
+        <button class="nav-item" data-cat="all" data-accent="dark" title="All Live Feed (⌘2)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icAll" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA"/><stop offset="0.55" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icAll)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <rect x="6.5" y="7.5" width="11" height="2.1" rx="1.05" fill="#FFFFFF"/>
+              <rect x="6.5" y="11" width="11" height="2.1" rx="1.05" fill="#FFFFFF" fill-opacity="0.9"/>
+              <rect x="6.5" y="14.5" width="7.2" height="2.1" rx="1.05" fill="#FFFFFF" fill-opacity="0.82"/>
+            </svg>
+          </span>
+          <span class="nav-label">All Live Feed</span>
+          <span class="nav-count" id="count-all">0</span>
+        </button>
+
+        <div class="nav-group-label">DISCOVER</div>
+        <button class="nav-item" data-cat="filmmaking" data-accent="orange" title="AI Filmmaking (⌘3)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icFilm" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB168"/><stop offset="0.5" stop-color="#FA681E"/><stop offset="1" stop-color="#D94206"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icFilm)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <rect x="6.2" y="8.2" width="11.6" height="8.4" rx="2.4" fill="#FFFFFF" fill-opacity="0.95"/>
+              <path d="M10.4 10.4L14.4 12.4L10.4 14.4V10.4Z" fill="#FA681E"/>
+              <path d="M7.5 7L10.2 5.8M11.6 7L14.3 5.8M15.4 7L17.2 6.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">AI Filmmaking</span>
+          <span class="nav-count" id="count-filmmaking">0</span>
+        </button>
+
+        <button class="nav-item" data-cat="repos" data-accent="violet" title="GitHub Repos (⌘4)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icRepo" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#B89BFF"/><stop offset="0.55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4F2FE6"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icRepo)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <circle cx="9" cy="8.2" r="1.8" fill="#FFFFFF"/>
+              <circle cx="9" cy="15.8" r="1.8" fill="#FFFFFF"/>
+              <circle cx="15.4" cy="11.8" r="1.8" fill="#FFFFFF"/>
+              <path d="M9 10V14M10.6 8.8C12.8 9 13.8 10 14.2 10.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">GitHub Repos</span>
+          <span class="nav-count" id="count-repos">0</span>
+        </button>
+
+        <button class="nav-item" data-cat="skills" data-accent="lime" title="Agent Skills & MCP (⌘5)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icSkill" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#DEFF70"/><stop offset="0.55" stop-color="#A8E820"/><stop offset="1" stop-color="#65A30D"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSkill)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M13 6.2L7.8 12.8H11.8L11 17.8L16.2 11.2H12.2L13 6.2Z" fill="#131908"/>
+            </svg>
+          </span>
+          <span class="nav-label">Skills & MCP</span>
+          <span class="nav-count" id="count-skills">0</span>
+        </button>
+
+        <button class="nav-item" data-cat="tools" data-accent="obsidian" title="Editing & Audio Tools (⌘6)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icTool" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.55" stop-color="#0284C7"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icTool)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M6.8 9.2H17.2M6.8 14.8H17.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="10.2" cy="9.2" r="2.1" fill="#FFFFFF"/>
+              <circle cx="14.2" cy="14.8" r="2.1" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="nav-label">Editing Tools</span>
+          <span class="nav-count" id="count-tools">0</span>
+        </button>
+
+        <button class="nav-item" data-cat="models" data-accent="lilac" title="Open Models & Papers (⌘7)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icModel" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#F0ABFC"/><stop offset="0.55" stop-color="#C026D3"/><stop offset="1" stop-color="#86198F"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icModel)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M12 6.4L17 9.4V15L12 18L7 15V9.4L12 6.4Z" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M12 12.2L17 9.4M12 12.2L7 9.4M12 12.2V18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Models & Papers</span>
+          <span class="nav-count" id="count-models">0</span>
+        </button>
+
+        <div class="nav-group-label">SOCIAL & LIBRARY</div>
+        <button class="nav-item" data-cat="videos" data-accent="yt" title="YouTube AI Cinema Videos (⌘8)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icYT" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FF6B72"/><stop offset="0.5" stop-color="#EF233C"/><stop offset="1" stop-color="#B91C1C"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icYT)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M9.8 8.3L16.2 12L9.8 15.7V8.3Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="nav-label">YouTube Videos</span>
+          <span class="nav-count" id="count-videos">10</span>
+        </button>
+
+        <button class="nav-item" data-cat="instagram" data-accent="ig" title="Instagram AI Reels (⌘9)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icIG" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#FBBF24"/><stop offset="0.45" stop-color="#EC4899"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icIG)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <rect x="6.8" y="6.8" width="10.4" height="10.4" rx="3.2" stroke="#FFFFFF" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="2.4" stroke="#FFFFFF" stroke-width="1.7"/>
+              <circle cx="15" cy="9" r="0.9" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="nav-label">Instagram Reels</span>
+          <span class="nav-count" id="count-instagram">12</span>
+        </button>
+
+        <button class="nav-item" data-cat="saved" data-accent="orange" title="Saved Library & Project Collections (⌘0)">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icSave" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FCD34D"/><stop offset="0.55" stop-color="#F59E0B"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icSave)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M8.2 7.2C8.2 6.65 8.65 6.2 9.2 6.2H14.8C15.35 6.2 15.8 6.65 15.8 7.2V17.4L12 14.8L8.2 17.4V7.2Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="nav-label">Saved & Projects</span>
+          <span class="nav-count" id="count-saved">0</span>
+        </button>
+
+        <div class="nav-group-label">STUDIO TOOLS</div>
+        <button class="nav-item" data-cat="radar" data-accent="violet" title="AI Model & Tool Version Radar">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icRadar" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#5EEAD4"/><stop offset="0.55" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icRadar)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <circle cx="12" cy="12" r="5.4" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+              <circle cx="12" cy="12" r="2.3" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M12 12L16.2 7.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Model Radar</span>
+          <span class="nav-count" id="count-radar">12</span>
+        </button>
+
+        <button class="nav-item" data-cat="vault" data-accent="lime" title="Cloud-Synced Prompt & ComfyUI Workflow Vault">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs><linearGradient id="icVault" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4ADE80"/><stop offset="0.55" stop-color="#16A34A"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs>
+              <rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#icVault)"/>
+              <rect x="3" y="3" width="18" height="9" rx="5.2" fill="url(#icShine)"/>
+              <path d="M12 6.6L17.4 9.5L12 12.4L6.6 9.5L12 6.6Z" fill="#FFFFFF"/>
+              <path d="M7.2 12.6L12 15.2L16.8 12.6M7.2 15.4L12 18L16.8 15.4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-label">Prompt Vault</span>
+          <span class="nav-count" id="count-vault">4</span>
+        </button>
+      </nav>
+
+      <!-- Pinned Sidebar Footer: Theme + Wires Health + Google Profile -->
+      <div class="sidebar-footer">
+        <button class="sidebar-wire-pill" id="liveStatusBtn" title="View live feed sources & health">
+          <span class="pulse-dot" id="livePulseDot"></span>
+          <span class="nav-label" id="liveStatusText">Syncing wires…</span>
+        </button>
+
+        <!-- 3-Way Liquid Glass Theme Toggle (Auto / Light / Dark) -->
+        <div class="theme-switcher sidebar-theme-switcher" id="themeSwitcher" role="radiogroup" aria-label="Appearance Mode">
+          <div class="theme-slider" id="themeSlider"></div>
+          <button class="theme-btn" data-theme-mode="auto" title="Auto (Follow macOS)"><span>Auto</span></button>
+          <button class="theme-btn" data-theme-mode="light" title="Light Mode"><span>Light</span></button>
+          <button class="theme-btn" data-theme-mode="dark" title="Dark Mode"><span>Dark</span></button>
+        </div>
+
+        <!-- Google Profile & Cloud Sync Card -->
+        <button class="sidebar-profile-card" id="profileTriggerBtn" title="Profile & Google Cloud Sync">
+          <span class="profile-pill-avatar" id="topbarAvatar">
+            <svg width="14" height="14" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            </svg>
+          </span>
+          <div class="sidebar-profile-meta nav-label">
+            <span class="sidebar-profile-name" id="topbarProfileName">Sign in with Google</span>
+            <span class="sidebar-profile-sub" id="topbarProfileSub">Cloud Sync & Profile</span>
+          </div>
+          <span class="cloud-sync-dot hidden" id="topbarCloudDot"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN (Clean Minimal Topbar + Scrollable Viewport) -->
+    <div class="workspace-col">
+
+      <!-- CLEAN MINIMAL LIQUID GLASS TOPBAR -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left" id="windowDragZone">
+          <button class="icon-glass-btn top-home-btn active" id="topHomeBtn" title="Home Briefing (⌘1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="crumb-title" id="topbarCrumbTitle">Home</span>
+            <span class="crumb-sep">·</span>
+            <span class="crumb-sub" id="topbarCrumbSub">AI Filmmaking Daily Briefing</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Liquid Glass Search Input -->
+          <div class="glass-search" id="searchBox">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7.5"/>
+              <path d="M20 20L16.4 16.4"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search films, repos, skills, tools…" autocomplete="off" spellcheck="false" />
+            <button class="search-clear hidden" id="searchClearBtn" aria-label="Clear search">×</button>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </div>
+
+          <!-- AI Voice Assistant Quick Trigger -->
+          <button class="topbar-voice-pill" id="topbarVoiceBtn" title="Open Scoop AI Voice Assistant (Listen to Morning Brief & Latest Drops)">
+            <span class="voice-eq-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>AI Voice</span>
+          </button>
+
+          <!-- Refresh Button -->
+          <button class="icon-glass-btn" id="refreshBtn" title="Refresh Live Feed (⌘R)">
+            <svg class="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+          </button>
+
+          <!-- Settings / Sources Button -->
+          <button class="icon-glass-btn" id="settingsBtn" title="Sources & Settings (⌘,)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <path d="M4 7h16M4 17h16"/>
+              <circle cx="9" cy="7" r="2.5" fill="var(--bg-canvas)"/>
+              <circle cx="15" cy="17" r="2.5" fill="var(--bg-canvas)"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE VIEWPORT -->
+      <main class="main-scroll" id="mainScroll">
+        <div class="content-shell">
+
+          <!-- IN-APP AUTO-UPDATER BANNER (GitHub Releases · Zero Manual Reinstall) -->
+          <div class="update-banner glass-card hidden" id="updateBanner">
+            <div class="update-banner-left">
+              <span class="corner-pip pip-orange"></span>
+              <div>
+                <div class="update-banner-title" id="updateBannerTitle">Scoop.ai Update Available</div>
+                <div class="update-banner-sub" id="updateBannerSub">Download and install automatically inside the app.</div>
+              </div>
+            </div>
+            <div class="update-banner-right">
+              <div class="update-prog-track hidden" id="updateBannerProgTrack"><div class="update-prog-fill" id="updateBannerProgFill"></div></div>
+              <button class="btn-primary" id="updateInstallBtn" style="height:32px;padding:0 14px;font-size:12px;">Update &amp; Relaunch</button>
+              <button class="icon-glass-btn" id="updateDismissBtn" style="width:28px;height:28px;font-size:14px;" title="Later">×</button>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               DEDICATED EDITORIAL HOMEPAGE VIEW (HOME)
+               =============================================================== -->
+          <div id="homeView">
+            <!-- Personal Minimal Greeting Header (Single Line) -->
+            <section class="hero-header home-hero home-hero-compact">
+              <div class="hero-left">
+                <div class="eyebrow-row">
+                  <span class="corner-pip pip-orange"></span>
+                  <span class="eyebrow-label" id="homeDateLabel">DAILY AI FILMMAKING BRIEFING · NEOMYTH</span>
+                </div>
+                <h1 class="hero-title hero-single-line">
+                  <span id="homeGreeting">Good evening</span>
+                  <span class="hero-dash">·</span>
+                  <span class="pill-highlight">Scoop.</span>
+                </h1>
+              </div>
+              <div class="hero-right hero-right-actions">
+                <button class="hero-listen-pill" id="heroListenBriefBtn" title="Listen to today's Morning Brief with built-in realistic human voice">
+                  <span class="hero-listen-orb">▶</span>
+                  <span>Listen to Brief</span>
+                </button>
+                <div class="hero-meta-card glass-card">
+                  <span class="corner-pip pip-dark"></span>
+                  <div class="meta-label">LIVE SYNC</div>
+                  <div class="meta-time" id="lastSyncClock">Just now</div>
+                  <div class="meta-sub" id="lastSyncDetail">19 live wires</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 0A: COLLAPSIBLE MORNING SCOOP BRIEF (Summary First · Click to Expand) -->
+            <section class="brief-section home-disclosure" id="morningBriefSection" data-disclosure="brief">
+              <div class="brief-card glass-card disclosure-card">
+                <div class="disclosure-head" data-toggle-disclosure="brief" role="button" tabindex="0" aria-expanded="false">
+                  <div class="disclosure-left">
+                    <span class="disclosure-icon icon-violet">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>
+                    </span>
+                    <div class="disclosure-copy">
+                      <div class="disclosure-title-row">
+                        <h2 class="brief-title">Morning Scoop Brief</h2>
+                        <span class="disclosure-pill">60s Digest</span>
+                      </div>
+                      <p class="disclosure-preview" id="briefSubtitle">Tap to expand 5 curated highlights — or press Listen to hear them hands-free.</p>
+                    </div>
+                  </div>
+                  <div class="disclosure-right">
+                    <button class="btn-glass-sm" id="briefListenBtn" title="Listen to Morning Brief aloud">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span>Listen</span>
+                    </button>
+                    <button class="btn-primary" id="generateBriefBtn" style="height:30px;padding:0 12px;font-size:11.5px;">Refresh</button>
+                    <span class="disclosure-chevron" aria-hidden="true">▾</span>
+                  </div>
+                </div>
+                <div class="disclosure-body hidden" id="disclosureBody-brief">
+                  <div class="brief-bullets" id="briefBullets"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 0B: COLLAPSIBLE WATCHLIST RADAR (Summary First · Click to Expand) -->
+            <section class="watchlist-section home-disclosure" id="watchlistRadarSection" data-disclosure="watchlist">
+              <div class="watchlist-bar glass-card disclosure-card">
+                <div class="disclosure-head" data-toggle-disclosure="watchlist" role="button" tabindex="0" aria-expanded="false">
+                  <div class="disclosure-left">
+                    <span class="disclosure-icon icon-lime">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>
+                    </span>
+                    <div class="disclosure-copy">
+                      <div class="disclosure-title-row">
+                        <span class="watchlist-heading">Watchlist Radar</span>
+                        <span class="toolbar-count" id="watchlistHitCount">0 matches</span>
+                      </div>
+                      <p class="disclosure-preview" id="watchlistPreview">Tracking Veo, Kling, ComfyUI, DaVinci &amp; more — click to inspect live matches.</p>
+                    </div>
+                  </div>
+                  <div class="disclosure-right">
+                    <span class="disclosure-chevron" aria-hidden="true">▾</span>
+                  </div>
+                </div>
+                <div class="disclosure-body hidden" id="disclosureBody-watchlist">
+                  <div class="watchlist-expand-tools">
+                    <div class="watchlist-pills" id="watchlistPills"></div>
+                    <form class="watchlist-add-form" id="watchlistAddForm">
+                      <input type="text" id="watchlistInput" placeholder="Pin keyword (e.g. Veo 3.1, Seedance)…" autocomplete="off" spellcheck="false" />
+                      <button type="submit" class="btn-glass-sm">+ Watch</button>
+                    </form>
+                  </div>
+                  <div class="watchlist-matches" id="watchlistMatches"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 1: VISUAL LEAD HERO + COLLAPSIBLE TRENDING ON THE WEB -->
+            <section class="home-lead-section" id="homeLeadSection">
+              <div class="home-lead-grid">
+                <article class="lead-hero-card glass-specular" id="homeLeadCard">
+                  <!-- Populated dynamically with #1 visual featured story -->
+                </article>
+                <div class="trending-rail glass-card disclosure-card" id="trendingDisclosureCard" data-disclosure="trending">
+                  <div class="disclosure-head trending-disc-head" data-toggle-disclosure="trending" role="button" tabindex="0" aria-expanded="false">
+                    <div class="disclosure-left" style="min-width:0;">
+                      <span class="disclosure-icon icon-orange">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                      </span>
+                      <div class="disclosure-copy">
+                        <div class="disclosure-title-row">
+                          <h3 class="trending-rail-title">Trending on the Web</h3>
+                          <span class="disclosure-pill">Top 4</span>
+                        </div>
+                        <p class="disclosure-preview" id="trendingPreview">Click to explore rising repos, models &amp; filmmaking drops.</p>
+                      </div>
+                    </div>
+                    <div class="disclosure-right">
+                      <button class="btn-glass-sm" id="homeJumpAllBtn" style="height:28px;padding:0 10px;font-size:11px;">All →</button>
+                      <span class="disclosure-chevron" aria-hidden="true">▾</span>
+                    </div>
+                  </div>
+                  <div class="trending-preview-thumbs" id="trendingPreviewThumbs" data-toggle-disclosure="trending"></div>
+                  <div class="disclosure-body hidden" id="disclosureBody-trending">
+                    <div class="trending-rail-list" id="homeTrendingList"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 2: COLLAPSIBLE FEATURED ACROSS THE WEB (Summary First · Click to Expand) -->
+            <section class="spotlight-section home-disclosure" id="spotlightSection" data-disclosure="featured">
+              <div class="glass-card disclosure-card featured-disclosure-shell">
+                <div class="disclosure-head" data-toggle-disclosure="featured" role="button" tabindex="0" aria-expanded="false">
+                  <div class="disclosure-left">
+                    <span class="disclosure-icon icon-orange">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                    <div class="disclosure-copy">
+                      <div class="disclosure-title-row">
+                        <h2 class="section-title" style="font-size:16.5px;">Featured Across the Web</h2>
+                        <span class="section-badge">3 PILLARS</span>
+                      </div>
+                      <p class="disclosure-preview" id="featuredPreview">Top picks in AI Filmmaking, Open-Source Repos &amp; Skills — click to explore.</p>
+                    </div>
+                  </div>
+                  <div class="disclosure-right">
+                    <span class="disclosure-chevron" aria-hidden="true">▾</span>
+                  </div>
+                </div>
+                <div class="disclosure-body hidden" id="disclosureBody-featured">
+                  <div class="spotlight-grid" id="spotlightGrid" style="padding-top:14px;"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 3: TRENDING REPOS & OPEN MODELS HORIZONTAL STRIP -->
+            <section class="home-carousel-section" id="homeReposSection">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Hot Repos & Open Video Models</h2>
+                  <p class="section-desc">New open-source filmmaking repositories, ComfyUI pipelines, and trending Hugging Face weights.</p>
+                </div>
+                <button class="btn-glass-sm" id="homeJumpReposBtn">Browse All Repos ↗</button>
+              </div>
+              <div class="repos-carousel" id="homeReposCarousel"></div>
+            </section>
+
+            <!-- HOME BLOCK 4: LIVE PULSE BENTO (Obsidian Visual Spotlight + 3 Metric Bars) -->
+            <section class="pulse-section" id="pulseSection">
+              <div class="pulse-grid">
+                <article class="feature-obsidian-card glass-specular" id="featureObsidianCard"></article>
+                <div class="metric-stack">
+                  <button class="metric-bar bar-orange glass-specular" id="metricTodayBtn" title="Browse fresh drops from last 24 hours">
+                    <div class="metric-left">
+                      <div class="metric-icon-ring">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="metric-value" id="statToday">0</div>
+                        <div class="metric-label">Fresh Drops in Last 24h</div>
+                      </div>
+                    </div>
+                    <span class="metric-arrow">↗</span>
+                  </button>
+
+                  <button class="metric-bar bar-violet glass-specular" id="metricReposBtn" title="Jump to GitHub Repos">
+                    <div class="metric-left">
+                      <div class="metric-icon-ring">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                          <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="metric-value" id="statReposSkills">0</div>
+                        <div class="metric-label">Live Repos, Skills & MCPs</div>
+                      </div>
+                    </div>
+                    <span class="metric-arrow">↗</span>
+                  </button>
+
+                  <button class="metric-bar bar-lime glass-specular" id="metricSourcesBtn" title="Inspect active live feed wires">
+                    <div class="metric-left">
+                      <div class="metric-icon-ring">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                          <circle cx="12" cy="12" r="3"/>
+                          <path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="metric-value" id="statSources">0/19</div>
+                        <div class="metric-label">Active Live Feed Wires</div>
+                      </div>
+                    </div>
+                    <span class="metric-arrow">↗</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- HOME BLOCK 5: LATEST VISUAL STORIES PREVIEW -->
+            <section class="home-latest-section" id="homeLatestSection">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Latest Visual Stories</h2>
+                  <p class="section-desc">Fresh articles, filmmaking breakdowns, and tool launches ready to read ad-free inside Scoop.AI.</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-glass-sm" id="homeJumpVideosBtn">YouTube Videos →</button>
+                  <button class="btn-glass-sm" id="homeJumpIGBtn">Instagram Reels →</button>
+                  <button class="btn-primary" id="homeSeeFullFeedBtn">See Full Live Feed →</button>
+                </div>
+              </div>
+              <div class="feed-container view-bento" id="homeLatestGrid"></div>
+            </section>
+
+            <!-- HOME BLOCK 6: CREATOR LAUNCHPAD 6-CELL GRID -->
+            <section class="launchpad-section">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Direct Creator Launchpad</h2>
+                  <p class="section-desc">Jump straight into leading AI filmmaking studios, open-weight hubs, and editing ecosystems.</p>
+                </div>
+                <span class="corner-pip pip-orange"></span>
+              </div>
+              <div class="launchpad-grid glass-card" id="launchpadGrid"></div>
+            </section>
+          </div>
+
+          <!-- ===============================================================
+               YOUTUBE AI FILMMAKING VIDEOS HUB (TOP 10 BEST + 5 LATEST PER CHANNEL)
+               =============================================================== -->
+          <section class="videos-hub hidden" id="videosHub">
+            <div class="videos-header-card glass-card">
+              <div class="videos-header-top">
+                <div>
+                  <div class="eyebrow-row" style="margin-bottom:6px;">
+                    <span class="corner-pip pip-orange"></span>
+                    <span class="eyebrow-label">CURATED YOUTUBE CHANNELS · IN-APP CINEMA PLAYER</span>
+                  </div>
+                  <h2 class="videos-hub-title">AI Cinema <span class="pill-highlight" style="font-size:0.9em;padding:0 14px 2px;">Videos</span></h2>
+                  <p class="section-desc">Top 10+ best videos across your channels plus the 5 latest uploads from every creator — playable directly inside Scoop.AI.</p>
+                </div>
+                <form class="yt-add-form" id="ytAddChannelForm">
+                  <input type="text" id="ytChannelInput" placeholder="Add @handle or YouTube channel URL…" autocomplete="off" spellcheck="false" required />
+                  <button type="submit" class="btn-primary" id="ytAddChannelBtn">+ Add Channel</button>
+                </form>
+              </div>
+
+              <div class="yt-channel-pills" id="ytChannelPills">
+                <!-- All Channels + individual removable channel pills -->
+              </div>
+            </div>
+
+            <!-- TOP 10+ BEST VIDEOS -->
+            <div class="yt-section" id="ytBestSection">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Top Best Videos Right Now</h2>
+                  <p class="section-desc">Highest-performing AI filmmaking, VFX, and ComfyUI videos across your selected channels.</p>
+                </div>
+                <span class="section-badge" id="ytBestBadge">TOP 12 PICKED LIVE</span>
+              </div>
+              <div class="yt-best-grid" id="ytBestGrid"></div>
+            </div>
+
+            <!-- LATEST 5 VIDEOS PER CHANNEL -->
+            <div class="yt-section" id="ytChannelsSection">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Latest 5 Videos by Channel</h2>
+                  <p class="section-desc">Organized shelf-by-shelf with live uploads and original thumbnails.</p>
+                </div>
+                <button class="btn-glass-sm" id="ytRefreshBtn">↻ Sync Channels</button>
+              </div>
+              <div class="yt-channel-shelves" id="ytChannelShelves"></div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               INSTAGRAM AI FILMMAKING REELS & POSTS HUB
+               =============================================================== -->
+          <section class="instagram-hub hidden" id="instagramHub">
+            <div class="ig-layout">
+              <aside class="ig-sidebar glass-card">
+                <div class="ig-sidebar-head">
+                  <div>
+                    <div class="eyebrow-label">AI CINEMA ON INSTAGRAM</div>
+                    <h2 class="ig-sidebar-title">Filmmaker Pages</h2>
+                  </div>
+                  <span class="corner-pip pip-orange"></span>
+                </div>
+
+                <form class="ig-add-form" id="igAddCreatorForm">
+                  <input type="text" id="igHandleInput" placeholder="Add @handle (e.g. runwayapp)" autocomplete="off" spellcheck="false" required />
+                  <button type="submit" class="btn-primary ig-add-btn">+</button>
+                </form>
+
+                <div class="ig-creator-list" id="igCreatorList"></div>
+
+                <div class="ig-tags-block">
+                  <div class="eyebrow-label" style="margin-bottom:8px;">EXPLORE HASHTAGS</div>
+                  <div class="ig-tag-pills" id="igTagPills">
+                    <button class="ig-hash-btn" data-ig-tag="aifilmmaking">#aifilmmaking</button>
+                    <button class="ig-hash-btn" data-ig-tag="aicinema">#aicinema</button>
+                    <button class="ig-hash-btn" data-ig-tag="aivideo">#aivideo</button>
+                    <button class="ig-hash-btn" data-ig-tag="comfyui">#comfyui</button>
+                    <button class="ig-hash-btn" data-ig-tag="runwayml">#runwayml</button>
+                    <button class="ig-hash-btn" data-ig-tag="klingai">#klingai</button>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="ig-stage-col">
+                <div class="ig-stage-toolbar glass-surface">
+                  <div class="ig-stage-left">
+                    <button class="icon-glass-btn ig-nav-btn" id="igBackBtn" title="Back">←</button>
+                    <button class="icon-glass-btn ig-nav-btn" id="igReloadBtn" title="Reload Instagram">↻</button>
+                    <div class="ig-active-meta">
+                      <span class="ig-active-handle" id="igActiveHandle">@runwayapp</span>
+                      <span class="ig-active-sub" id="igActiveSub">Live Reels & Posts · Sign in once inside WebKit to unlock full Reels</span>
+                    </div>
+                  </div>
+                  <div class="ig-stage-right">
+                    <div class="seg-control" id="igModeControl">
+                      <button class="seg-btn active" data-ig-mode="reels">Reels</button>
+                      <button class="seg-btn" data-ig-mode="posts">Posts</button>
+                    </div>
+                    <button class="btn-glass-sm" id="igResetLoginBtn" title="Clear stuck Instagram login and sign in with password / 2FA">Reset Login</button>
+                    <button class="btn-primary ig-ext-btn" id="igOpenExternalBtn">Open IG ↗</button>
+                  </div>
+                </div>
+
+                <div class="ig-viewport-shell glass-card" id="igNativeViewport">
+                  <div class="ig-viewport-placeholder">
+                    <div class="ig-loader-ring"></div>
+                    <div>Loading live Instagram AI Filmmaking feed…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               AI MODEL & TOOL VERSION RADAR HUB
+               =============================================================== -->
+          <section class="radar-hub hidden" id="radarHub">
+            <div class="videos-header-card glass-card">
+              <div class="videos-header-top">
+                <div>
+                  <div class="eyebrow-row" style="margin-bottom:6px;">
+                    <span class="corner-pip pip-violet"></span>
+                    <span class="eyebrow-label">LIVE SPEC MATRIX · VIDEO, AUDIO &amp; POST-PROD</span>
+                  </div>
+                  <h2 class="videos-hub-title">AI Model <span class="pill-highlight" style="background:var(--violet);font-size:0.9em;padding:0 14px 2px;">Radar</span></h2>
+                  <p class="section-desc">Track current versions, native audio/lip-sync support, open weights, and live Scoop.AI coverage across 12 essential AI cinema platforms.</p>
+                </div>
+                <div class="seg-control" id="radarFilterControl">
+                  <button class="seg-btn active" data-radar-cat="all">All (12)</button>
+                  <button class="seg-btn" data-radar-cat="video">Video Gen</button>
+                  <button class="seg-btn" data-radar-cat="open">Open Weights</button>
+                  <button class="seg-btn" data-radar-cat="post">Audio &amp; Post</button>
+                </div>
+              </div>
+            </div>
+            <div class="radar-grid" id="radarGrid"></div>
+          </section>
+
+          <!-- ===============================================================
+               CLOUD-SYNCED PROMPT & COMFYUI WORKFLOW VAULT
+               =============================================================== -->
+          <section class="vault-hub hidden" id="vaultHub">
+            <div class="videos-header-card glass-card">
+              <div class="videos-header-top">
+                <div>
+                  <div class="eyebrow-row" style="margin-bottom:6px;">
+                    <span class="corner-pip pip-lime"></span>
+                    <span class="eyebrow-label">CLOUD-SYNCED STUDIO RECIPES · 1-CLICK COPY</span>
+                  </div>
+                  <h2 class="videos-hub-title">Prompt &amp; Workflow <span class="pill-highlight" style="background:var(--lime);color:var(--lime-ink);font-size:0.9em;padding:0 14px 2px;">Vault</span></h2>
+                  <p class="section-desc">Store tested camera, practical lighting, VFX, ElevenLabs v3, and ComfyUI recipes — synced across all your Macs via Google Cloud.</p>
+                </div>
+                <div class="seg-control" id="vaultCatControl">
+                  <button class="seg-btn active" data-vault-cat="all">All</button>
+                  <button class="seg-btn" data-vault-cat="Lighting">Lighting</button>
+                  <button class="seg-btn" data-vault-cat="Camera">Camera</button>
+                  <button class="seg-btn" data-vault-cat="VFX">VFX</button>
+                  <button class="seg-btn" data-vault-cat="Audio">Audio</button>
+                  <button class="seg-btn" data-vault-cat="ComfyUI">ComfyUI</button>
+                </div>
+              </div>
+
+              <form class="vault-add-form" id="vaultAddForm">
+                <div class="vault-form-top">
+                  <input type="text" id="vaultTitleInput" placeholder="Recipe title (e.g. Rainy Night 50mm Anamorphic)" required />
+                  <select class="glass-select" id="vaultCatSelect">
+                    <option value="Lighting">Lighting</option>
+                    <option value="Camera">Camera</option>
+                    <option value="VFX">VFX</option>
+                    <option value="Dialogue">Dialogue</option>
+                    <option value="Audio">Audio</option>
+                    <option value="ComfyUI">ComfyUI</option>
+                  </select>
+                  <input type="text" id="vaultModelInput" placeholder="Target model (e.g. Veo 3.1 / Kling)" />
+                  <button type="submit" class="btn-primary">+ Save to Vault</button>
+                </div>
+                <textarea id="vaultBodyInput" rows="2" placeholder="Paste your tested prompt, negative block, or ComfyUI workflow link…" required></textarea>
+              </form>
+            </div>
+            <div class="vault-grid" id="vaultGrid"></div>
+          </section>
+
+          <!-- ===============================================================
+               CATEGORY / ALL FEED / SEARCH / SAVED STREAM VIEW
+               =============================================================== -->
+          <section class="feed-section hidden" id="feedSection">
+            <!-- Project Collections Strip (shown only in Saved & Projects tab) -->
+            <div class="collections-bar glass-card hidden" id="collectionsBar">
+              <div class="collections-top">
+                <div class="collections-pills" id="collectionsPills"></div>
+                <form class="collections-add-form" id="collectionAddForm">
+                  <input type="text" id="collectionNameInput" placeholder="New project folder (e.g. Paritala Ravi)…" autocomplete="off" />
+                  <button type="submit" class="btn-glass-sm">+ Folder</button>
+                </form>
+              </div>
+            </div>
+            <div class="feed-toolbar glass-surface">
+              <div class="toolbar-group">
+                <span class="toolbar-title" id="feedSectionHeading">All Live Intelligence</span>
+                <span class="toolbar-count" id="feedResultCount">0 items</span>
+              </div>
+              <div class="toolbar-controls">
+                <div class="seg-control" id="timeFilterControl">
+                  <button class="seg-btn active" data-time="all">All</button>
+                  <button class="seg-btn" data-time="24h">24h</button>
+                  <button class="seg-btn" data-time="7d">7d</button>
+                </div>
+                <div class="seg-control" id="sortControl">
+                  <button class="seg-btn active" data-sort="trending">Trending</button>
+                  <button class="seg-btn" data-sort="latest">Latest</button>
+                  <button class="seg-btn" data-sort="stars">Top Stars</button>
+                </div>
+                <div class="seg-control" id="viewModeControl">
+                  <button class="seg-btn active" data-view="bento" title="Bento Cards View">Bento</button>
+                  <button class="seg-btn" data-view="index" title="Editorial Index List View">Index</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="feed-container view-bento" id="feedContainer"></div>
+
+            <div class="empty-state hidden" id="emptyState">
+              <div class="empty-icon">✦</div>
+              <h3 id="emptyTitle">Nothing matched your filter</h3>
+              <p id="emptyDesc">Try clearing your search or returning Home.</p>
+              <button class="btn-primary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="app-footer">
+            <div class="footer-left">
+              <span class="footer-brand">Scoop.ai</span>
+              <span class="footer-sep">·</span>
+              <span>Created by <strong>NeoMyth</strong></span>
+            </div>
+            <div class="footer-right">
+              <span>Native Universal macOS App · Liquid Glass Edition</span>
+            </div>
+          </footer>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- LIQUID GLASS STORY INSPECTOR MODAL -->
+  <div class="modal-backdrop hidden" id="detailBackdrop" role="dialog" aria-modal="true">
+    <div class="detail-modal glass-modal" id="detailModal">
+      <div class="modal-top-bar">
+        <div class="detail-badges" id="detailBadges"></div>
+        <button class="icon-glass-btn modal-close-btn" id="detailCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="detail-hero-wrap hidden" id="detailHeroWrap">
+        <img id="detailHeroImg" alt="" />
+      </div>
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <div class="detail-meta-row" id="detailMetaRow"></div>
+      <p class="detail-summary" id="detailSummary"></p>
+
+      <div class="clone-box hidden" id="detailCloneBox">
+        <div class="clone-label">QUICK INSTALL / CLONE</div>
+        <div class="clone-row">
+          <code id="detailCloneCmd"></code>
+          <button class="btn-glass-sm" id="detailCopyCloneBtn">Copy</button>
+        </div>
+      </div>
+
+      <!-- Project Collection & Director Note Editor -->
+      <div class="detail-project-box" id="detailProjectBox">
+        <div class="clone-label">PROJECT COLLECTION &amp; DIRECTOR NOTE (CLOUD-SYNCED)</div>
+        <div class="detail-project-row">
+          <select class="glass-select" id="detailCollectionSelect"></select>
+          <input type="text" id="detailNoteInput" placeholder="Add a 1-line Director Note (e.g. Test for EP05 fire VFX)…" />
+          <button type="button" class="btn-glass-sm" id="detailSaveNoteBtn">Save Note</button>
+        </div>
+      </div>
+
+      <!-- GitHub README Quick-Preview & Skill Safety Inspector -->
+      <div class="readme-box hidden" id="detailReadmeBox">
+        <div class="readme-head">
+          <span class="clone-label" style="margin:0;">GITHUB README &amp; INSTALL INSPECTOR</span>
+          <span class="readme-safety-pill" id="detailSafetyPill">Inspecting…</span>
+        </div>
+        <div class="readme-commands" id="detailInstallCmds"></div>
+        <pre class="readme-preview" id="detailReadmeText">Loading README.md…</pre>
+      </div>
+
+      <div class="detail-tags" id="detailTags"></div>
+
+      <div class="detail-actions">
+        <button class="btn-primary-lg" id="detailOpenBtn">
+          <span>Read Ad-Free Inside App</span>
+          <span class="btn-arrow">↗</span>
+        </button>
+        <button class="btn-glass-lg" id="detailListenBtn">Listen</button>
+        <button class="btn-glass-lg" id="detailCopyLinkBtn">Copy Link</button>
+        <button class="btn-glass-lg" id="detailBookmarkBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIQUID GLASS SETTINGS & LIVE SOURCES MODAL -->
+  <div class="modal-backdrop hidden" id="settingsBackdrop" role="dialog" aria-modal="true">
+    <div class="settings-modal glass-modal" id="settingsModal">
+      <div class="modal-top-bar">
+        <div>
+          <div class="eyebrow-label">SCOOP.AI CONTROL CENTER</div>
+          <h2 class="settings-title">Live Sources & Preferences</h2>
+        </div>
+        <button class="icon-glass-btn modal-close-btn" id="settingsCloseBtn" aria-label="Close">×</button>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-block">
+          <div class="settings-block-title">Appearance, Alerts &amp; AI Morning Brief</div>
+          <div class="settings-row" style="margin-bottom:12px;">
+            <div>
+              <div class="row-label">Auto-Refresh Interval</div>
+              <div class="row-sub">Keep AI filmmaking news, repos, and skills fresh automatically.</div>
+            </div>
+            <select class="glass-select" id="refreshIntervalSelect">
+              <option value="5">Every 5 min</option>
+              <option value="15">Every 15 min</option>
+              <option value="30">Every 30 min</option>
+              <option value="60">Every 60 min</option>
+              <option value="0">Manual only</option>
+            </select>
+          </div>
+          <div class="settings-row" style="margin-bottom:12px;">
+            <div>
+              <div class="row-label">Watchlist macOS Notifications</div>
+              <div class="row-sub">Notify natively when new drops match your Watchlist Radar keywords.</div>
+            </div>
+            <label class="autosync-toggle">
+              <input type="checkbox" id="notificationsCheck" checked />
+              <span>Enabled</span>
+            </label>
+          </div>
+          <div class="settings-row" style="margin-bottom:12px;">
+            <div>
+              <div class="row-label">Interactive Mouse-Reactive Background</div>
+              <div class="row-sub">GPU-lightweight luminous cinema constellation &amp; liquid refraction waves that react to your cursor.</div>
+            </div>
+            <label class="autosync-toggle">
+              <input type="checkbox" id="interactiveBgCheck" checked />
+              <span>Enabled</span>
+            </label>
+          </div>
+          <div class="settings-row" style="margin-bottom:12px;">
+            <div style="flex:1;">
+              <div class="row-label">Gemini API Key (Optional · AI Brief + Gemini Neural Voice)</div>
+              <div class="row-sub">Unlocks Gemini 2.5 Flash executive briefs, Voice Q&amp;A, and studio Gemini 2.5 Neural human voices.</div>
+            </div>
+            <input type="password" class="glass-input-sm" id="geminiKeyInput" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="settings-row">
+            <div style="flex:1;">
+              <div class="row-label">ElevenLabs API Key (Optional · Studio Human Voice)</div>
+              <div class="row-sub">Unlocks ElevenLabs Flash v2.5 ultra-realistic studio voices (Aria, Roger, Sarah, George, Brian).</div>
+            </div>
+            <input type="password" class="glass-input-sm" id="elevenLabsKeyInput" placeholder="sk_…" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <div class="settings-block-title">Software Updates (In-App · GitHub Releases)</div>
+          <div class="settings-row">
+            <div>
+              <div class="row-label">Scoop.ai v2.3.0 · Automatic In-App Updates</div>
+              <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates install in 1 click without redownloading a DMG.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn-glass-sm" id="settingsCheckUpdateBtn">Check Now</button>
+              <button type="button" class="btn-primary hidden" id="settingsInstallUpdateBtn" style="height:30px;padding:0 12px;font-size:11.5px;">Install Update</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <div class="settings-block-title">Add Custom RSS / Atom Feed</div>
+          <form class="custom-feed-form" id="customFeedForm">
+            <input type="text" id="customFeedName" placeholder="Source Name (e.g. Runway Blog)" required />
+            <input type="url" id="customFeedURL" placeholder="https://example.com/feed.xml" required />
+            <select class="glass-select" id="customFeedCat">
+              <option value="filmmaking">AI Filmmaking</option>
+              <option value="repos">GitHub Repos</option>
+              <option value="skills">Agent Skills</option>
+              <option value="tools">Editing Tools</option>
+              <option value="models">Models & Papers</option>
+            </select>
+            <button type="submit" class="btn-primary">Add Feed</button>
+          </form>
+          <div class="custom-sources-list" id="customSourcesList"></div>
+        </div>
+
+        <div class="settings-block">
+          <div class="settings-block-title">Live Built-In Wires Health</div>
+          <div class="sources-health-grid" id="sourcesHealthGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIQUID GLASS PROFILE & GOOGLE CLOUD SYNC MODAL -->
+  <div class="modal-backdrop hidden" id="profileBackdrop" role="dialog" aria-modal="true">
+    <div class="profile-modal glass-modal" id="profileModal">
+      <div class="modal-top-bar">
+        <div>
+          <div class="eyebrow-label">ACCOUNT · CLOUD LIBRARY · SYNC</div>
+          <h2 class="settings-title">Profile & Google Cloud</h2>
+        </div>
+        <button class="icon-glass-btn modal-close-btn" id="profileCloseBtn" aria-label="Close">×</button>
+      </div>
+
+      <div class="profile-hero-card">
+        <div class="profile-hero-left">
+          <div class="profile-avatar-lg" id="profileAvatarLg">C</div>
+          <div>
+            <div class="profile-hero-name" id="profileHeroName">Creator</div>
+            <div class="profile-hero-email" id="profileHeroEmail">Local Mac Profile · Sign in to sync across Macs</div>
+            <div class="profile-sync-badge" id="profileSyncBadge">Local Only</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-stats-grid">
+        <div class="pstat-card pstat-orange">
+          <div class="pstat-val" id="pstatSaved">0</div>
+          <div class="pstat-lbl">Saved in Cloud</div>
+        </div>
+        <div class="pstat-card pstat-violet">
+          <div class="pstat-val" id="pstatFeeds">0</div>
+          <div class="pstat-lbl">Custom Feeds</div>
+        </div>
+        <div class="pstat-card pstat-lime">
+          <div class="pstat-val" id="pstatIG">12</div>
+          <div class="pstat-lbl">Instagram Pages</div>
+        </div>
+      </div>
+
+      <div class="settings-block">
+        <div class="settings-block-title">Public Google SSO &amp; Supabase Cloud Sync (Free Tier)</div>
+        <div id="googleSignedOutPanel">
+          <div class="google-signin-row">
+            <button class="btn-google" id="googleSignInBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+            <button class="btn-glass-sm" id="openGoogleConsoleBtn" title="Open Supabase Dashboard">Supabase Dashboard ↗</button>
+          </div>
+          <div class="oauth-setup-box">
+            <div class="oauth-setup-note">
+              <strong>Supabase Free Tier Cloud (50,000 MAU free · Row-Level Security):</strong> Paste your Supabase Project URL &amp; Public Anon Key once (or embed them in <code>SupabaseSync.swift</code> for zero-config public SSO across all GitHub users):
+            </div>
+            <div class="oauth-inputs">
+              <input type="url" id="supabaseUrlInput" placeholder="Supabase Project URL (https://xxxx.supabase.co)" autocomplete="off" spellcheck="false" />
+              <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Public Anon Key (eyJ…)" autocomplete="off" spellcheck="false" />
+            </div>
+            <details style="margin-top:8px;">
+              <summary class="row-sub" style="cursor:pointer;">Advanced: Direct Google Drive AppData fallback credentials</summary>
+              <div class="oauth-inputs" style="margin-top:8px;">
+                <input type="text" id="googleClientIdInput" placeholder="Google OAuth Desktop Client ID (optional fallback)" autocomplete="off" spellcheck="false" />
+                <input type="password" id="googleClientSecretInput" placeholder="Client Secret (optional)" autocomplete="off" spellcheck="false" />
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div id="googleSignedInPanel" class="hidden">
+          <div class="google-connected-actions">
+            <button class="btn-primary" id="googleSyncNowBtn">↻ Sync Cloud Now</button>
+            <label class="autosync-toggle">
+              <input type="checkbox" id="cloudAutoSyncCheck" checked />
+              <span>Auto-sync saves & profile</span>
+            </label>
+            <button class="btn-glass-sm" id="googleSignOutBtn">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="cloud-status-msg hidden" id="cloudStatusMsg"></div>
+      </div>
+
+      <div class="settings-block">
+        <div class="settings-block-title">Creator Profile</div>
+        <form class="profile-edit-form" id="profileEditForm">
+          <div class="profile-field-row">
+            <label>Display Name
+              <input type="text" id="profileNameInput" placeholder="Your name" />
+            </label>
+            <label>Role / Studio
+              <input type="text" id="profileRoleInput" placeholder="e.g. Executive Producer · NeoMyth" />
+            </label>
+          </div>
+          <label>Creative Focus / Bio
+            <input type="text" id="profileBioInput" placeholder="AI filmmaking, ComfyUI workflows, editing tools…" />
+          </label>
+          <div class="profile-form-footer">
+            <button type="submit" class="btn-primary">Save Profile</button>
+            <div class="backup-btn-group">
+              <button type="button" class="btn-glass-sm" id="exportBackupBtn">Export JSON</button>
+              <button type="button" class="btn-glass-sm" id="importBackupBtn">Import JSON</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIQUID GLASS IN-APP BROWSER & CLEAN FOCUS READER OVERLAY -->
+  <div class="browser-overlay hidden" id="browserOverlay" role="dialog" aria-label="Scoop.AI In-App Browser">
+    <div class="browser-toolbar glass-surface">
+      <div class="browser-left">
+        <button class="btn-primary browser-back-feed" id="browserCloseBtn" title="Return to App (Esc)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back</span>
+        </button>
+        <button class="icon-glass-btn browser-nav-btn" id="browserBackBtn" title="Back" aria-label="Back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="icon-glass-btn browser-nav-btn" id="browserForwardBtn" title="Forward" aria-label="Forward">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="icon-glass-btn browser-nav-btn" id="browserReloadBtn" title="Reload" aria-label="Reload">
+          <svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+
+      <form class="browser-url-form" id="browserUrlForm">
+        <span class="browser-shield" id="browserShield" title="WebKit Ad & Tracker Blocker Active" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <input type="text" id="browserUrlInput" placeholder="Enter URL…" autocomplete="off" spellcheck="false" />
+        <span class="browser-clean-indicator" id="browserCleanBadge">CLEAN FOCUS</span>
+      </form>
+
+      <div class="browser-right">
+        <div class="seg-control" id="browserModeControl" title="Toggle Ad-Free Clean Article Focus vs Original Page">
+          <button class="seg-btn active" data-br-clean="true">✦ Clean</button>
+          <button class="seg-btn" data-br-clean="false">Web</button>
+        </div>
+        <button class="btn-glass-sm" id="browserListenBtn" title="Listen to this article aloud while editing">Listen</button>
+        <button class="btn-glass-sm" id="browserCopyBtn" title="Copy current URL">Copy</button>
+        <button class="icon-glass-btn browser-nav-btn" id="browserExternalBtn" title="Open in Default Browser">↗</button>
+      </div>
+      <div class="browser-progress-bar" id="browserProgressBar"></div>
+    </div>
+
+    <div class="browser-viewport-shell glass-card" id="browserNativeViewport">
+      <div class="ig-viewport-placeholder">
+        <div class="ig-loader-ring"></div>
+        <div id="browserLoadingText">Loading ad-free clean view…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIQUID GLASS IN-APP CINEMA VIDEO PLAYER OVERLAY -->
+  <div class="video-player-overlay hidden" id="videoPlayerOverlay" role="dialog" aria-label="Scoop.AI Cinema Video Player">
+    <div class="browser-toolbar glass-surface">
+      <div class="browser-left">
+        <button class="btn-primary browser-back-feed" id="videoCloseBtn" title="Back to Videos (Esc)">← Videos</button>
+        <div class="vp-title-block">
+          <div class="vp-title" id="vpTitle">Playing Video</div>
+          <div class="vp-meta" id="vpMeta">Channel · Views</div>
+        </div>
+      </div>
+      <div class="browser-right">
+        <div class="seg-control" id="vpModeControl" title="Switch between Clean Cinema Embed and Full YouTube Page">
+          <button class="seg-btn active" data-vp-mode="embed">▶ Cinema</button>
+          <button class="seg-btn" data-vp-mode="full">YouTube</button>
+        </div>
+        <button class="btn-glass-sm" id="vpCopyBtn">Copy Link</button>
+        <button class="icon-glass-btn browser-nav-btn" id="vpExternalBtn" title="Open on YouTube Externally">↗</button>
+      </div>
+    </div>
+
+    <div class="vp-layout">
+      <div class="vp-stage-shell glass-card" id="videoNativeViewport">
+        <div class="ig-viewport-placeholder">
+          <div class="ig-loader-ring"></div>
+          <div>Starting Cinema Player…</div>
+        </div>
+      </div>
+      <aside class="vp-queue-panel glass-card">
+        <div class="vp-queue-head">
+          <div class="eyebrow-label">UP NEXT</div>
+          <div class="vp-queue-title" id="vpQueueTitle">More Videos</div>
+        </div>
+        <div class="vp-queue-list" id="vpQueueList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FLOATING LIQUID GLASS AI VOICE ASSISTANT DOCK & DRAWER -->
+  <button class="assistant-fab glass-surface" id="assistantFab" title="Scoop AI Voice Assistant — Listen to Morning Brief & Latest Drops">
+    <span class="assistant-fab-orb" aria-hidden="true">
+      <span class="assistant-fab-ring"></span>
+      <span class="voice-eq-bars"><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="assistant-fab-copy">
+      <span class="assistant-fab-title" id="assistantFabTitle">Scoop AI Voice</span>
+      <span class="assistant-fab-sub" id="assistantFabSub">Listen to Brief</span>
+    </span>
+  </button>
+
+  <aside class="assistant-drawer glass-modal hidden" id="assistantDrawer" role="dialog" aria-label="Scoop AI Voice Assistant">
+    <div class="assistant-head">
+      <div class="assistant-head-left">
+        <span class="assistant-avatar-orb" id="assistantAvatarOrb" aria-hidden="true">
+          <span class="voice-eq-bars"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <div>
+          <div class="assistant-title-row">
+            <h3 class="assistant-title">Scoop AI Voice</h3>
+            <span class="assistant-live-badge" id="assistantVoiceBadge">Siri Neural</span>
+          </div>
+          <div class="assistant-sub" id="assistantSubStatus">Realistic human voice anchor · Ready</div>
+        </div>
+      </div>
+      <button class="icon-glass-btn modal-close-btn" id="assistantCloseBtn" aria-label="Close AI Assistant" style="width:30px;height:30px;font-size:17px;">×</button>
+    </div>
+
+    <!-- Animated Waveform & Now-Reading Stage -->
+    <div class="assistant-stage" id="assistantNowCard">
+      <div class="assistant-wave-wrap" id="assistantWaveWrap" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="assistant-now-meta">
+        <span class="assistant-progress-pill" id="assistantProgressPill">READY TO BRIEF</span>
+        <button class="btn-glass-sm hidden" id="assistantOpenCurrentBtn" style="height:24px;padding:0 9px;font-size:10.5px;">Open Story ↗</button>
+      </div>
+      <div class="assistant-now-title" id="assistantNowTitle">Pick a briefing below or ask Scoop AI</div>
+      <div class="assistant-now-text" id="assistantNowText">Tap Morning Brief or Latest 5 Drops to listen hands-free while you work in your NLE.</div>
+
+      <!-- Transport Controls -->
+      <div class="assistant-transport">
+        <div class="assistant-transport-btns">
+          <button class="icon-glass-btn asst-ctrl-btn" id="assistantPrevBtn" title="Previous headline" aria-label="Previous">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="btn-primary asst-play-btn" id="assistantPlayPauseBtn" title="Play / Pause">
+            <svg id="assistantPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span id="assistantPlayLabel">Play Brief</span>
+          </button>
+          <button class="icon-glass-btn asst-ctrl-btn" id="assistantNextBtn" title="Next headline" aria-label="Next">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+          </button>
+          <button class="icon-glass-btn asst-ctrl-btn" id="assistantStopBtn" title="Stop audio" aria-label="Stop">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </div>
+        <div class="seg-control asst-speed-control" id="assistantSpeedControl" title="Playback speed">
+          <button class="seg-btn" data-rate="0.9">0.9×</button>
+          <button class="seg-btn active" data-rate="1">1.0×</button>
+          <button class="seg-btn" data-rate="1.15">1.15×</button>
+          <button class="seg-btn" data-rate="1.25">1.25×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-Click Audio Briefing Presets -->
+    <div class="assistant-presets">
+      <button class="asst-preset-btn" id="assistantBriefBtn">
+        <span class="asst-preset-dot dot-orange"></span>
+        <span>Morning Brief</span>
+      </button>
+      <button class="asst-preset-btn" id="assistantLatestBtn">
+        <span class="asst-preset-dot dot-violet"></span>
+        <span>Latest 5 Drops</span>
+      </button>
+      <button class="asst-preset-btn" id="assistantTrendingBtn">
+        <span class="asst-preset-dot dot-lime"></span>
+        <span>Top Trending</span>
+      </button>
+      <button class="asst-preset-btn" id="assistantCurrentBtn">
+        <span class="asst-preset-dot dot-obsidian"></span>
+        <span>Current Tab</span>
+      </button>
+    </div>
+
+    <!-- Ask Scoop AI Voice Q&A -->
+    <form class="assistant-ask-form" id="assistantAskForm">
+      <input type="text" id="assistantAskInput" placeholder="Ask Scoop AI (e.g. What's new with Veo or ComfyUI?)…" autocomplete="off" spellcheck="false" />
+      <button type="submit" class="btn-primary asst-ask-btn" id="assistantAskBtn">Ask</button>
+    </form>
+    <div class="assistant-related hidden" id="assistantRelatedList"></div>
+
+    <!-- Built-in Realistic Human Voice Picker (Female / Male — 100% On-Device, Zero API) -->
+    <div class="assistant-voice-bar">
+      <div class="assistant-gender-row">
+        <span class="assistant-voice-label">Built-in Human Voice</span>
+        <div class="seg-control asst-gender-control" id="assistantGenderControl" title="Choose built-in natural neural human voice (zero external API)">
+          <button type="button" class="seg-btn active" data-kokoro-voice="female">Female · Bella</button>
+          <button type="button" class="seg-btn" data-kokoro-voice="male">Male · Michael</button>
+        </div>
+      </div>
+      <div class="assistant-voice-extra">
+        <select class="glass-select asst-voice-select" id="assistantVoiceSelect" title="All available voices">
+          <option value="kokoro|female">Built-in Neural · Bella (Female)</option>
+          <option value="kokoro|male">Built-in Neural · Michael (Male)</option>
+        </select>
+        <button type="button" class="btn-glass-sm" id="assistantMoreVoicesBtn" title="macOS System Voices" style="height:28px;padding:0 9px;font-size:10.5px;">System</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LIQUID GLASS TOAST -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

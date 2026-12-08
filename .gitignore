@@ -1,0 +1,23 @@
+# macOS & Editor Clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+*.swp
+*~
+
+# Built Universal App Bundles & Release Archives (hosted on GitHub Releases)
+Scoop.AI.app/
+Scoop.AI.dmg
+Scoop.AI.app.zip
+*.dmg
+*.zip
+
+# Large On-Device Neural TTS Weights (fetched via ./src/download_tts.sh)
+src/tts/
+
+# Temporary / Generated Build Artifacts
+src/AppIconPreview.png
+src/dmg_bg.png
+.env
+*.local
