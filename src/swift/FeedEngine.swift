@@ -124,18 +124,18 @@ final class FeedEngine: @unchecked Sendable {
         }
 
         var jobs: [SourceJob] = [
-            // 1. AI Filmmaking, Directing & Video Models News (Strict Cinema Focus)
+            // 1. AI Filmmaking (Priority #1) + Full AI News Wires
             SourceJob(
                 id: "gnews_ai_film",
                 name: "AI Cinema Desk",
                 category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking%22+OR+%22AI+video+generator%22+OR+%22Runway+Gen%22+OR+%22Kling+AI%22+OR+%22Google+Veo%22+OR+%22OpenAI+Sora%22)+when:14d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking%22+OR+%22AI+video%22+OR+Runway+OR+Kling+OR+%22Google+Veo%22+OR+Sora)+video+when:14d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "gnews_open_video",
                 name: "Open Video Models",
                 category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(ComfyUI+OR+Seedance+OR+Higgsfield+OR+%22Luma+Ray%22+OR+HunyuanVideo+OR+Wan2+OR+LTX-Video+OR+Hailuo)+video+when:30d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(ComfyUI+OR+Seedance+OR+Higgsfield+OR+%22Luma+Dream+Machine%22+OR+HunyuanVideo+OR+Wan2+OR+LTX-Video)+when:30d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "cined",
@@ -151,7 +151,7 @@ final class FeedEngine: @unchecked Sendable {
             ),
             SourceJob(
                 id: "petapixel",
-                name: "PetaPixel Cinema",
+                name: "PetaPixel",
                 category: .filmmaking,
                 kind: .rss("https://petapixel.com/feed/")
             ),
@@ -159,23 +159,40 @@ final class FeedEngine: @unchecked Sendable {
                 id: "gnews_vfx_virtual",
                 name: "Virtual Prod & VFX",
                 category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(%22virtual+production%22+OR+%22AI+VFX%22+OR+%22AI+cinematography%22+OR+%22Gaussian+splatting%22+OR+%22Unreal+Engine+film%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22virtual+production%22+OR+%22AI+VFX%22+OR+%22AI+cinematography%22+OR+%22Gaussian+splatting%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+            ),
+            SourceJob(
+                id: "verge_ai",
+                name: "The Verge AI",
+                category: .filmmaking,
+                kind: .rss("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml")
             ),
 
-            // 2. AI Filmmaking GitHub Repos (Video Models, ComfyUI, VFX, Lip-Sync, Storyboards)
+            // 2. GitHub Repos — AI Filmmaking Priority + Trending New AI Video/Creative Drops
             SourceJob(
                 id: "gh_video_repos",
                 name: "GitHub AI Cinema",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "(comfyui OR \"video-generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
+                    query: "(comfyui OR \"video generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
                     sort: "stars",
-                    perPage: 16,
+                    perPage: 18,
                     tagHint: "Cinema Repo"
                 )
             ),
             SourceJob(
                 id: "gh_fresh_repos",
+                name: "GitHub New Drops",
+                category: .repos,
+                kind: .githubRepos(
+                    query: "video generation ai created:>\(d90)",
+                    sort: "stars",
+                    perPage: 16,
+                    tagHint: "New Repo"
+                )
+            ),
+            SourceJob(
+                id: "gh_cinema_engines",
                 name: "GitHub Video Engines",
                 category: .repos,
                 kind: .githubRepos(
@@ -190,25 +207,14 @@ final class FeedEngine: @unchecked Sendable {
                 name: "ComfyUI Film Nodes",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "comfyui (video OR cinema OR camera OR audio) pushed:>\(d30)",
+                    query: "comfyui video pushed:>\(d30)",
                     sort: "updated",
-                    perPage: 14,
+                    perPage: 16,
                     tagHint: "ComfyUI"
                 )
             ),
-            SourceJob(
-                id: "gh_vfx_3d_repos",
-                name: "GitHub VFX & Lip-Sync",
-                category: .repos,
-                kind: .githubRepos(
-                    query: "(\"lip-sync\" OR \"talking-head\" OR storyboard OR \"gaussian-splatting\") ai pushed:>\(d60)",
-                    sort: "stars",
-                    perPage: 12,
-                    tagHint: "VFX / 3D"
-                )
-            ),
 
-            // 3. AI Filmmaking Agent Skills, Cinema MCP Servers & Director Workflows
+            // 3. Agent Skills, Cinema MCP Servers & Broader MCP/Skills Ecosystem
             SourceJob(
                 id: "gh_mcp_creative",
                 name: "Cinema MCP Servers",
@@ -222,31 +228,37 @@ final class FeedEngine: @unchecked Sendable {
             ),
             SourceJob(
                 id: "gh_agent_skills",
-                name: "Video & Audio MCP",
+                name: "GitHub Agent Skills",
                 category: .skills,
                 kind: .githubRepos(
-                    query: "mcp (video OR elevenlabs OR unreal OR cinema) pushed:>\(d90)",
+                    query: "claude skills pushed:>\(d60)",
                     sort: "stars",
-                    perPage: 14,
-                    tagHint: "Cinema MCP"
+                    perPage: 18,
+                    tagHint: "Skill"
                 )
             ),
             SourceJob(
-                id: "gh_film_skills",
-                name: "Filmmaker Agent Skills",
+                id: "gh_mcp_broad",
+                name: "GitHub MCP Servers",
                 category: .skills,
                 kind: .githubRepos(
-                    query: "(\"agent\" OR \"claude\") (filmmaking OR storyboard OR \"video-editing\" OR cinema) pushed:>\(d90)",
+                    query: "mcp-server (video OR audio OR image OR 3d) pushed:>\(d90)",
                     sort: "stars",
-                    perPage: 12,
-                    tagHint: "Film Skill"
+                    perPage: 16,
+                    tagHint: "MCP"
                 )
             ),
             SourceJob(
                 id: "gnews_skills_mcp",
-                name: "Filmmaking MCP Wire",
+                name: "Skills & MCP Wire",
                 category: .skills,
-                kind: .rss("https://news.google.com/rss/search?q=(%22Blender+MCP%22+OR+%22ComfyUI+MCP%22+OR+%22ElevenLabs+MCP%22+OR+%22video+MCP%22+OR+%22filmmaking+agent%22+OR+%22AI+storyboard+agent%22)+when:45d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22Claude+skills%22+OR+%22agent+skills%22+OR+%22MCP+server%22+OR+%22Blender+MCP%22+OR+%22ComfyUI+MCP%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+            ),
+            SourceJob(
+                id: "hn_creative_ai",
+                name: "Hacker News AI",
+                category: .skills,
+                kind: .hackerNews(query: "video AI")
             ),
 
             // 4. Editing Tools, Color Grading, Audio, Foley & Post-Production
@@ -254,24 +266,24 @@ final class FeedEngine: @unchecked Sendable {
                 id: "gnews_editing_tools",
                 name: "Post, Edit & Sound",
                 category: .tools,
-                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+ElevenLabs+OR+%22Topaz+Video%22+OR+Remotion+OR+%22AI+foley%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+ElevenLabs+OR+%22AI+video+editor%22+OR+Remotion+OR+%22Topaz+Video%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "gh_editing_tools",
-                name: "GitHub Post & Foley",
+                name: "GitHub Edit & Audio",
                 category: .tools,
                 kind: .githubRepos(
-                    query: "(ffmpeg OR \"video-editor\" OR \"foley\" OR \"color-grading\") ai pushed:>\(d60)",
+                    query: "video editor ai pushed:>\(d30)",
                     sort: "stars",
-                    perPage: 14,
+                    perPage: 16,
                     tagHint: "Post Tool"
                 )
             ),
 
-            // 5. Open Cinema Models & Media Research Papers
+            // 5. Open Models, Video/Audio Weights & Daily Research Papers
             SourceJob(
                 id: "hf_daily_papers",
-                name: "Cinema AI Papers",
+                name: "HF Daily Papers",
                 category: .models,
                 kind: .hfDailyPapers
             ),
@@ -292,6 +304,12 @@ final class FeedEngine: @unchecked Sendable {
                 name: "HF Foley & Audio AI",
                 category: .models,
                 kind: .hfModels(pipelineTag: "text-to-audio")
+            ),
+            SourceJob(
+                id: "hf_blog",
+                name: "HuggingFace Blog",
+                category: .models,
+                kind: .rss("https://huggingface.co/blog/feed.xml")
             )
         ]
 
@@ -351,14 +369,30 @@ final class FeedEngine: @unchecked Sendable {
         if let prevCache = loadCachedPayload() {
             let failedSourceNames = Set(statuses.filter { !$0.ok || $0.count == 0 }.map { $0.name })
             if !failedSourceNames.isEmpty {
-                let retained = prevCache.items.filter { failedSourceNames.contains($0.sourceName) && isCinemaRelevant(title: $0.title, summary: $0.summary, tags: $0.tags, category: $0.category) }
+                let retained = prevCache.items.filter { failedSourceNames.contains($0.sourceName) }
                 allItems.append(contentsOf: retained)
             }
         }
 
-        // Strict AI Filmmaking Relevance Gate (eliminates generic SaaS / corporate AI / unrelated tech clutter!)
-        allItems = allItems.filter { item in
-            isCinemaRelevant(title: item.title, summary: item.summary, tags: item.tags, category: item.category)
+        // Priority-Boost AI Filmmaking items to the top WITHOUT dropping broader AI repos, skills, models, or news!
+        allItems = allItems.map { item in
+            let isFilm = isCinemaRelevant(title: item.title, summary: item.summary, tags: item.tags, category: item.category)
+            guard isFilm else { return item }
+            return FeedItem(
+                id: item.id,
+                title: item.title,
+                summary: item.summary,
+                url: item.url,
+                sourceName: item.sourceName,
+                sourceDomain: item.sourceDomain,
+                category: item.category,
+                publishedAt: item.publishedAt,
+                imageURL: item.imageURL,
+                author: item.author,
+                tags: item.tags,
+                metrics: item.metrics,
+                score: item.score * 1.45 + 35.0
+            )
         }
 
         // Deduplicate by normalized URL and normalized title
@@ -646,7 +680,7 @@ final class FeedEngine: @unchecked Sendable {
         let (data, _) = try await session.data(from: url)
         let wrappers = try JSONDecoder().decode([HFDailyPaperWrapper].self, from: data)
 
-        let mediaKeywords = ["video", "film", "cinema", "image", "diffusion", "3d", "audio", "speech", "voice", "camera", "motion", "avatar", "edit", "render", "gaussian", "multimodal", "visual", "flow", "world", "story", "generation"]
+        let mediaKeywords = ["video", "film", "cinema", "vfx", "diffusion", "3d", "audio", "foley", "speech", "voice", "camera", "motion", "avatar", "lipsync", "lip-sync", "render", "gaussian", "splat", "storyboard", "lighting", "relighting", "inpainting", "character", "world model"]
         var items: [FeedItem] = []
 
         for w in wrappers {
@@ -656,18 +690,16 @@ final class FeedEngine: @unchecked Sendable {
             let rawSummary = (w.summary ?? paper.summary ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             let combined = (title + " " + rawSummary).lowercased()
 
-            let mediaKeywords = ["video", "film", "cinema", "vfx", "diffusion", "3d", "audio", "foley", "speech", "voice", "camera", "motion", "avatar", "lipsync", "lip-sync", "render", "gaussian", "splat", "storyboard", "lighting", "relighting", "inpainting", "character", "world model"]
             let isRelevant = mediaKeywords.contains { combined.contains($0) }
-            if !isRelevant { continue }
-
+            // Keep ALL daily papers up to 16 — cinema/video/audio papers get boosted to the top!
             var summary = XMLFeedParser.cleanHTML(rawSummary)
             if summary.count > 250 { summary = String(summary.prefix(247)) + "…" }
-            if summary.isEmpty { summary = "Trending AI media research paper on Hugging Face Daily Papers." }
+            if summary.isEmpty { summary = "Trending AI research paper on Hugging Face Daily Papers." }
 
             let ts = XMLFeedParser.parseDate(w.publishedAt ?? paper.publishedAt ?? "")
             let upvotes = paper.upvotes ?? 10
             let paperURL = "https://huggingface.co/papers/\(paper.id)"
-            let score = computeScore(publishedAt: ts, engagement: Double(upvotes) * 1.4 + (isRelevant ? 30 : 0), categoryBoost: 1.05)
+            let score = computeScore(publishedAt: ts, engagement: Double(upvotes) * 1.4 + (isRelevant ? 55 : 0), categoryBoost: isRelevant ? 1.25 : 0.95)
 
             items.append(FeedItem(
                 id: stableID(paperURL),
@@ -684,7 +716,7 @@ final class FeedEngine: @unchecked Sendable {
                 metrics: FeedMetrics(likes: upvotes, badge: "PAPER"),
                 score: score
             ))
-            if items.count >= 12 { break }
+            if items.count >= 16 { break }
         }
         return items
     }
