@@ -2541,78 +2541,86 @@
     let rafId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = 0.5; // Half-resolution soft canvas upscaled cleanly by GPU — 75% less GPU VRAM & fill rate!
+    let dpr = Math.min(window.devicePixelRatio || 1, 2); // Full native Retina crispness (up to 2x DPR — zero pixelation!)
     let lastInteractTime = performance.now();
-    let lastFrameTime = 0;
     let hasPaintedIdle = false;
 
     const mouse = { x: width * 0.65, y: height * 0.35, tx: width * 0.65, ty: height * 0.35, vx: 0, vy: 0, active: false };
     const ripples = [];
     const motes = [];
     const blooms = [
-      { rx: 0.16, ry: 0.18, r: 340, color: 0, phase: 0.4, speed: 0.00032 },
-      { rx: 0.84, ry: 0.24, r: 360, color: 1, phase: 2.1, speed: 0.00027 },
-      { rx: 0.72, ry: 0.82, r: 320, color: 2, phase: 4.3, speed: 0.00024 }
+      { rx: 0.14, ry: 0.16, r: 390, color: 0, phase: 0.4, speed: 0.00028 },
+      { rx: 0.86, ry: 0.22, r: 420, color: 1, phase: 2.1, speed: 0.00024 },
+      { rx: 0.70, ry: 0.84, r: 360, color: 2, phase: 4.3, speed: 0.00021 }
+    ];
+    const ribbons = [
+      { yRatio: 0.30, amp: 34, freq: 0.0022, speed: 0.00038, phase: 0.0, colorIdx: 0 },
+      { yRatio: 0.56, amp: 42, freq: 0.0018, speed: 0.00031, phase: 2.2, colorIdx: 1 },
+      { yRatio: 0.78, amp: 28, freq: 0.0026, speed: 0.00026, phase: 4.1, colorIdx: 2 }
     ];
 
-    // Pre-rendered offscreen soft glow sprites + Interactive Floating Scoop 'S' Brand Mark!
+    // High-resolution 512px smooth cubic-falloff glow sprites (zero color banding) + Retina Scoop 'S' mark
     let sprites = [];
     let currentDark = document.documentElement.getAttribute("data-theme") === "dark";
     const bgLogoImg = new Image();
     let bgLogoReady = false;
     bgLogoImg.onload = () => { bgLogoReady = true; kick(); };
     bgLogoImg.src = "logo_s.png";
-    const logoMotion = { x: width * 0.78, y: height * 0.44, angle: 0 };
+    const logoMotion = { x: width * 0.78, y: height * 0.44, angle: 0, ringAngle: 0 };
 
     function buildSprites(isDark) {
       currentDark = isDark;
       const palettes = isDark
         ? [
-            ["rgba(250, 104, 30, 0.22)", "rgba(250, 104, 30, 0.06)", "rgba(250, 104, 30, 0)"],
-            ["rgba(141, 111, 247, 0.24)", "rgba(141, 111, 247, 0.07)", "rgba(141, 111, 247, 0)"],
-            ["rgba(194, 245, 66, 0.15)", "rgba(194, 245, 66, 0.04)", "rgba(194, 245, 66, 0)"],
-            ["rgba(255, 148, 86, 0.24)", "rgba(141, 111, 247, 0.10)", "rgba(141, 111, 247, 0)"]
+            ["rgba(250, 104, 30, 0.19)", "rgba(250, 104, 30, 0.11)", "rgba(250, 104, 30, 0.04)", "rgba(250, 104, 30, 0.01)", "rgba(250, 104, 30, 0)"],
+            ["rgba(141, 111, 247, 0.20)", "rgba(141, 111, 247, 0.11)", "rgba(141, 111, 247, 0.04)", "rgba(141, 111, 247, 0.01)", "rgba(141, 111, 247, 0)"],
+            ["rgba(194, 245, 66, 0.11)", "rgba(194, 245, 66, 0.06)", "rgba(194, 245, 66, 0.02)", "rgba(194, 245, 66, 0.005)", "rgba(194, 245, 66, 0)"],
+            ["rgba(255, 146, 82, 0.20)", "rgba(250, 104, 30, 0.09)", "rgba(141, 111, 247, 0.04)", "rgba(141, 111, 247, 0.01)", "rgba(141, 111, 247, 0)"]
           ]
         : [
-            ["rgba(250, 104, 30, 0.16)", "rgba(250, 104, 30, 0.045)", "rgba(250, 104, 30, 0)"],
-            ["rgba(141, 111, 247, 0.17)", "rgba(141, 111, 247, 0.05)", "rgba(141, 111, 247, 0)"],
-            ["rgba(176, 232, 46, 0.15)", "rgba(176, 232, 46, 0.04)", "rgba(176, 232, 46, 0)"],
-            ["rgba(250, 104, 30, 0.18)", "rgba(141, 111, 247, 0.07)", "rgba(141, 111, 247, 0)"]
+            ["rgba(250, 104, 30, 0.13)", "rgba(250, 104, 30, 0.07)", "rgba(250, 104, 30, 0.028)", "rgba(250, 104, 30, 0.006)", "rgba(250, 104, 30, 0)"],
+            ["rgba(124, 92, 240, 0.13)", "rgba(124, 92, 240, 0.07)", "rgba(124, 92, 240, 0.026)", "rgba(124, 92, 240, 0.006)", "rgba(124, 92, 240, 0)"],
+            ["rgba(164, 218, 42, 0.11)", "rgba(164, 218, 42, 0.05)", "rgba(164, 218, 42, 0.018)", "rgba(164, 218, 42, 0.004)", "rgba(164, 218, 42, 0)"],
+            ["rgba(250, 104, 30, 0.15)", "rgba(250, 104, 30, 0.06)", "rgba(124, 92, 240, 0.03)", "rgba(124, 92, 240, 0.008)", "rgba(124, 92, 240, 0)"]
           ];
 
+      const sz = 512;
+      const half = sz / 2;
       sprites = palettes.map((stops) => {
         const off = document.createElement("canvas");
-        off.width = 160;
-        off.height = 160;
+        off.width = sz;
+        off.height = sz;
         const octx = off.getContext("2d");
-        const g = octx.createRadialGradient(80, 80, 2, 80, 80, 80);
-        g.addColorStop(0, stops[0]);
-        g.addColorStop(0.48, stops[1]);
-        g.addColorStop(1, stops[2]);
+        const g = octx.createRadialGradient(half, half, 0, half, half, half);
+        g.addColorStop(0.0, stops[0]);
+        g.addColorStop(0.28, stops[1]);
+        g.addColorStop(0.56, stops[2]);
+        g.addColorStop(0.80, stops[3]);
+        g.addColorStop(1.0, stops[4]);
         octx.fillStyle = g;
-        octx.fillRect(0, 0, 160, 160);
+        octx.fillRect(0, 0, sz, sz);
         return off;
       });
     }
 
     function seedMotes() {
       motes.length = 0;
-      const count = 22; // Cuts O(N^2) filament checks by 77% while looking crisp & serene
+      const count = 26;
       const colors = [
-        { r: 250, g: 104, b: 30 },  // Tangerine
-        { r: 141, g: 111, b: 247 }, // Violet
-        { r: 194, g: 245, b: 66 },  // Acid Lime
-        { r: 165, g: 185, b: 255 }  // Luminous Pearl
+        { r: 250, g: 104, b: 30 },  // Scoop Tangerine
+        { r: 141, g: 111, b: 247 }, // Electric Violet
+        { r: 194, g: 245, b: 66 },  // Studio Lime
+        { r: 205, g: 215, b: 255 }  // Optical Pearl
       ];
       for (let i = 0; i < count; i++) {
         const c = colors[i % colors.length];
         motes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34,
-          vy: (Math.random() - 0.5) * 0.34,
-          baseR: 1.6 + Math.random() * 2.4,
-          depth: 0.55 + Math.random() * 0.85,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          baseR: 1.35 + Math.random() * 1.85,
+          depth: 0.6 + Math.random() * 0.8,
           phase: Math.random() * Math.PI * 2,
           c
         });
@@ -2622,10 +2630,12 @@
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = 0.5;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       if (motes.length === 0) seedMotes();
     }
 
@@ -2638,16 +2648,58 @@
         && state.activeCategory !== "instagram";
     }
 
+    function drawSilkRibbons(now, isDark) {
+      const strokeColors = isDark
+        ? [
+            [250, 104, 30, 0.14],
+            [141, 111, 247, 0.14],
+            [210, 220, 255, 0.08]
+          ]
+        : [
+            [250, 104, 30, 0.13],
+            [124, 92, 240, 0.12],
+            [90, 95, 130, 0.07]
+          ];
+
+      for (let rIdx = 0; rIdx < ribbons.length; rIdx++) {
+        const rb = ribbons[rIdx];
+        const col = strokeColors[rb.colorIdx];
+        const baseY = height * rb.yRatio;
+        const step = Math.max(36, Math.round(width / 28));
+
+        ctx.beginPath();
+        let started = false;
+        for (let x = -step; x <= width + step; x += step) {
+          let y = baseY
+            + Math.sin(x * rb.freq + now * rb.speed + rb.phase) * rb.amp
+            + Math.cos(x * rb.freq * 0.52 - now * rb.speed * 0.7 + rb.phase) * (rb.amp * 0.45);
+
+          if (mouse.active) {
+            const dx = x - mouse.x;
+            const dy = y - mouse.y;
+            const d = Math.hypot(dx, dy);
+            if (d < 260) {
+              const infl = Math.pow(1 - d / 260, 2);
+              y += (mouse.y - y) * infl * 0.24;
+            }
+          }
+
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.strokeStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${col[3]})`;
+        ctx.lineWidth = 1.05;
+        ctx.stroke();
+      }
+    }
+
     function frame(now) {
       rafId = 0;
       if (!shouldAnimate()) return;
-
-      // Smooth 30 FPS cap (33ms) — cuts active-mouse GPU/CPU burn in half while keeping ambient motion buttery!
-      if (lastFrameTime && (now - lastFrameTime) < 32) {
-        rafId = requestAnimationFrame(frame);
-        return;
-      }
-      lastFrameTime = now;
 
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       if (isDark !== currentDark || sprites.length === 0) {
@@ -2656,61 +2708,94 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      // Spring-damped cursor inertia
+      // Silky spring-damped cursor inertia (full 60fps while moving)
       const prevX = mouse.x;
       const prevY = mouse.y;
-      mouse.x += (mouse.tx - mouse.x) * 0.09;
-      mouse.y += (mouse.ty - mouse.y) * 0.09;
+      mouse.x += (mouse.tx - mouse.x) * 0.11;
+      mouse.y += (mouse.ty - mouse.y) * 0.11;
       mouse.vx = mouse.x - prevX;
       mouse.vy = mouse.y - prevY;
 
-      // 1. Soft drifting ambient liquid light blooms (parallax with cursor)
-      const px = (mouse.x / Math.max(1, width) - 0.5) * 34;
-      const py = (mouse.y / Math.max(1, height) - 0.5) * 28;
+      // 1. High-res silky ambient light blooms (parallax with cursor)
+      const px = (mouse.x / Math.max(1, width) - 0.5) * 32;
+      const py = (mouse.y / Math.max(1, height) - 0.5) * 26;
       for (const b of blooms) {
-        const bx = b.rx * width + Math.sin(now * b.speed + b.phase) * 48 - px * 0.65;
-        const by = b.ry * height + Math.cos(now * b.speed * 0.85 + b.phase) * 36 - py * 0.65;
+        const bx = b.rx * width + Math.sin(now * b.speed + b.phase) * 44 - px * 0.6;
+        const by = b.ry * height + Math.cos(now * b.speed * 0.85 + b.phase) * 34 - py * 0.6;
         const size = b.r * 2;
         ctx.drawImage(sprites[b.color], bx - b.r, by - b.r, size, size);
       }
 
-      // 2. Interactive Floating Scoop 'S' Brand Emblem (reacts softly to mouse in both Light & Dark modes!)
-      if (bgLogoReady) {
-        const targetLogoX = width * 0.78 + (mouse.x - width * 0.5) * 0.085 + Math.sin(now * 0.00042) * 18;
-        const targetLogoY = height * 0.46 + (mouse.y - height * 0.5) * 0.075 + Math.cos(now * 0.00036) * 14;
-        logoMotion.x += (targetLogoX - logoMotion.x) * 0.06;
-        logoMotion.y += (targetLogoY - logoMotion.y) * 0.06;
-        const distToCursor = Math.hypot(mouse.x - logoMotion.x, mouse.y - logoMotion.y);
-        const proximity = mouse.active ? Math.max(0, 1 - distToCursor / 360) : 0;
-        const targetAngle = ((mouse.x - logoMotion.x) / Math.max(240, width)) * 0.22 + Math.sin(now * 0.0005) * 0.04;
-        logoMotion.angle += (targetAngle - logoMotion.angle) * 0.08;
+      // 2. Razor-sharp vector silk aurora ribbons that bend toward your cursor
+      drawSilkRibbons(now, isDark);
 
-        const baseSize = Math.min(320, Math.max(190, Math.min(width, height) * 0.31));
-        const logoSize = baseSize * (1 + proximity * 0.09);
-        const logoAlpha = isDark ? (0.065 + proximity * 0.085) : (0.085 + proximity * 0.095);
+      // 3. Interactive Retina Scoop 'S' Brand Emblem + Precision Cinema Lens Rings
+      if (bgLogoReady) {
+        const targetLogoX = width * 0.78 + (mouse.x - width * 0.5) * 0.08 + Math.sin(now * 0.0004) * 16;
+        const targetLogoY = height * 0.46 + (mouse.y - height * 0.5) * 0.07 + Math.cos(now * 0.00034) * 12;
+        logoMotion.x += (targetLogoX - logoMotion.x) * 0.07;
+        logoMotion.y += (targetLogoY - logoMotion.y) * 0.07;
+        const distToCursor = Math.hypot(mouse.x - logoMotion.x, mouse.y - logoMotion.y);
+        const proximity = mouse.active ? Math.max(0, 1 - distToCursor / 380) : 0;
+        const targetAngle = ((mouse.x - logoMotion.x) / Math.max(260, width)) * 0.18 + Math.sin(now * 0.00045) * 0.03;
+        logoMotion.angle += (targetAngle - logoMotion.angle) * 0.08;
+        logoMotion.ringAngle += 0.002 + proximity * 0.006;
+
+        const baseSize = Math.min(310, Math.max(185, Math.min(width, height) * 0.30));
+        const logoSize = baseSize * (1 + proximity * 0.08);
+        const logoAlpha = isDark ? (0.095 + proximity * 0.11) : (0.11 + proximity * 0.11);
 
         ctx.save();
         ctx.translate(logoMotion.x, logoMotion.y);
+
+        // Precision optical viewfinder rings around the floating Scoop S
+        const ringAlpha = (isDark ? 0.085 : 0.095) + proximity * 0.14;
+        ctx.save();
+        ctx.rotate(logoMotion.ringAngle);
+        ctx.beginPath();
+        ctx.arc(0, 0, logoSize * 0.66, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark
+          ? `rgba(250, 104, 30, ${ringAlpha.toFixed(3)})`
+          : `rgba(250, 104, 30, ${(ringAlpha * 0.9).toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([4, 9]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        ctx.save();
+        ctx.rotate(-logoMotion.ringAngle * 0.65);
+        ctx.beginPath();
+        ctx.arc(0, 0, logoSize * 0.78, 0.25, Math.PI * 1.45);
+        ctx.strokeStyle = isDark
+          ? `rgba(141, 111, 247, ${(ringAlpha * 0.85).toFixed(3)})`
+          : `rgba(124, 92, 240, ${(ringAlpha * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 0.75;
+        ctx.stroke();
+        ctx.restore();
+
+        // Warm optical glow + crisp full-Retina Scoop S mark
         ctx.rotate(logoMotion.angle);
         ctx.globalAlpha = logoAlpha;
-        // Soft warm aura halo right behind the interactive S mark
-        ctx.drawImage(sprites[0], -logoSize * 0.78, -logoSize * 0.78, logoSize * 1.56, logoSize * 1.56);
+        ctx.drawImage(sprites[0], -logoSize * 0.82, -logoSize * 0.82, logoSize * 1.64, logoSize * 1.64);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(bgLogoImg, -logoSize * 0.5, -logoSize * 0.5, logoSize, logoSize);
         ctx.restore();
       }
 
-      // 3. Interactive Cursor Optical Lens Aura
+      // 4. Interactive Cursor Optical Spotlight
       if (mouse.active) {
-        const auraR = 230 + Math.min(55, Math.hypot(mouse.vx, mouse.vy) * 4.5);
+        const auraR = 235 + Math.min(50, Math.hypot(mouse.vx, mouse.vy) * 4.0);
         ctx.drawImage(sprites[3], mouse.x - auraR, mouse.y - auraR, auraR * 2, auraR * 2);
       }
 
-      // 3. Expanding Click Liquid Refraction Ripples
+      // 5. Crisp Double-Ring Click Refraction Ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
-        rp.r += 4.2;
-        rp.alpha *= 0.945;
-        if (rp.alpha < 0.015 || rp.r > 260) {
+        rp.r += 3.8;
+        rp.alpha *= 0.94;
+        if (rp.alpha < 0.012 || rp.r > 240) {
           ripples.splice(i, 1);
           continue;
         }
@@ -2718,19 +2803,29 @@
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.strokeStyle = isDark
           ? `rgba(250, 104, 30, ${rp.alpha.toFixed(3)})`
-          : `rgba(141, 111, 247, ${(rp.alpha * 0.85).toFixed(3)})`;
-        ctx.lineWidth = 1.4;
+          : `rgba(124, 92, 240, ${(rp.alpha * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 1.1;
         ctx.stroke();
+
+        if (rp.r > 18) {
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r * 0.68, 0, Math.PI * 2);
+          ctx.strokeStyle = isDark
+            ? `rgba(255, 255, 255, ${(rp.alpha * 0.35).toFixed(3)})`
+            : `rgba(250, 104, 30, ${(rp.alpha * 0.45).toFixed(3)})`;
+          ctx.lineWidth = 0.65;
+          ctx.stroke();
+        }
       }
 
-      // 4. Interactive Cinema Motes + Mouse Constellation Filaments
-      const interactDist = 185;
-      const linkDist = 128;
+      // 6. Crisp Retina Micro-Starlight Motes + Hairline Constellation Filaments
+      const interactDist = 195;
+      const linkDist = 132;
 
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.x += m.vx + Math.sin(now * 0.00055 + m.phase) * 0.14 * m.depth;
-        m.y += m.vy + Math.cos(now * 0.00048 + m.phase) * 0.14 * m.depth;
+        m.x += m.vx + Math.sin(now * 0.0005 + m.phase) * 0.12 * m.depth;
+        m.y += m.vy + Math.cos(now * 0.00045 + m.phase) * 0.12 * m.depth;
 
         let energy = 0;
         if (mouse.active) {
@@ -2740,62 +2835,70 @@
           if (dist < interactDist && dist > 1) {
             const pull = (1 - dist / interactDist);
             energy = pull;
-            // Gentle orbital liquid swirl + soft magnetic pull toward cursor
-            m.vx += (dx / dist) * pull * 0.042 + (-dy / dist) * pull * 0.018 + mouse.vx * pull * 0.006;
-            m.vy += (dy / dist) * pull * 0.042 + (dx / dist) * pull * 0.018 + mouse.vy * pull * 0.006;
+            m.vx += (dx / dist) * pull * 0.038 + (-dy / dist) * pull * 0.016 + mouse.vx * pull * 0.005;
+            m.vy += (dy / dist) * pull * 0.038 + (dx / dist) * pull * 0.016 + mouse.vy * pull * 0.005;
 
-            // Luminous tether from cursor to nearby motes
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(m.x, m.y);
-            const tetherAlpha = pull * (isDark ? 0.28 : 0.20);
+            const tetherAlpha = pull * (isDark ? 0.25 : 0.18);
             ctx.strokeStyle = `rgba(${m.c.r}, ${m.c.g}, ${m.c.b}, ${tetherAlpha.toFixed(3)})`;
-            ctx.lineWidth = 0.85 + pull * 0.8;
+            ctx.lineWidth = 0.65 + pull * 0.6;
             ctx.stroke();
           }
         }
 
-        // Gentle velocity damping & soft wrap
-        m.vx *= 0.965;
-        m.vy *= 0.965;
-        if (Math.hypot(m.vx, m.vy) < 0.12) {
-          m.vx += (Math.random() - 0.5) * 0.025;
-          m.vy += (Math.random() - 0.5) * 0.025;
+        m.vx *= 0.962;
+        m.vy *= 0.962;
+        if (Math.hypot(m.vx, m.vy) < 0.1) {
+          m.vx += (Math.random() - 0.5) * 0.02;
+          m.vy += (Math.random() - 0.5) * 0.02;
         }
         if (m.x < -20) m.x = width + 20;
         else if (m.x > width + 20) m.x = -20;
         if (m.y < -20) m.y = height + 20;
         else if (m.y > height + 20) m.y = -20;
 
-        // Connect neighboring motes into a gossamer constellation
         for (let j = i + 1; j < motes.length; j++) {
           const n = motes[j];
           const nd = Math.hypot(m.x - n.x, m.y - n.y);
           if (nd < linkDist) {
-            const a = (1 - nd / linkDist) * (isDark ? 0.14 : 0.10) * (1 + energy * 1.4);
+            const a = (1 - nd / linkDist) * (isDark ? 0.13 : 0.095) * (1 + energy * 1.35);
             ctx.beginPath();
             ctx.moveTo(m.x, m.y);
             ctx.lineTo(n.x, n.y);
-            ctx.strokeStyle = `rgba(${m.c.r}, ${m.c.g}, ${m.c.b}, ${Math.min(0.32, a).toFixed(3)})`;
-            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = `rgba(${m.c.r}, ${m.c.g}, ${m.c.b}, ${Math.min(0.28, a).toFixed(3)})`;
+            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
 
-        // Draw luminous mote core + halo
-        const radius = m.baseR * (1 + energy * 0.95);
-        const alpha = (isDark ? 0.42 : 0.34) + energy * 0.5;
+        // Two-layer crisp optical mote (soft outer halo + pinpoint specular core)
+        const radius = m.baseR * (1 + energy * 0.85);
+        const alpha = (isDark ? 0.48 : 0.38) + energy * 0.45;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, radius * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${m.c.r}, ${m.c.g}, ${m.c.b}, ${(alpha * 0.2).toFixed(3)})`;
+        ctx.fill();
+
         ctx.beginPath();
         ctx.arc(m.x, m.y, radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${m.c.r}, ${m.c.g}, ${m.c.b}, ${Math.min(0.95, alpha).toFixed(3)})`;
         ctx.fill();
+
+        if (energy > 0.25) {
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, Math.max(0.75, radius * 0.42), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(energy * 0.85).toFixed(3)})`;
+          ctx.fill();
+        }
       }
 
-      // Auto-sleep to 0.0% CPU 1.4 seconds after mouse stops moving & ripples finish!
+      // Auto-sleep back to 0.0% CPU 1.8s after cursor settles & ripples finish!
       hasPaintedIdle = true;
       const idleElapsed = now - lastInteractTime;
-      const mouseSettled = Math.abs(mouse.tx - mouse.x) < 0.8 && Math.abs(mouse.ty - mouse.y) < 0.8;
-      if (idleElapsed > 1400 && ripples.length === 0 && mouseSettled) {
+      const mouseSettled = Math.abs(mouse.tx - mouse.x) < 0.6 && Math.abs(mouse.ty - mouse.y) < 0.6;
+      if (idleElapsed > 1800 && ripples.length === 0 && mouseSettled) {
         return;
       }
 
