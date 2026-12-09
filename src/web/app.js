@@ -7,46 +7,178 @@
   "use strict";
 
   const CATEGORY_META = {
-    home: { label: "Home", sub: "Director's AI Filmmaking Briefing", short: "HOME" },
-    all: { label: "All Cinema Feed", sub: "100% AI filmmaking news, models, repos & post craft", short: "CINEMA" },
-    filmmaking: { label: "AI Filmmaking", sub: "Veo, Kling, Runway, Seedance, Sora & virtual production", short: "AI FILM" },
-    repos: { label: "Repos", sub: "Trending GitHub AI video, ComfyUI & open-source repos", short: "REPO" },
-    skills: { label: "Skills & MCP", sub: "Claude agent skills, workflows & creative MCP servers", short: "SKILL" },
-    tools: { label: "Post & Audio", sub: "DaVinci Resolve, Premiere, After Effects, Foley & VO", short: "POST" },
-    models: { label: "Cinema Models", sub: "Open video, image-to-video, 3D & foley audio weights", short: "MODEL" },
-    videos: { label: "YouTube Cinema", sub: "Top AI filmmaking breakdowns & latest director drops", short: "VIDEO" },
-    instagram: { label: "Cinema Reels", sub: "Live AI filmmaking creators, Reels & visual experiments", short: "REELS" },
+    home: { label: "Home", sub: "AI Content Creation & Filmmaking Briefing", short: "HOME" },
+    all: { label: "All Feed", sub: "Real-time stream across video, image, audio, repos & skills", short: "ALL" },
+    filmmaking: { label: "AI Creation", sub: "Nano Banana, Veo, Kling, Runway, Midjourney, Flux & Sora", short: "AI CREATE" },
+    repos: { label: "Repos", sub: "Trending GitHub AI video, image, audio & ComfyUI repos", short: "REPO" },
+    skills: { label: "Skills & MCP", sub: "Claude agent skills, workflows & creator MCP servers", short: "SKILL" },
+    workflows: { label: "Workflows", sub: "Step-by-step AI filmmaking & content pipelines with tutorials", short: "WORKFLOW" },
+    tools: { label: "Post & Audio", sub: "DaVinci, Premiere, ElevenLabs, Suno, CapCut & Figma AI", short: "POST" },
+    models: { label: "Models & Papers", sub: "Open video, image, audio weights & Hugging Face papers", short: "MODEL" },
+    videos: { label: "YouTube", sub: "Top 18 creator & AI filmmaking videos + latest per channel", short: "VIDEO" },
+    instagram: { label: "Reels & Shorts", sub: "Playable vertical creator Shorts & saveable curated Reels", short: "REELS" },
     saved: { label: "Saved & Spaces", sub: "Your cloud-synced project Spaces & director notes", short: "SAVED" },
-    radar: { label: "Model Radar", sub: "Live AI cinema model & tool version matrix", short: "RADAR" },
-    vault: { label: "Prompt Vault", sub: "20+ director-tested camera, lighting, VFX & ComfyUI recipes", short: "VAULT" },
+    radar: { label: "Model Radar", sub: "Live 16-platform AI video, image, audio & post matrix", short: "RADAR" },
+    vault: { label: "Prompt Vault", sub: "20+ tested camera, lighting, VFX, audio & ComfyUI recipes", short: "VAULT" },
     settings: { label: "Settings & Profile", sub: "Account, Spaces, appearance, Maya & Dev voice & updates", short: "SETTINGS" }
   };
 
   const TOPIC_FILTER_KEYWORDS = {
     all: [],
     videogen: ["veo", "kling", "runway", "sora", "seedance", "luma", "hailuo", "pika", "higgsfield", "wan2", "wan 2", "ltx", "hunyuan", "text-to-video", "image-to-video", "video generation", "ai video"],
+    imagegen: ["nano banana", "imagen", "midjourney", "flux", "seedream", "gpt image", "ideogram", "qwen image", "text-to-image", "image generation", "photoshop", "design"],
+    audio: ["audio", "foley", "sfx", "voice", "elevenlabs", "kokoro", "suno", "udio", "lyria", "sound", "music", "dialogue", "speech", "dubbing"],
     comfyui: ["comfyui", "comfy", "node", "workflow", "lora", "controlnet", "framepack", "wan2", "ltx", "flux"],
-    camera: ["camera", "lens", "lighting", "relight", "anamorphic", "cinematog", "shot", "dolly", "crane", "cined", "petapixel", "arri", "red "],
+    editing: ["davinci", "resolve", "premiere", "after effects", "ffmpeg", "remotion", "color grad", "lut", "edit", "topaz", "capcut", "descript", "figma", "canva"],
     vfx3d: ["vfx", "fxguide", "blender", "unreal", "3d", "gaussian", "splat", "houdini", "nuke", "rotoscop", "virtual production", "shader", "render"],
     characters: ["character", "lip-sync", "lipsync", "liveportrait", "talking-head", "avatar", "face", "consistency", "actor", "dubbing", "performance"],
-    audio: ["audio", "foley", "sfx", "voice", "elevenlabs", "kokoro", "sound", "music", "dialogue", "speech", "dubbing"],
-    editing: ["davinci", "resolve", "premiere", "after effects", "ffmpeg", "remotion", "color grad", "lut", "edit", "topaz", "capcut", "post-prod"],
     mcpskills: ["mcp", "skill", "claude", "agent", "blender-mcp", "elevenlabs-mcp", "davinci-resolve-mcp", "ffmpeg-mcp", "unreal-mcp"],
-    storyboard: ["storyboard", "previs", "script", "screenplay", "director", "blocking", "shot list", "animatic", "short film"]
+    workflows: ["workflow", "tutorial", "pipeline", "guide", "how to", "breakdown", "strategy", "storyboard", "previs"]
   };
 
   const TOPIC_FILTER_LABELS = {
-    all: "All Cinema",
+    all: "All Feed",
     videogen: "Video Models",
+    imagegen: "Nano Banana & Image",
+    audio: "Audio, Voice & Music",
     comfyui: "ComfyUI & Nodes",
-    camera: "Camera & Lighting",
+    editing: "Editing & Design",
     vfx3d: "VFX & 3D",
     characters: "Characters & Lip-Sync",
-    audio: "Voice & Foley",
-    editing: "Editing & Grade",
-    mcpskills: "Film Skills & MCP",
-    storyboard: "Storyboards"
+    mcpskills: "Skills & MCP",
+    workflows: "Workflows"
   };
+
+  const CREATOR_WORKFLOWS = [
+    {
+      id: "wf_microdrama",
+      cat: "filmmaking",
+      badge: "AI FILMMAKING",
+      title: "9:16 Vertical Micro-Drama Production Pipeline",
+      desc: "End-to-end studio workflow from script beat sheet to locked character keyframes, Veo/Kling motion shots, ElevenLabs v3 dialogue, and 24fps DaVinci/Premiere XML assembly.",
+      steps: [
+        "Lock script beats + 360° set floor plan and master lighting plates first",
+        "Generate character turnaround + start/end keyframes in Nano Banana / Flux",
+        "Animate hero beats in Veo 3.1 / Kling (0% music in video gen; preserve eyeline)",
+        "Layer directed ElevenLabs v3 dialogue + Foley + score mastered to -16 LUFS"
+      ],
+      tools: ["Nano Banana 3", "Veo 3.1", "Kling 2.6", "ElevenLabs v3", "Premiere / Resolve"],
+      tutKeywords: ["filmmaking", "short film", "veo", "kling", "runway"],
+      guideURL: "https://labs.google/fx/tools/flow"
+    },
+    {
+      id: "wf_nanobanana_cast",
+      cat: "image",
+      badge: "IMAGE & CAST LOCK",
+      title: "Nano Banana & Flux Character Consistency System",
+      desc: "Keep faces, wardrobe, props, and lighting identical across 40+ scenes without LoRA training drift using multi-reference anchor sheets.",
+      steps: [
+        "Create a neutral 3-angle studio turnaround plate (front, 3/4, profile) at high res",
+        "Extract 4 directional set plates (N/E/S/W) before placing any character",
+        "Feed Character Sheet + Set Plate together as image references per shot",
+        "Run a 3-keyframe look test across day/night lighting before generating video"
+      ],
+      tools: ["Nano Banana 3", "Flux Kontext", "Midjourney v7", "Seedream"],
+      tutKeywords: ["consistent", "character", "flux", "midjourney", "image"],
+      guideURL: "https://blog.google/technology/ai/"
+    },
+    {
+      id: "wf_comfy_local",
+      cat: "comfyui",
+      badge: "COMFYUI GRAPH",
+      title: "Local Wan 2.2 + LTX-Video Previs-to-Final Graph",
+      desc: "Zero-credit local cinema pipeline: block pacing fast with LTX-Video real-time animatics, then render hero 720p/1080p frames with Wan 2.2 + ControlNet depth lock.",
+      steps: [
+        "Draft camera blocking & shot duration in LTX-Video (20 steps, ~12s per shot)",
+        "Export depth/canny pass from your approved blocking clip or Blender previs",
+        "Run Wan 2.2 I2V FP8 with TeaCache + subtle camera dolly conditioning",
+        "Upscale & temporal-denoise hero takes via Topaz / SeedVR2 before editorial"
+      ],
+      tools: ["ComfyUI", "Wan 2.2", "LTX-Video", "ControlNet"],
+      tutKeywords: ["comfyui", "wan", "ltx", "workflow", "local"],
+      guideURL: "https://registry.comfy.org/"
+    },
+    {
+      id: "wf_broadcast_audio",
+      cat: "audio",
+      badge: "AUDIO & FOLEY",
+      title: "Broadcast 3-Bus AI Dialogue, Foley & Music Mix",
+      desc: "Turn dry AI clips into theatrical cinema soundscapes using emotion-tagged VO, layered Foley beds, sidechain music ducking, and -16 LUFS broadcast loudness.",
+      steps: [
+        "Direct character lines with inline emotional cues ([whisper], [tense], [breath])",
+        "Generate continuous room tone + scene-matched Foley SFX beds separately",
+        "Carve a 2–4 kHz pocket in the score + sidechain duck -5 dB under dialogue",
+        "Master 48 kHz 24-bit WAV with -16.0 LUFS integrated and -1.0 dBTP true peak"
+      ],
+      tools: ["ElevenLabs v3", "Suno / Udio", "MMAudio", "DaVinci Fairlight"],
+      tutKeywords: ["audio", "voice", "elevenlabs", "sound", "music"],
+      guideURL: "https://elevenlabs.io/"
+    },
+    {
+      id: "wf_blender_mcp",
+      cat: "filmmaking",
+      badge: "3D PREVIS + MCP",
+      title: "Blender MCP 3D Blocking → AI Photoreal Relight",
+      desc: "Direct exact lens focal lengths, crane arcs, and lighting geometry in 3D via Blender MCP, then render photoreal cinema textures with AI video-to-video relighting.",
+      steps: [
+        "Connect Claude / Antigravity to Blender via ahujasid/blender-mcp",
+        "Block real camera lenses (24mm/50mm/85mm), eyelines, and key-light angles",
+        "Export clean shaded clay + depth pass at 24fps",
+        "Feed into Runway Aleph / ComfyUI V2V to skin with photorealistic lighting"
+      ],
+      tools: ["Blender MCP", "Runway Aleph", "ComfyUI", "Unreal Engine 5"],
+      tutKeywords: ["blender", "vfx", "3d", "cgi", "unreal"],
+      guideURL: "https://github.com/ahujasid/blender-mcp"
+    },
+    {
+      id: "wf_color_emulation",
+      cat: "audio",
+      badge: "EDIT & COLOR GRADE",
+      title: "35mm Film Emulation & AI Shot Unification",
+      desc: "Make shots generated across different AI models (Veo, Kling, Runway, live-action) cut together seamlessly like they came off the same Alexa 35 camera.",
+      steps: [
+        "Normalize every clip into DaVinci Wide Gamut via Color Space Transform",
+        "Match black floor, highlight roll-off, and skin-tone vectorscope hue per scene",
+        "Apply unified Kodak 2383 D65 print LUT @ 40% + subtle red halation",
+        "Overlay one single continuous 35mm fine grain pass across the whole edit"
+      ],
+      tools: ["DaVinci Resolve", "Premiere Pro", "Topaz Video AI", "ACES"],
+      tutKeywords: ["davinci", "premiere", "color", "camera", "lens"],
+      guideURL: "https://www.blackmagicdesign.com/products/davinciresolve"
+    },
+    {
+      id: "wf_youtube_shorts",
+      cat: "creator",
+      badge: "CREATOR GROWTH",
+      title: "High-Retention YouTube & Short-Form AI Factory",
+      desc: "Repeatable creator methodology combining hook scripting, high-CTR Nano Banana thumbnails, kinetic Remotion motion graphics, and multi-platform Reels cuts.",
+      steps: [
+        "Draft 3 visual hook variants (first 2.5 seconds must show motion + contrast)",
+        "Generate A/B thumbnail comps with clean negative space in Nano Banana / Flux",
+        "Automate animated captions, charts & b-roll callouts in Remotion / CapCut",
+        "Repurpose hero moments into 9:16 Reels/Shorts with custom cliffhanger loops"
+      ],
+      tools: ["Nano Banana 3", "Remotion", "CapCut / Descript", "YouTube Studio"],
+      tutKeywords: ["youtube", "shorts", "creator", "tools", "news"],
+      guideURL: "https://www.remotion.dev/"
+    },
+    {
+      id: "wf_agent_automation",
+      cat: "creator",
+      badge: "AGENT AUTOMATION",
+      title: "Multi-Agent Creative Studio with Skills & MCP",
+      desc: "Wire Claude / Antigravity Skills and MCP servers (FFmpeg, ElevenLabs, Blender, GitHub) to automate asset organization, QC contact sheets, and assembly.",
+      steps: [
+        "Pin verified SKILL.md production bibles & continuity rules in your workspace",
+        "Attach FFmpeg MCP + ElevenLabs MCP for frame-exact renders & audio mix",
+        "Generate automated contact sheets for fast visual continuity QC",
+        "Ship editor-ready XML timelines + organized asset folders automatically"
+      ],
+      tools: ["Claude Skills", "FFmpeg MCP", "ElevenLabs MCP", "GitHub"],
+      tutKeywords: ["agent", "mcp", "claude", "automation", "ai"],
+      guideURL: "https://modelcontextprotocol.io/"
+    }
+  ];
 
   const DEFAULT_COLLECTIONS = [
     { id: "col_rd", name: "Studio R&D", accent: "orange" },
@@ -93,6 +225,12 @@
   ];
 
   const MODEL_RADAR_SPECS = [
+    {
+      id: "nanobanana", name: "Nano Banana / Google Imagen", maker: "Google DeepMind", version: "Nano Banana 3 · Imagen",
+      group: "video", audio: "Image & Keyframe Engine", res: "4K Photoreal / Multi-Ref",
+      bestFor: "Ultra-consistent character keyframes, studio lighting plates, crisp typography, graphic design & rapid storyboard frames.",
+      url: "https://labs.google/fx/tools/flow", query: "Nano Banana", keywords: ["nano banana", "imagen", "gemini image"]
+    },
     {
       id: "veo31", name: "Google Veo 3.1 / Flow", maker: "Google DeepMind", version: "Veo 3.1 · Flow",
       group: "video", audio: "Native Dialogue & SFX", res: "1080p / 9:16 & 16:9",
@@ -158,6 +296,24 @@
       group: "post", audio: "Directed VO & Foley", res: "48 kHz Broadcast PCM",
       bestFor: "Emotion-directed voice acting via inline tags ([whisper], [tense]), multi-speaker dialogue & custom foley SFX.",
       url: "https://elevenlabs.io/", query: "ElevenLabs", keywords: ["elevenlabs", "eleven v3", "voice", "dubbing"]
+    },
+    {
+      id: "fluxbfl", name: "Flux & Kontext", maker: "Black Forest Labs", version: "Flux Pro / Kontext",
+      group: "open", audio: "In-Context Image Edit", res: "4K · Open + API",
+      bestFor: "Photorealistic image generation, character-preserving scene edits, product shots & ComfyUI LoRA ecosystems.",
+      url: "https://bfl.ai/", query: "Flux", keywords: ["flux", "kontext", "black forest"]
+    },
+    {
+      id: "midjourney", name: "Midjourney", maker: "Midjourney", version: "v7 · Omni-Ref",
+      group: "video", audio: "Image + Video Loops", res: "High-Res Editorial",
+      bestFor: "Art direction, moodboards, atmospheric cinematography look-dev, costume styling & worldbuilding concepts.",
+      url: "https://www.midjourney.com/", query: "Midjourney", keywords: ["midjourney"]
+    },
+    {
+      id: "sunoudio", name: "Suno & Udio", maker: "Suno / Udio", version: "Suno v4.5 · Udio",
+      group: "post", audio: "Full Stems & Score", res: "48 kHz Stereo Stems",
+      bestFor: "Custom film scores, trailer risers, vocal tracks & stem-separated background music for content creators.",
+      url: "https://suno.com/", query: "Suno", keywords: ["suno", "udio", "ai music", "lyria"]
     },
     {
       id: "davinci", name: "DaVinci Resolve & Premiere", maker: "Blackmagic / Adobe", version: "Resolve 20 · PR 25",
@@ -451,6 +607,7 @@
     activeCollectionID: "all",
     radarFilter: "all",
     vaultFilter: "all",
+    workflowFilter: "all",
     latestBrief: null,
     isSpeaking: false,
     activeReadmeRepo: null,
@@ -823,6 +980,9 @@
       state.isLoading = Boolean(loading);
       $("refreshBtn").classList.toggle("spinning", state.isLoading);
       $("livePulseDot").classList.toggle("syncing", state.isLoading);
+      if ($("liveSyncCard")) {
+        $("liveSyncCard").dataset.syncState = state.isLoading ? "syncing" : "live";
+      }
       if (state.isLoading) {
         $("liveStatusText").textContent = "Syncing live wires…";
         if (state.items.length === 0) {
@@ -924,8 +1084,11 @@
 
   function updateSyncLabels() {
     const active = state.sourceStatuses.filter((s) => s.ok && s.count > 0).length;
-    const total = state.sourceStatuses.length || 19;
+    const total = state.sourceStatuses.length || 28;
     $("liveStatusText").textContent = `LIVE · ${active}/${total} wires`;
+    if ($("liveSyncCard") && !state.isLoading) {
+      $("liveSyncCard").dataset.syncState = active > 0 ? "live" : "cached";
+    }
 
     if (state.lastUpdated > 0) {
       const d = new Date(state.lastUpdated * 1000);
@@ -1275,7 +1438,9 @@
       skills: 0,
       tools: 0,
       models: 0,
-      instagram: (state.settings.instagramCreators || DEFAULT_IG_CREATORS).length,
+      instagram: getAllCuratedReels().length,
+      videos: (state.ytData && state.ytData.topBestVideos) ? state.ytData.topBestVideos.length : 18,
+      workflows: CREATOR_WORKFLOWS.length,
       saved: getMergedSavedItems().length,
       radar: MODEL_RADAR_SPECS.length,
       vault: (state.settings.promptVault || []).length
@@ -1571,18 +1736,20 @@
     const isIG = state.activeCategory === "instagram" && !hasSearch;
     const isRadar = state.activeCategory === "radar" && !hasSearch;
     const isVault = state.activeCategory === "vault" && !hasSearch;
+    const isWorkflows = state.activeCategory === "workflows" && !hasSearch;
     const isSettings = state.activeCategory === "settings" && !hasSearch;
-    const showFeed = !isHome && !isVideos && !isIG && !isRadar && !isVault && !isSettings;
+    const showFeed = !isHome && !isVideos && !isIG && !isRadar && !isVault && !isWorkflows && !isSettings;
 
     $("homeView").classList.toggle("hidden", !isHome);
     $("videosHub").classList.toggle("hidden", !isVideos);
     $("instagramHub").classList.toggle("hidden", !isIG);
     $("radarHub").classList.toggle("hidden", !isRadar);
     $("vaultHub").classList.toggle("hidden", !isVault);
+    if ($("workflowsHub")) $("workflowsHub").classList.toggle("hidden", !isWorkflows);
     $("settingsPage").classList.toggle("hidden", !isSettings);
     $("feedSection").classList.toggle("hidden", !showFeed);
     if ($("topCategoryStrip")) {
-      $("topCategoryStrip").classList.toggle("hidden", isSettings || isIG || isVideos || isRadar || isVault);
+      $("topCategoryStrip").classList.toggle("hidden", isSettings || isIG || isVideos || isRadar || isVault || isWorkflows);
     }
     $("collectionsBar").classList.toggle("hidden", !(showFeed && state.activeCategory === "saved" && !hasSearch));
 
@@ -1609,6 +1776,13 @@
     if (isVideos) {
       postNative({ action: "igHide" });
       renderVideosHub();
+      return;
+    }
+
+    if (isWorkflows) {
+      postNative({ action: "igHide" });
+      renderWorkflowsHub();
+      requestAnimationFrame(syncAllSegmentedPills);
       return;
     }
 
@@ -2347,9 +2521,14 @@
       { rx: 0.72, ry: 0.82, r: 320, color: 2, phase: 4.3, speed: 0.00024 }
     ];
 
-    // Pre-rendered offscreen soft glow sprites (zero CSS blur overhead!)
+    // Pre-rendered offscreen soft glow sprites + Interactive Floating Scoop 'S' Brand Mark!
     let sprites = [];
     let currentDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bgLogoImg = new Image();
+    let bgLogoReady = false;
+    bgLogoImg.onload = () => { bgLogoReady = true; kick(); };
+    bgLogoImg.src = "logo_s.png";
+    const logoMotion = { x: width * 0.78, y: height * 0.44, angle: 0 };
 
     function buildSprites(isDark) {
       currentDark = isDark;
@@ -2454,7 +2633,32 @@
         ctx.drawImage(sprites[b.color], bx - b.r, by - b.r, size, size);
       }
 
-      // 2. Interactive Cursor Optical Lens Aura
+      // 2. Interactive Floating Scoop 'S' Brand Emblem (reacts softly to mouse in both Light & Dark modes!)
+      if (bgLogoReady) {
+        const targetLogoX = width * 0.78 + (mouse.x - width * 0.5) * 0.085 + Math.sin(now * 0.00042) * 18;
+        const targetLogoY = height * 0.46 + (mouse.y - height * 0.5) * 0.075 + Math.cos(now * 0.00036) * 14;
+        logoMotion.x += (targetLogoX - logoMotion.x) * 0.06;
+        logoMotion.y += (targetLogoY - logoMotion.y) * 0.06;
+        const distToCursor = Math.hypot(mouse.x - logoMotion.x, mouse.y - logoMotion.y);
+        const proximity = mouse.active ? Math.max(0, 1 - distToCursor / 360) : 0;
+        const targetAngle = ((mouse.x - logoMotion.x) / Math.max(240, width)) * 0.22 + Math.sin(now * 0.0005) * 0.04;
+        logoMotion.angle += (targetAngle - logoMotion.angle) * 0.08;
+
+        const baseSize = Math.min(320, Math.max(190, Math.min(width, height) * 0.31));
+        const logoSize = baseSize * (1 + proximity * 0.09);
+        const logoAlpha = isDark ? (0.065 + proximity * 0.085) : (0.085 + proximity * 0.095);
+
+        ctx.save();
+        ctx.translate(logoMotion.x, logoMotion.y);
+        ctx.rotate(logoMotion.angle);
+        ctx.globalAlpha = logoAlpha;
+        // Soft warm aura halo right behind the interactive S mark
+        ctx.drawImage(sprites[0], -logoSize * 0.78, -logoSize * 0.78, logoSize * 1.56, logoSize * 1.56);
+        ctx.drawImage(bgLogoImg, -logoSize * 0.5, -logoSize * 0.5, logoSize, logoSize);
+        ctx.restore();
+      }
+
+      // 3. Interactive Cursor Optical Lens Aura
       if (mouse.active) {
         const auraR = 230 + Math.min(55, Math.hypot(mouse.vx, mouse.vy) * 4.5);
         ctx.drawImage(sprites[3], mouse.x - auraR, mouse.y - auraR, auraR * 2, auraR * 2);
@@ -2675,11 +2879,11 @@
       return;
     }
 
-    // 2. Top 10+ Best Videos Section
+    // 2. Top 15+ (18) Best Videos Section
     let bestList = data.topBestVideos || [];
     if (state.ytSelectedChannelID !== "all") {
       const chosen = channels.find((c) => c.channel.id === state.ytSelectedChannelID);
-      bestList = chosen ? (chosen.bestVideos || []).slice(0, 10) : [];
+      bestList = chosen ? (chosen.bestVideos || []).slice(0, 15) : [];
     }
     $("ytBestBadge").textContent = `TOP ${bestList.length} BEST VIDEOS`;
     bestEl.innerHTML = bestList.map((vid, idx) => renderYouTubeVideoCard(vid, idx + 1)).join("");
@@ -2873,23 +3077,119 @@
       : `https://www.instagram.com/${clean}/reels/`;
   }
 
+  function renderWorkflowsHub() {
+    const grid = $("workflowsGrid");
+    const liveGrid = $("workflowsLiveGrid");
+    if (!grid) return;
+
+    const filter = state.workflowFilter || "all";
+    const list = filter === "all"
+      ? CREATOR_WORKFLOWS
+      : CREATOR_WORKFLOWS.filter((w) => w.cat === filter);
+
+    const allVids = (state.ytData && state.ytData.channels)
+      ? state.ytData.channels.flatMap((c) => c.latestVideos || [])
+      : [];
+    const bookmarkSet = new Set(state.settings.bookmarks || []);
+
+    grid.innerHTML = list.map((wf) => {
+      const matchedVid = allVids.find((v) => {
+        const hay = `${v.title} ${v.channelName}`.toLowerCase();
+        return wf.tutKeywords.some((kw) => hay.includes(kw));
+      }) || (state.ytData && state.ytData.topBestVideos ? state.ytData.topBestVideos[0] : null);
+
+      const isSaved = bookmarkSet.has(wf.id);
+      const tutHTML = matchedVid ? `
+        <div class="workflow-tut-box" data-play-video="${escAttr(matchedVid.id)}" title="Watch matching tutorial inside Scoop.ai">
+          <img class="workflow-tut-thumb" src="${escAttr(matchedVid.thumbnailURL)}" alt="" loading="lazy" />
+          <div class="workflow-tut-meta">
+            <div class="workflow-tut-label">▶ WATCH MATCHED TUTORIAL · ${escHTML(matchedVid.channelName)}</div>
+            <div class="workflow-tut-title">${escHTML(matchedVid.title)}</div>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <article class="workflow-card">
+          <div>
+            <div class="workflow-top">
+              <span class="workflow-badge">${escHTML(wf.badge)}</span>
+              <span class="row-sub">${wf.steps.length} steps</span>
+            </div>
+            <h3 class="workflow-title">${escHTML(wf.title)}</h3>
+            <p class="workflow-desc">${escHTML(wf.desc)}</p>
+          </div>
+          <div class="workflow-steps-flow">
+            ${wf.steps.map((st, idx) => `
+              <div class="wf-step-row">
+                <span class="wf-step-num">${idx + 1}</span>
+                <span>${escHTML(st)}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="workflow-tools-row">
+            ${wf.tools.map((t) => `<span class="mini-tag">${escHTML(t)}</span>`).join("")}
+          </div>
+          ${tutHTML}
+          <div class="workflow-footer">
+            <button type="button" class="btn-glass-sm" data-launch-url="${escAttr(wf.guideURL)}">Open Platform ↗</button>
+            <button type="button" class="card-mini-btn ${isSaved ? "bookmarked" : ""}" data-save-workflow="${escAttr(wf.id)}">${isSaved ? "Saved ★" : "★ Save to Spaces"}</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    // Live web workflow drops pulled dynamically from feeds
+    if (liveGrid) {
+      const wfItems = state.items.filter((it) => {
+        const hay = `${it.title} ${it.summary} ${(it.tags || []).join(" ")}`.toLowerCase();
+        return /workflow|tutorial|guide|comfyui|nano banana|how to|pipeline|breakdown|tips/.test(hay);
+      }).slice(0, 9);
+      const readSet = new Set(state.settings.readIds || []);
+      if ($("workflowsLiveBadge")) $("workflowsLiveBadge").textContent = `${wfItems.length} LIVE GUIDES`;
+      liveGrid.innerHTML = wfItems.length > 0
+        ? wfItems.map((it, idx) => renderBentoCardHTML(it, idx, bookmarkSet, readSet)).join("")
+        : `<div class="row-sub">Refresh feeds (⌘R) to load fresh workflow drops from the web.</div>`;
+    }
+  }
+
   function getAllCuratedReels() {
-    return CURATED_AI_REELS.map((r) => ({
+    // 1. Live Playable Creator Shorts/Videos from YouTube (zero login wall — plays natively inside Scoop.ai!)
+    const liveShorts = [];
+    if (state.ytData && Array.isArray(state.ytData.topBestVideos)) {
+      for (const v of state.ytData.topBestVideos.slice(0, 8)) {
+        liveShorts.push({
+          id: `short_${v.id}`,
+          videoId: v.id,
+          isPlayableShort: true,
+          cat: "shorts",
+          catLabel: "▶ Playable Short",
+          handle: (v.channelHandle || v.channelName || "creator").replace(/^@+/, ""),
+          title: v.title,
+          takeaway: `${v.channelName} · ${v.views > 0 ? formatCompact(v.views) + " views · " : ""}Watch instantly in-app with zero login wall.`,
+          url: v.url,
+          cover: v.thumbnailURL,
+          tags: ["Playable", v.channelName, "Creator"]
+        });
+      }
+    }
+
+    const combined = liveShorts.concat(CURATED_AI_REELS);
+    return combined.map((r) => ({
       ...r,
-      // FeedItem-compatible shape so saving a Reel drops it cleanly into Saved & Spaces + Supabase Cloud!
       asFeedItem: {
         id: r.id,
-        title: `${r.title} (@${r.handle})`,
+        title: r.isPlayableShort ? r.title : `${r.title} (@${r.handle})`,
         summary: r.takeaway,
         url: r.url,
-        sourceName: `Instagram Reels · @${r.handle}`,
-        sourceDomain: "instagram.com",
+        sourceName: r.isPlayableShort ? `Creator Video · ${r.handle}` : `Reels · @${r.handle}`,
+        sourceDomain: r.isPlayableShort ? "youtube.com" : "instagram.com",
         category: r.cat === "skills" ? "skills" : (r.cat === "repos" ? "repos" : "filmmaking"),
         publishedAt: Math.floor(Date.now() / 1000),
         imageURL: r.cover,
         author: `@${r.handle}`,
         tags: r.tags,
-        metrics: { badge: "REEL" },
+        metrics: { badge: r.isPlayableShort ? "VIDEO" : "REEL" },
         score: 100
       }
     }));
@@ -3682,6 +3982,10 @@
           renderFeedStream();
           return;
         }
+        if (topic === "workflows") {
+          selectCategory("workflows");
+          return;
+        }
         if (state.activeCategory === "home") {
           selectCategory(topic === "mcpskills" ? "skills" : "all", true);
         } else {
@@ -4258,7 +4562,45 @@
       }
     });
 
-    // Instagram Hub Controls (Curated Saveable Reels + Live IG Stage)
+    // Workflows Category Filter + Save to Spaces
+    if ($("workflowCatControl")) {
+      $("workflowCatControl").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.workflowFilter = btn.dataset.wfCat || "all";
+        $("workflowCatControl").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        syncSegmentedPill($("workflowCatControl"));
+        renderWorkflowsHub();
+      });
+    }
+
+    if ($("workflowsGrid")) {
+      $("workflowsGrid").addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-save-workflow]");
+        if (!saveBtn) return;
+        e.stopPropagation();
+        const wf = CREATOR_WORKFLOWS.find((w) => w.id === saveBtn.dataset.saveWorkflow);
+        if (!wf) return;
+        toggleBookmark(wf.id, {
+          id: wf.id,
+          title: wf.title,
+          summary: `${wf.desc} Steps: ${wf.steps.join(" → ")}`,
+          url: wf.guideURL,
+          sourceName: `Scoop Workflow · ${wf.badge}`,
+          sourceDomain: "scoop.ai",
+          category: "tools",
+          publishedAt: Math.floor(Date.now() / 1000),
+          imageURL: "covers/cover_storyboard.jpg",
+          author: "NeoMyth Studio",
+          tags: wf.tools.slice(0, 3),
+          metrics: { badge: "WORKFLOW" },
+          score: 100
+        });
+        renderWorkflowsHub();
+      });
+    }
+
+    // Instagram Hub Controls (Curated Saveable Reels + Playable Shorts + Live IG Stage)
     if ($("igViewControl")) {
       $("igViewControl").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn");
@@ -4293,6 +4635,10 @@
           const reel = getAllCuratedReels().find((r) => r.id === watchEl.dataset.watchReel);
           if (!reel) return;
           markRead(reel.id);
+          if (reel.isPlayableShort && reel.videoId) {
+            openVideoPlayer(reel.videoId);
+            return;
+          }
           state.igActiveHandle = reel.handle;
           state.igCurrentURL = reel.url;
           if ($("igActiveHandle")) $("igActiveHandle").textContent = reel.title;

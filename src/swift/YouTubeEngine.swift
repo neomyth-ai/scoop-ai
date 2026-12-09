@@ -77,8 +77,7 @@ final class YouTubeEngine: @unchecked Sendable {
         // Preserve user's channel order
         let orderedFeeds = activeChannels.compactMap { channelFeedsByID[$0.id] }
 
-        // Build Top Best Videos list (at least 10 — we take top 12 across channels!)
-        // First ensure up to 1 top video per channel for diversity, then fill remaining slots by highest views
+        // Build Top Best Videos list (18 top videos across channels so 15+ are always showcased!)
         let allFetched = orderedFeeds.flatMap { $0.bestVideos }
         var seen = Set<String>()
         var topBest: [YouTubeVideo] = []
@@ -91,17 +90,17 @@ final class YouTubeEngine: @unchecked Sendable {
             if seen.insert(vid.id).inserted {
                 topBest.append(vid)
             }
-            if topBest.count >= 12 { break }
+            if topBest.count >= 18 { break }
         }
 
-        // Pass 2: fill up to 12 total best videos by global views
-        if topBest.count < 12 {
+        // Pass 2: fill up to 18 total best videos by global views
+        if topBest.count < 18 {
             let globalSorted = allFetched.sorted { $0.views > $1.views }
             for vid in globalSorted {
                 if seen.insert(vid.id).inserted {
                     topBest.append(vid)
                 }
-                if topBest.count >= 12 { break }
+                if topBest.count >= 18 { break }
             }
         }
 

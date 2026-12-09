@@ -124,18 +124,48 @@ final class FeedEngine: @unchecked Sendable {
         }
 
         var jobs: [SourceJob] = [
-            // 1. AI Filmmaking (Priority #1) + Full AI News Wires
+            // 1. Breaking AI Content Creation, Filmmaking, Image & Multimodal News (Nano Banana, Veo, Midjourney, Flux, Kling, Runway, Sora)
+            SourceJob(
+                id: "google_ai_blog",
+                name: "Google AI Blog",
+                category: .filmmaking,
+                kind: .rss("https://blog.google/technology/ai/rss/")
+            ),
+            SourceJob(
+                id: "gnews_image_models",
+                name: "Nano Banana & Image AI",
+                category: .filmmaking,
+                kind: .rss("https://news.google.com/rss/search?q=(%22Nano+Banana%22+OR+Midjourney+OR+%22Flux+AI%22+OR+Seedream+OR+%22GPT+Image%22+OR+Ideogram+OR+Imagen)+when:14d&hl=en-US&gl=US&ceid=US:en")
+            ),
             SourceJob(
                 id: "gnews_ai_film",
-                name: "AI Cinema Desk",
+                name: "AI Video & Cinema",
                 category: .filmmaking,
                 kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking%22+OR+%22AI+video%22+OR+Runway+OR+Kling+OR+%22Google+Veo%22+OR+Sora)+video+when:14d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "gnews_open_video",
-                name: "Open Video Models",
+                name: "Open Video & Workflows",
                 category: .filmmaking,
                 kind: .rss("https://news.google.com/rss/search?q=(ComfyUI+OR+Seedance+OR+Higgsfield+OR+%22Luma+Dream+Machine%22+OR+HunyuanVideo+OR+Wan2+OR+LTX-Video)+when:30d&hl=en-US&gl=US&ceid=US:en")
+            ),
+            SourceJob(
+                id: "techcrunch_ai",
+                name: "TechCrunch AI",
+                category: .filmmaking,
+                kind: .rss("https://techcrunch.com/category/artificial-intelligence/feed/")
+            ),
+            SourceJob(
+                id: "venturebeat_ai",
+                name: "VentureBeat AI",
+                category: .filmmaking,
+                kind: .rss("https://venturebeat.com/category/ai/feed/")
+            ),
+            SourceJob(
+                id: "verge_ai",
+                name: "The Verge AI",
+                category: .filmmaking,
+                kind: .rss("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml")
             ),
             SourceJob(
                 id: "cined",
@@ -155,20 +185,8 @@ final class FeedEngine: @unchecked Sendable {
                 category: .filmmaking,
                 kind: .rss("https://petapixel.com/feed/")
             ),
-            SourceJob(
-                id: "gnews_vfx_virtual",
-                name: "Virtual Prod & VFX",
-                category: .filmmaking,
-                kind: .rss("https://news.google.com/rss/search?q=(%22virtual+production%22+OR+%22AI+VFX%22+OR+%22AI+cinematography%22+OR+%22Gaussian+splatting%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
-            ),
-            SourceJob(
-                id: "verge_ai",
-                name: "The Verge AI",
-                category: .filmmaking,
-                kind: .rss("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml")
-            ),
 
-            // 2. Trending & New GitHub Repos (exact v2.4.0 live queries)
+            // 2. GitHub Repos — Inclusive for ALL Content Creators (Video, Image, Audio, 3D, Design, Automation)
             SourceJob(
                 id: "gh_video_repos",
                 name: "GitHub AI Video",
@@ -176,7 +194,7 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .githubRepos(
                     query: "(comfyui OR \"video generation\" OR \"ai-video\" OR filmmaking) pushed:>\(d30)",
                     sort: "stars",
-                    perPage: 16,
+                    perPage: 18,
                     tagHint: "Repo"
                 )
             ),
@@ -185,9 +203,9 @@ final class FeedEngine: @unchecked Sendable {
                 name: "GitHub New Drops",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "video generation ai created:>\(d90)",
+                    query: "(video OR image OR audio) generation ai created:>\(d90)",
                     sort: "stars",
-                    perPage: 14,
+                    perPage: 16,
                     tagHint: "New Repo"
                 )
             ),
@@ -196,14 +214,25 @@ final class FeedEngine: @unchecked Sendable {
                 name: "GitHub ComfyUI Nodes",
                 category: .repos,
                 kind: .githubRepos(
-                    query: "comfyui video pushed:>\(d30)",
+                    query: "comfyui (video OR flux OR image OR audio) pushed:>\(d30)",
                     sort: "updated",
-                    perPage: 14,
+                    perPage: 16,
                     tagHint: "ComfyUI"
                 )
             ),
+            SourceJob(
+                id: "gh_creator_repos",
+                name: "GitHub Creator Tools",
+                category: .repos,
+                kind: .githubRepos(
+                    query: "(remotion OR whisper OR blender OR ffmpeg) ai pushed:>\(d60)",
+                    sort: "stars",
+                    perPage: 16,
+                    tagHint: "Creator Repo"
+                )
+            ),
 
-            // 3. New Agent Skills, MCP Servers & Workflows (exact v2.4.0 live queries)
+            // 3. Agent Skills, MCP Servers & Creator Workflows (Inclusive for all content creators!)
             SourceJob(
                 id: "gh_agent_skills",
                 name: "GitHub Agent Skills",
@@ -211,7 +240,7 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .githubRepos(
                     query: "claude skills pushed:>\(d60)",
                     sort: "stars",
-                    perPage: 16,
+                    perPage: 18,
                     tagHint: "Skill"
                 )
             ),
@@ -222,8 +251,19 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .githubRepos(
                     query: "mcp-server (video OR ffmpeg OR blender OR audio) pushed:>\(d90)",
                     sort: "stars",
-                    perPage: 14,
+                    perPage: 16,
                     tagHint: "MCP"
+                )
+            ),
+            SourceJob(
+                id: "gh_creator_mcp",
+                name: "GitHub Creator MCP",
+                category: .skills,
+                kind: .githubRepos(
+                    query: "mcp-server (figma OR youtube OR image OR design) pushed:>\(d90)",
+                    sort: "stars",
+                    perPage: 16,
+                    tagHint: "Creator MCP"
                 )
             ),
             SourceJob(
@@ -239,12 +279,24 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .hackerNews(query: "video AI")
             ),
 
-            // 4. Editing Tools, Color Grading, Audio, Foley & Post-Production
+            // 4. Editing, Design, Audio, Music, Voice & Production Workflows
             SourceJob(
                 id: "gnews_editing_tools",
-                name: "Post, Edit & Sound",
+                name: "Post, Edit & Design",
                 category: .tools,
-                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+ElevenLabs+OR+%22AI+video+editor%22+OR+Remotion+OR+%22Topaz+Video%22)+when:21d&hl=en-US&gl=US&ceid=US:en")
+                kind: .rss("https://news.google.com/rss/search?q=(%22DaVinci+Resolve%22+OR+%22Premiere+Pro%22+OR+%22After+Effects%22+OR+CapCut+OR+Descript+OR+Figma+OR+Remotion)+AI+when:21d&hl=en-US&gl=US&ceid=US:en")
+            ),
+            SourceJob(
+                id: "gnews_audio_music",
+                name: "AI Audio, Voice & Music",
+                category: .tools,
+                kind: .rss("https://news.google.com/rss/search?q=(Suno+OR+Udio+OR+ElevenLabs+OR+%22AI+music%22+OR+%22AI+voice%22+OR+Lyria+OR+Kokoro)+when:21d&hl=en-US&gl=US&ceid=US:en")
+            ),
+            SourceJob(
+                id: "gnews_workflows",
+                name: "Creator Workflows Wire",
+                category: .tools,
+                kind: .rss("https://news.google.com/rss/search?q=(%22AI+filmmaking+workflow%22+OR+%22ComfyUI+workflow%22+OR+%22Nano+Banana%22+OR+%22AI+content+creation+workflow%22)+when:30d&hl=en-US&gl=US&ceid=US:en")
             ),
             SourceJob(
                 id: "gh_editing_tools",
@@ -258,7 +310,7 @@ final class FeedEngine: @unchecked Sendable {
                 )
             ),
 
-            // 5. Open Models, Video/Audio Weights & Daily Research Papers
+            // 5. Open Models (Video, Image, Audio) & Daily Research Papers
             SourceJob(
                 id: "hf_daily_papers",
                 name: "HF Daily Papers",
@@ -278,8 +330,14 @@ final class FeedEngine: @unchecked Sendable {
                 kind: .hfModels(pipelineTag: "image-to-video")
             ),
             SourceJob(
+                id: "hf_t2i_models",
+                name: "HF Text-to-Image",
+                category: .models,
+                kind: .hfModels(pipelineTag: "text-to-image")
+            ),
+            SourceJob(
                 id: "hf_audio_models",
-                name: "HF Foley & Audio AI",
+                name: "HF Audio & Music AI",
                 category: .models,
                 kind: .hfModels(pipelineTag: "text-to-audio")
             ),
@@ -729,9 +787,10 @@ final class FeedEngine: @unchecked Sendable {
             let label: String
             if pipelineTag == "text-to-video" { label = "Text → Video" }
             else if pipelineTag == "image-to-video" { label = "Image → Video" }
-            else if pipelineTag == "text-to-audio" { label = "Text → Foley/SFX" }
-            else { label = "Cinema Model" }
-            let summary = "Trending \(label) open-weight model on Hugging Face with \(formatCompact(dls)) downloads and \(formatCompact(likes)) likes — ready for local ComfyUI or studio pipelines."
+            else if pipelineTag == "text-to-image" { label = "Text → Image" }
+            else if pipelineTag == "text-to-audio" { label = "Text → Audio/SFX" }
+            else { label = "Creator Model" }
+            let summary = "Trending \(label) open-weight model on Hugging Face with \(formatCompact(dls)) downloads and \(formatCompact(likes)) likes — ready for ComfyUI or local creator pipelines."
             let score = computeScore(publishedAt: ts, engagement: Double(likes) * 0.4 + 45.0, categoryBoost: 1.1)
 
             items.append(FeedItem(
@@ -1002,6 +1061,12 @@ final class FeedEngine: @unchecked Sendable {
         let lower = text.lowercased()
         var found: [String] = []
         let map: [(String, String)] = [
+            ("nano banana", "Nano Banana"),
+            ("midjourney", "Midjourney"),
+            ("flux", "Flux"),
+            ("seedream", "Seedream"),
+            ("suno", "Suno"),
+            ("udio", "Udio"),
             ("comfyui", "ComfyUI"),
             ("veo", "Veo"),
             ("runway", "Runway"),

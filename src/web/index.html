@@ -57,20 +57,20 @@
           <span class="nav-badge badge-live">LIVE</span>
         </button>
 
-        <button class="nav-item" data-cat="all" data-accent="dark" title="All AI Filmmaking Feed (⌘2)">
+        <button class="nav-item" data-cat="all" data-accent="dark" title="All Live Feed (⌘2)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_all.png" alt="" />
           </span>
-          <span class="nav-label">All Cinema Feed</span>
+          <span class="nav-label">All Feed</span>
           <span class="nav-count" id="count-all">0</span>
         </button>
 
-        <div class="nav-group-label">AI FILMMAKING</div>
-        <button class="nav-item" data-cat="filmmaking" data-accent="orange" title="AI Filmmaking & Directing (⌘3)">
+        <div class="nav-group-label">DISCOVER</div>
+        <button class="nav-item" data-cat="filmmaking" data-accent="orange" title="AI Creation, Video, Image &amp; Filmmaking (⌘3)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_filmmaking.png" alt="" />
           </span>
-          <span class="nav-label">AI Filmmaking</span>
+          <span class="nav-label">AI Creation</span>
           <span class="nav-count" id="count-filmmaking">0</span>
         </button>
 
@@ -82,7 +82,7 @@
           <span class="nav-count" id="count-repos">0</span>
         </button>
 
-        <button class="nav-item" data-cat="skills" data-accent="lime" title="Agent Skills & MCP Servers (⌘5)">
+        <button class="nav-item" data-cat="skills" data-accent="lime" title="Agent Skills &amp; MCP Servers (⌘5)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_skills.png" alt="" />
           </span>
@@ -90,7 +90,15 @@
           <span class="nav-count" id="count-skills">0</span>
         </button>
 
-        <button class="nav-item" data-cat="tools" data-accent="obsidian" title="Editing, VFX, Color & Foley Tools (⌘6)">
+        <button class="nav-item" data-cat="workflows" data-accent="orange" title="AI Content Creation &amp; Filmmaking Workflows &amp; Tutorials">
+          <span class="nav-icon-3d" aria-hidden="true">
+            <img class="clay-icon-img" src="icons/icon_reel.png" alt="" />
+          </span>
+          <span class="nav-label">Workflows</span>
+          <span class="nav-count" id="count-workflows">8</span>
+        </button>
+
+        <button class="nav-item" data-cat="tools" data-accent="obsidian" title="Editing, Design, Audio &amp; Music Tools (⌘6)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_tools.png" alt="" />
           </span>
@@ -98,29 +106,29 @@
           <span class="nav-count" id="count-tools">0</span>
         </button>
 
-        <button class="nav-item" data-cat="models" data-accent="lilac" title="Open Video, 3D & Audio Models (⌘7)">
+        <button class="nav-item" data-cat="models" data-accent="lilac" title="Open Video, Image, Audio Models &amp; Papers (⌘7)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_models.png" alt="" />
           </span>
-          <span class="nav-label">Cinema Models</span>
+          <span class="nav-label">Models &amp; Papers</span>
           <span class="nav-count" id="count-models">0</span>
         </button>
 
         <div class="nav-group-label">SCREEN &amp; SPACES</div>
-        <button class="nav-item" data-cat="videos" data-accent="yt" title="YouTube AI Cinema Channels (⌘8)">
+        <button class="nav-item" data-cat="videos" data-accent="yt" title="YouTube Creator &amp; AI Cinema Videos (⌘8)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_videos.png" alt="" />
           </span>
-          <span class="nav-label">YouTube Cinema</span>
-          <span class="nav-count" id="count-videos">10</span>
+          <span class="nav-label">YouTube</span>
+          <span class="nav-count" id="count-videos">18</span>
         </button>
 
-        <button class="nav-item" data-cat="instagram" data-accent="ig" title="Instagram AI Filmmaking Reels (⌘9)">
+        <button class="nav-item" data-cat="instagram" data-accent="ig" title="Trending Reels, Shorts &amp; Visual Drops (⌘9)">
           <span class="nav-icon-3d" aria-hidden="true">
             <img class="clay-icon-img" src="icons/icon_instagram.png" alt="" />
           </span>
-          <span class="nav-label">Cinema Reels</span>
-          <span class="nav-count" id="count-instagram">12</span>
+          <span class="nav-label">Reels &amp; Shorts</span>
+          <span class="nav-count" id="count-instagram">14</span>
         </button>
 
         <button class="nav-item" data-cat="saved" data-accent="orange" title="Saved Drops & Project Spaces (⌘0)">
@@ -265,23 +273,31 @@
             </div>
           </div>
 
-          <!-- AI FILMMAKING DISCIPLINE TOP CATEGORY STRIP (1-Click Studio Lens) -->
-          <div class="top-category-strip" id="topCategoryStrip" role="tablist" aria-label="AI Filmmaking Disciplines">
+          <!-- AI CONTENT CREATION & FILMMAKING DISCIPLINE TOP RIBBON -->
+          <div class="top-category-strip" id="topCategoryStrip" role="tablist" aria-label="Content Creation &amp; AI Filmmaking Disciplines">
             <button type="button" class="top-cat-pill active" data-topic-filter="all">
               <img class="top-cat-icon" src="icons/icon_home.png" alt="" />
-              <span>All Cinema</span>
+              <span>All Feed</span>
             </button>
             <button type="button" class="top-cat-pill" data-topic-filter="videogen">
               <img class="top-cat-icon" src="icons/icon_filmmaking.png" alt="" />
               <span>Video Models</span>
             </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="imagegen">
+              <img class="top-cat-icon" src="icons/icon_instagram.png" alt="" />
+              <span>Nano Banana &amp; Image</span>
+            </button>
+            <button type="button" class="top-cat-pill" data-topic-filter="audio">
+              <img class="top-cat-icon" src="icons/icon_voice.png" alt="" />
+              <span>Audio, Voice &amp; Music</span>
+            </button>
             <button type="button" class="top-cat-pill" data-topic-filter="comfyui">
               <img class="top-cat-icon" src="icons/icon_repos.png" alt="" />
               <span>ComfyUI &amp; Nodes</span>
             </button>
-            <button type="button" class="top-cat-pill" data-topic-filter="camera">
-              <img class="top-cat-icon" src="icons/icon_instagram.png" alt="" />
-              <span>Camera &amp; Lighting</span>
+            <button type="button" class="top-cat-pill" data-topic-filter="editing">
+              <img class="top-cat-icon" src="icons/icon_tools.png" alt="" />
+              <span>Editing &amp; Design</span>
             </button>
             <button type="button" class="top-cat-pill" data-topic-filter="vfx3d">
               <img class="top-cat-icon" src="icons/icon_models.png" alt="" />
@@ -291,21 +307,13 @@
               <img class="top-cat-icon" src="icons/icon_radar.png" alt="" />
               <span>Characters &amp; Lip-Sync</span>
             </button>
-            <button type="button" class="top-cat-pill" data-topic-filter="audio">
-              <img class="top-cat-icon" src="icons/icon_voice.png" alt="" />
-              <span>Voice &amp; Foley</span>
-            </button>
-            <button type="button" class="top-cat-pill" data-topic-filter="editing">
-              <img class="top-cat-icon" src="icons/icon_tools.png" alt="" />
-              <span>Editing &amp; Grade</span>
-            </button>
             <button type="button" class="top-cat-pill" data-topic-filter="mcpskills">
               <img class="top-cat-icon" src="icons/icon_skills.png" alt="" />
-              <span>Film Skills &amp; MCP</span>
+              <span>Skills &amp; MCP</span>
             </button>
-            <button type="button" class="top-cat-pill" data-topic-filter="storyboard">
+            <button type="button" class="top-cat-pill" data-topic-filter="workflows">
               <img class="top-cat-icon" src="icons/icon_reel.png" alt="" />
-              <span>Storyboards</span>
+              <span>Workflows</span>
             </button>
           </div>
 
@@ -331,11 +339,15 @@
                   <span class="hero-listen-orb">▶</span>
                   <span>Listen to Brief</span>
                 </button>
-                <div class="hero-meta-card glass-card">
-                  <span class="corner-pip pip-dark"></span>
+                <div class="hero-meta-card glass-card" id="liveSyncCard" data-sync-state="live">
+                  <span class="sync-status-orb" id="syncStatusOrb" aria-hidden="true">
+                    <span class="sync-orb-ring"></span>
+                    <span class="sync-orb-orbit"></span>
+                    <span class="sync-orb-core"></span>
+                  </span>
                   <div class="meta-label">LIVE SYNC</div>
                   <div class="meta-time" id="lastSyncClock">Just now</div>
-                  <div class="meta-sub" id="lastSyncDetail">19 live wires</div>
+                  <div class="meta-sub" id="lastSyncDetail">28 live wires</div>
                 </div>
               </div>
             </section>
@@ -670,12 +682,13 @@
                 <div class="curated-reels-stage" id="curatedReelsStage">
                   <div class="curated-reels-head">
                     <div class="curated-reels-pills" id="curatedReelsPills">
-                      <button type="button" class="reel-cat-pill active" data-reel-cat="all">All Reels</button>
+                      <button type="button" class="reel-cat-pill active" data-reel-cat="all">All Reels &amp; Shorts</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="shorts">▶ Playable Shorts</button>
                       <button type="button" class="reel-cat-pill" data-reel-cat="filmmaking">AI Filmmaking</button>
-                      <button type="button" class="reel-cat-pill" data-reel-cat="skills">New Skills &amp; MCP</button>
-                      <button type="button" class="reel-cat-pill" data-reel-cat="repos">Cinema Repos</button>
-                      <button type="button" class="reel-cat-pill" data-reel-cat="news">Cinema News</button>
-                      <button type="button" class="reel-cat-pill" data-reel-cat="vfx">VFX &amp; Breakdowns</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="skills">Skills &amp; MCP</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="repos">Repos &amp; Workflows</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="news">Models &amp; News</button>
+                      <button type="button" class="reel-cat-pill" data-reel-cat="vfx">VFX &amp; Edit</button>
                     </div>
                     <span class="row-sub" id="curatedReelsCount">14 curated reels</span>
                   </div>
@@ -689,6 +702,43 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               DEDICATED WORKFLOWS, STRATEGIES & TUTORIALS HUB
+               =============================================================== -->
+          <section class="workflows-hub hidden" id="workflowsHub">
+            <div class="videos-header-card glass-card">
+              <div class="videos-header-top">
+                <div>
+                  <div class="eyebrow-row" style="margin-bottom:6px;">
+                    <span class="corner-pip pip-orange"></span>
+                    <span class="eyebrow-label">STRATEGIES · PIPELINES · STEP-BY-STEP TUTORIALS</span>
+                  </div>
+                  <h2 class="videos-hub-title">Creator <span class="pill-highlight" style="font-size:0.9em;padding:0 14px 2px;">Workflows</span></h2>
+                  <p class="section-desc">Battle-tested AI filmmaking, image, audio, editing, and content creation methodologies — paired with live video tutorials and step-by-step blueprints.</p>
+                </div>
+                <div class="seg-control" id="workflowCatControl">
+                  <button class="seg-btn active" data-wf-cat="all">All (8)</button>
+                  <button class="seg-btn" data-wf-cat="filmmaking">Filmmaking</button>
+                  <button class="seg-btn" data-wf-cat="image">Image &amp; Cast</button>
+                  <button class="seg-btn" data-wf-cat="comfyui">ComfyUI</button>
+                  <button class="seg-btn" data-wf-cat="audio">Audio &amp; Edit</button>
+                  <button class="seg-btn" data-wf-cat="creator">Creator Growth</button>
+                </div>
+              </div>
+            </div>
+            <div class="workflows-grid" id="workflowsGrid"></div>
+            <div class="yt-section" id="workflowsWebSection">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Live Workflow Drops From the Web</h2>
+                  <p class="section-desc">Fresh ComfyUI recipes, Nano Banana guides, and production breakdowns pulled live across your feeds.</p>
+                </div>
+                <span class="section-badge" id="workflowsLiveBadge">LIVE GUIDES</span>
+              </div>
+              <div class="feed-container view-bento" id="workflowsLiveGrid"></div>
             </div>
           </section>
 
@@ -1112,7 +1162,7 @@
               <div class="glass-card settings-card">
                 <div class="settings-row">
                   <div>
-                    <div class="row-label">Scoop.ai v2.5.2 · Created by NeoMyth</div>
+                    <div class="row-label">Scoop.ai v2.6.0 · Created by NeoMyth</div>
                     <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates download and install automatically inside the app.</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
