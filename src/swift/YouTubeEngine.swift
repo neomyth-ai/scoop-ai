@@ -22,7 +22,9 @@ final class YouTubeEngine: @unchecked Sendable {
     private let cacheFileURL: URL
 
     init() {
-        let cfg = URLSessionConfiguration.default
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.urlCache = nil
+        cfg.requestCachePolicy = .reloadIgnoringLocalCacheData
         cfg.timeoutIntervalForRequest = 12
         cfg.timeoutIntervalForResource = 18
         cfg.httpAdditionalHeaders = [

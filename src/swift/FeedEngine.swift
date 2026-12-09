@@ -10,7 +10,9 @@ final class FeedEngine: @unchecked Sendable {
     private var ogImageCache: [String: String] = [:]
 
     init() {
-        let config = URLSessionConfiguration.default
+        let config = URLSessionConfiguration.ephemeral
+        config.urlCache = nil
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
         config.timeoutIntervalForRequest = 12
         config.timeoutIntervalForResource = 18
         config.waitsForConnectivity = false
@@ -444,6 +446,7 @@ final class FeedEngine: @unchecked Sendable {
             seenURLs.insert(normURL)
             seenTitles.insert(normTitle)
             deduped.append(item)
+            if deduped.count >= 210 { break }
         }
 
         // Enrich top imageless direct articles with real source og:image / twitter:image in parallel
@@ -831,6 +834,9 @@ final class FeedEngine: @unchecked Sendable {
         // Seed memory cache from any already-resolved items and reuse instantly (zero duplicate fetches!)
         var targetIndices: [Int] = []
         ogLock.lock()
+        if ogImageCache.count > 220 {
+            ogImageCache.removeAll(keepingCapacity: false)
+        }
         for idx in result.indices {
             if let existing = result[idx].imageURL, !existing.isEmpty {
                 ogImageCache[result[idx].url] = existing
@@ -843,7 +849,7 @@ final class FeedEngine: @unchecked Sendable {
             if result[idx].sourceDomain.contains("news.google.com") || result[idx].url.contains("news.google.com") {
                 continue
             }
-            if targetIndices.count < 44 {
+            if targetIndices.count < 16 {
                 targetIndices.append(idx)
             }
         }

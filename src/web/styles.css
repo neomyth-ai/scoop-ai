@@ -6956,3 +6956,76 @@ html[data-theme="light"] .workflow-card:hover {
   justify-content: space-between;
   gap: 6px;
 }
+
+/* =========================================================================
+   v2.6.1: ZERO-DRAIN GPU & CPU OPTIMIZATION ENGINE
+   - Eliminates 14+ stacked off-screen Retina GPU backdrop-filter readbacks
+   - Freezes ALL decorative loop animations at 0.0% CPU after 4s inactivity
+   ========================================================================= */
+
+.sidebar,
+.topbar,
+.glass-surface,
+.glass-search,
+.icon-glass-btn,
+.topbar-voice-pill,
+.theme-switcher,
+.seg-control,
+.feed-toolbar,
+.assistant-fab,
+.btn-glass-sm,
+.sidebar-wire-pill,
+.detail-modal,
+.glass-modal,
+.browser-toolbar,
+.modal-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, rgba(20, 20, 28, 0.96) 0%, rgba(16, 16, 22, 0.96) 100%) !important;
+}
+html[data-theme="dark"] .topbar {
+  background: rgba(15, 15, 21, 0.94) !important;
+}
+html[data-theme="dark"] .assistant-fab,
+html[data-theme="dark"] .glass-modal,
+html[data-theme="dark"] .detail-modal {
+  background: rgba(22, 22, 30, 0.97) !important;
+}
+html[data-theme="dark"] .feed-toolbar,
+html[data-theme="dark"] .glass-surface {
+  background: rgba(24, 24, 33, 0.92) !important;
+}
+
+html[data-theme="light"] .sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(250, 249, 246, 0.97) 100%) !important;
+}
+html[data-theme="light"] .topbar {
+  background: rgba(250, 249, 246, 0.95) !important;
+}
+html[data-theme="light"] .assistant-fab,
+html[data-theme="light"] .glass-modal,
+html[data-theme="light"] .detail-modal {
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+html[data-theme="light"] .feed-toolbar,
+html[data-theme="light"] .glass-surface {
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Pause ALL continuous decorative CSS animations at 0.0% CPU when idle or unfocused! */
+html.user-idle *,
+html.user-idle *::before,
+html.user-idle *::after,
+html.window-inactive *,
+html.window-inactive *::before,
+html.window-inactive *::after {
+  animation-play-state: paused !important;
+}
+
+/* Only animate the small sidebar dot when actively syncing */
+.pulse-dot:not(.syncing) {
+  animation: none !important;
+}
