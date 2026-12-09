@@ -161,6 +161,7 @@
             <img class="clay-icon-img" src="icons/icon_settings.png" alt="" />
           </span>
           <span class="nav-label">Settings</span>
+          <span class="nav-badge badge-live hidden" id="settingsUpdateDot">NEW</span>
         </button>
       </nav>
 
@@ -257,19 +258,23 @@
       <main class="main-scroll" id="mainScroll">
         <div class="content-shell">
 
-          <!-- IN-APP AUTO-UPDATER BANNER (GitHub Releases · Zero Manual Reinstall) -->
-          <div class="update-banner glass-card hidden" id="updateBanner">
-            <div class="update-banner-left">
-              <span class="corner-pip pip-orange"></span>
-              <div>
-                <div class="update-banner-title" id="updateBannerTitle">Scoop.ai Update Available</div>
-                <div class="update-banner-sub" id="updateBannerSub">Download and install automatically inside the app.</div>
+          <!-- FLOATING IN-APP UPDATE NOTIFICATION POP-UP CARD (Always visible over any tab or scroll position!) -->
+          <div class="update-popup-card hidden" id="updateBanner" role="status" aria-live="polite">
+            <div class="update-popup-top">
+              <div class="update-popup-brand">
+                <img class="update-popup-logo" src="logo_s.png" alt="" />
+                <div>
+                  <span class="update-popup-pill">NEW VERSION READY</span>
+                  <div class="update-banner-title" id="updateBannerTitle">Scoop.ai Update Available</div>
+                </div>
               </div>
+              <button class="icon-glass-btn" id="updateDismissBtn" style="width:26px;height:26px;font-size:14px;" title="Dismiss for now">×</button>
             </div>
-            <div class="update-banner-right">
-              <div class="update-prog-track hidden" id="updateBannerProgTrack"><div class="update-prog-fill" id="updateBannerProgFill"></div></div>
-              <button class="btn-primary" id="updateInstallBtn" style="height:32px;padding:0 14px;font-size:12px;">Update &amp; Relaunch</button>
-              <button class="icon-glass-btn" id="updateDismissBtn" style="width:28px;height:28px;font-size:14px;" title="Later">×</button>
+            <div class="update-banner-sub" id="updateBannerSub">Download and install automatically inside the app with zero reinstall.</div>
+            <div class="update-prog-track hidden" id="updateBannerProgTrack"><div class="update-prog-fill" id="updateBannerProgFill"></div></div>
+            <div class="update-popup-actions">
+              <button class="btn-primary" id="updateInstallBtn" style="height:32px;padding:0 15px;font-size:12px;flex:1;">Update &amp; Relaunch</button>
+              <button class="btn-glass-sm" id="updateLaterBtn" style="height:32px;padding:0 12px;font-size:11.5px;">Later</button>
             </div>
           </div>
 
@@ -1162,7 +1167,7 @@
               <div class="glass-card settings-card">
                 <div class="settings-row">
                   <div>
-                    <div class="row-label">Scoop.ai v2.6.1 · Created by NeoMyth</div>
+                    <div class="row-label">Scoop.ai v2.6.2 · Created by NeoMyth</div>
                     <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates download and install automatically inside the app.</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">

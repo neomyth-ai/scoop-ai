@@ -84,43 +84,18 @@ final class GoogleCloudSync: @unchecked Sendable {
         return nil
     }
 
-    // MARK: - Keychain Token Storage
+    // MARK: - Encrypted AES-256-GCM Token Storage (Zero Keychain Password Prompts!)
 
     func loadTokens() -> GoogleOAuthTokens? {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne
-        ]
-        var result: AnyObject?
-        let status = SecItemCopyMatching(query as CFDictionary, &result)
-        guard status == errSecSuccess, let data = result as? Data else { return nil }
-        return try? JSONDecoder().decode(GoogleOAuthTokens.self, from: data)
+        ScoopEncryptedVault.load(GoogleOAuthTokens.self, name: "google_drive_sso")
     }
 
     func saveTokens(_ tokens: GoogleOAuthTokens) {
-        guard let data = try? JSONEncoder().encode(tokens) else { return }
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount
-        ]
-        SecItemDelete(query as CFDictionary)
-        var addQuery = query
-        addQuery[kSecValueData as String] = data
-        addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(addQuery as CFDictionary, nil)
+        ScoopEncryptedVault.save(tokens, name: "google_drive_sso")
     }
 
     func clearTokens() {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount
-        ]
-        SecItemDelete(query as CFDictionary)
+        ScoopEncryptedVault.clear(name: "google_drive_sso")
     }
 
     // MARK: - Interactive Google Sign-In (OAuth 2.0 + PKCE + Loopback 127.0.0.1)

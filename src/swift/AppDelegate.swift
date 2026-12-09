@@ -62,6 +62,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         DispatchQueue.main.asyncAfter(deadline: .now() + 4.5) { [weak self] in
             self?.autoUpdater.checkForUpdates(silent: true)
         }
+        // Quietly check for new releases every 4 hours while running so the floating update pop-up appears automatically
+        Timer.scheduledTimer(withTimeInterval: 14400, repeats: true) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.autoUpdater.checkForUpdates(silent: true)
+            }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

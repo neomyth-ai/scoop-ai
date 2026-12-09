@@ -39,6 +39,64 @@ struct SupabaseTokens: Codable, Sendable {
     let avatarURL: String?
 }
 
+// MARK: - Zero-Popup AES-256-GCM Encrypted Session Vault (Survives Ad-Hoc Auto-Updates Without Keychain Prompts!)
+
+enum ScoopEncryptedVault {
+    private static var vaultDir: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? URL(fileURLWithPath: NSTemporaryDirectory())
+        let dir = base.appendingPathComponent("Scoop.AI", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        return dir
+    }
+
+    private static func deriveKey(purpose: String) -> SymmetricKey {
+        let saltURL = vaultDir.appendingPathComponent(".vault_salt")
+        var saltData: Data
+        if let existing = try? Data(contentsOf: saltURL), existing.count >= 32 {
+            saltData = existing
+        } else {
+            var bytes = [UInt8](repeating: 0, count: 32)
+            _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+            saltData = Data(bytes)
+            try? saltData.write(to: saltURL, options: .atomic)
+            try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: saltURL.path)
+        }
+        let ikmString = "ai.neomyth.scoop.vault.v2|\(NSUserName())|\(getuid())|\(FileManager.default.homeDirectoryForCurrentUser.path)"
+        let ikm = SymmetricKey(data: Data(ikmString.utf8))
+        return HKDF<SHA256>.deriveKey(
+            inputKeyMaterial: ikm,
+            salt: saltData,
+            info: Data(purpose.utf8),
+            outputByteCount: 32
+        )
+    }
+
+    static func save<T: Encodable>(_ value: T, name: String) {
+        guard let plain = try? JSONEncoder().encode(value) else { return }
+        let key = deriveKey(purpose: name)
+        guard let sealed = try? AES.GCM.seal(plain, using: key),
+              let combined = sealed.combined else { return }
+        let fileURL = vaultDir.appendingPathComponent(".vault_\(name).enc")
+        try? combined.write(to: fileURL, options: .atomic)
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: fileURL.path)
+    }
+
+    static func load<T: Decodable>(_ type: T.Type, name: String) -> T? {
+        let fileURL = vaultDir.appendingPathComponent(".vault_\(name).enc")
+        guard let combined = try? Data(contentsOf: fileURL),
+              let box = try? AES.GCM.SealedBox(combined: combined) else { return nil }
+        let key = deriveKey(purpose: name)
+        guard let plain = try? AES.GCM.open(box, using: key) else { return nil }
+        return try? JSONDecoder().decode(type, from: plain)
+    }
+
+    static func clear(name: String) {
+        let fileURL = vaultDir.appendingPathComponent(".vault_\(name).enc")
+        try? FileManager.default.removeItem(at: fileURL)
+    }
+}
+
 final class SupabaseCloudSync: @unchecked Sendable {
     // Embedded public Supabase Project URL & Public Anon Key for zero-config 1-click Google SSO for all Scoop.ai users
     // (Protected by Postgres Row Level Security: auth.uid() = user_id)
@@ -69,40 +127,15 @@ final class SupabaseCloudSync: @unchecked Sendable {
     // MARK: - Keychain Persistence
 
     func loadTokens() -> SupabaseTokens? {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne
-        ]
-        var result: AnyObject?
-        let status = SecItemCopyMatching(query as CFDictionary, &result)
-        guard status == errSecSuccess, let data = result as? Data else { return nil }
-        return try? JSONDecoder().decode(SupabaseTokens.self, from: data)
+        ScoopEncryptedVault.load(SupabaseTokens.self, name: "supabase_sso")
     }
 
     func saveTokens(_ tokens: SupabaseTokens) {
-        guard let data = try? JSONEncoder().encode(tokens) else { return }
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount
-        ]
-        SecItemDelete(query as CFDictionary)
-        var addQuery = query
-        addQuery[kSecValueData as String] = data
-        addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(addQuery as CFDictionary, nil)
+        ScoopEncryptedVault.save(tokens, name: "supabase_sso")
     }
 
     func clearTokens() {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount
-        ]
-        SecItemDelete(query as CFDictionary)
+        ScoopEncryptedVault.clear(name: "supabase_sso")
     }
 
     // MARK: - 1-Click Public Google SSO via Supabase Auth (OAuth 2.0 PKCE + 127.0.0.1 Loopback)

@@ -856,21 +856,31 @@
       const track = $("updateBannerProgTrack");
       const fill = $("updateBannerProgFill");
       const btn = $("updateInstallBtn");
+      const laterBtn = $("updateLaterBtn");
       const sMsg = $("settingsUpdateMsg");
       const sCheck = $("settingsCheckUpdateBtn");
       const sInst = $("settingsInstallUpdateBtn");
+      const sDot = $("settingsUpdateDot");
 
       if (sMsg && ev.message) sMsg.textContent = ev.message;
       if (sCheck) sCheck.disabled = (ev.state === "checking" || ev.state === "downloading" || ev.state === "installing");
 
       if (ev.state === "available") {
-        if (title) title.textContent = `Scoop.ai v${ev.latestVersion} Available`;
-        if (sub) sub.textContent = ev.releaseNotes ? ev.releaseNotes.split("\n")[0].slice(0, 120) : ev.message;
+        const cleanNote = (ev.releaseNotes || "")
+          .split("\n")
+          .map((l) => l.replace(/^[#*\-\s]+/, "").trim())
+          .filter((l) => l.length > 8)
+          .slice(0, 2)
+          .join(" • ")
+          .slice(0, 150);
+        if (title) title.textContent = `Scoop.ai v${ev.latestVersion} Ready`;
+        if (sub) sub.textContent = cleanNote || ev.message || "New improvements and fixes ready to install in one click.";
         if (btn) { btn.disabled = false; btn.textContent = "Update & Relaunch"; }
+        if (laterBtn) laterBtn.classList.remove("hidden");
         if (track) track.classList.add("hidden");
         if (banner) banner.classList.remove("hidden");
         if (sInst) sInst.classList.remove("hidden");
-        showToast(`Scoop.ai v${ev.latestVersion} is ready to install`);
+        if (sDot) sDot.classList.remove("hidden");
       } else if (ev.state === "downloading" || ev.state === "installing") {
         if (banner) banner.classList.remove("hidden");
         if (title) title.textContent = ev.state === "installing" ? "Installing Update…" : `Downloading Scoop.ai v${ev.latestVersion || ""}`;
@@ -878,11 +888,15 @@
         if (track) track.classList.remove("hidden");
         if (fill) fill.style.width = `${Math.round(Math.max(0.03, Math.min(1, Number(ev.progress || 0))) * 100)}%`;
         if (btn) { btn.disabled = true; btn.textContent = ev.state === "installing" ? "Relaunching…" : "Downloading…"; }
+        if (laterBtn) laterBtn.classList.add("hidden");
       } else if (ev.state === "up_to_date") {
         if (sInst) sInst.classList.add("hidden");
+        if (sDot) sDot.classList.add("hidden");
+        if (banner) banner.classList.add("hidden");
         showToast(ev.message || "Scoop.ai is up to date");
       } else if (ev.state === "error") {
         if (btn) { btn.disabled = false; btn.textContent = "Retry Update"; }
+        if (laterBtn) laterBtn.classList.remove("hidden");
         if (track) track.classList.add("hidden");
         if (ev.message) showToast(ev.message);
       }
@@ -4280,6 +4294,7 @@
     // In-App Auto-Updater Buttons
     $("updateInstallBtn").addEventListener("click", () => postNative({ action: "installUpdate" }));
     $("updateDismissBtn").addEventListener("click", () => $("updateBanner").classList.add("hidden"));
+    $("updateLaterBtn")?.addEventListener("click", () => $("updateBanner").classList.add("hidden"));
     $("settingsCheckUpdateBtn").addEventListener("click", () => postNative({ action: "checkForUpdates" }));
     $("settingsInstallUpdateBtn").addEventListener("click", () => postNative({ action: "installUpdate" }));
 
