@@ -1,62 +1,84 @@
 <div align="center">
-  <img src="docs/assets/logo_s.png" width="110" alt="Scoop.ai 3D Logo" />
+  <img src="docs/assets/logo_s.png" width="112" alt="Scoop.ai 3D Logo" />
   <h1>Scoop.ai</h1>
-  <p><strong>The Native macOS Intelligence Hub for AI Filmmakers — created by NeoMyth</strong></p>
+  <p><strong>The Native macOS Intelligence Hub for AI Filmmakers &amp; Content Creators — created by <a href="https://github.com/neomyth-ai">NeoMyth</a></strong></p>
 
   <p>
     <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest">
       <img src="https://img.shields.io/badge/Download-macOS%20Universal%20DMG-FA681E?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Universal DMG" />
     </a>
-    <img src="https://img.shields.io/badge/macOS-13.0%2B%20(arm64%20%2B%20x86__64)-18181F?style=for-the-badge" alt="macOS 13+" />
-    <img src="https://img.shields.io/badge/Voice-Kokoro--82M%20Offline%20Neural-8D6FF7?style=for-the-badge" alt="Offline Neural Voice" />
-    <img src="https://img.shields.io/badge/Updates-1--Click%20In--App-16A34A?style=for-the-badge" alt="In-App Auto-Updates" />
+    <img src="https://img.shields.io/badge/macOS-13.0%2B%20(arm64%20%2B%20x86__64)-18181F?style=for-the-badge" alt="macOS 13+ Universal" />
+    <img src="https://img.shields.io/badge/Footprint-0.0%25%20Idle%20CPU-06B6D4?style=for-the-badge" alt="0.0% Idle CPU Native Swift" />
+    <img src="https://img.shields.io/badge/Voice-Maya%20%26%20Dev%20Offline%20Neural-8D6FF7?style=for-the-badge" alt="Offline Human Neural Voices" />
+    <img src="https://img.shields.io/badge/Updates-1--Click%20In--App%20OTA-16A34A?style=for-the-badge" alt="1-Click In-App Auto-Updates" />
     <img src="https://img.shields.io/badge/License-MIT-0EA5E9?style=for-the-badge" alt="MIT License" />
   </p>
 </div>
 
----
-
 <p align="center">
-  <img src="docs/assets/AppIconDark.png" width="136" alt="Scoop.ai Dark Mode Icon" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/assets/AppIconLight.png" width="136" alt="Scoop.ai Light Mode Icon" />
+  <img src="docs/assets/hero-home-dark.png" width="100%" alt="Scoop.ai — Dark Mode Studio Desk with Retina Interactive Background" />
 </p>
-<p align="center"><sub>Dynamic macOS Dock &amp; App Icons that shift seamlessly across <strong>Dark</strong>, <strong>Light</strong>, and <strong>Auto</strong> modes.</sub></p>
 
 ---
 
 ## Why Scoop.ai?
 
-**Scoop.ai** turns 19+ live AI filmmaking wires, GitHub video repositories, Hugging Face open-weight drops, YouTube cinema channels, and Instagram Reels into one calm, personal, ultra-fast native macOS Liquid Glass desktop workspace — built in **Swift + AppKit + WebKit** with zero Electron bloat.
+AI filmmaking and content creation moves too fast for scattered browser tabs, noisy social feeds, and generic RSS readers.
 
-### Highlights
+**Scoop.ai** distills **28+ live AI video, image, audio, GitHub repo, agent skill, MCP, YouTube, and Reels wires** into one calm, personal, zero-bloat native macOS desktop hub — engineered in **Swift + AppKit + WebKit** (`0.0%` idle CPU, zero Electron overhead, zero API keys required):
 
-- **Personal, Visual-First Home Deck:** Clean single-line greeting with collapsible summary disclosures (**Morning Scoop Brief**, **Watchlist Radar**, **Trending on the Web**, and **Featured Across the Web**) — click any summary heading to explore deeper, backed by live Open Graph photography + contextual cinema artwork across every card.
-- **Built-In Offline Human Studio Voices — Maya & Dev (Zero API Keys):** Ships with an embedded universal **Kokoro-82M** neural voice engine featuring **Maya (Female)** and **Dev (Male)** — delivering conversational, bite-sized spoken cinema rundowns while you edit, with gapless background prefetching.
-- **1-Click In-App Auto-Updater:** Checks `github.com/neomyth-ai/scoop-ai` Releases automatically and installs new versions directly inside Scoop.ai with live progress and atomic relaunch — never manually redownload a DMG again.
-- **Public Google SSO & Supabase Cloud Sync:** Sign in with Google via OAuth 2.0 PKCE + Supabase Free Tier (`Row Level Security`) to sync your **Saved & Projects** folders, **Director Notes**, **Prompt & ComfyUI Vault**, **Watchlist Radar**, custom feeds, YouTube channels, and Instagram creators across every Mac.
-- **AI Filmmaker Power Suite:**
-  - **19 Live Parallel Wires** (AI Filmmaking, GitHub Repos, Agent Skills & MCP, Editing & Audio Tools, Hugging Face Models & Papers)
-  - **AI Model & Tool Version Radar** (12 core cinema platforms with live matched drop counts)
-  - **Prompt & ComfyUI Workflow Vault** (cloud-synced with 1-click copy)
-  - **GitHub `README.md` Quick-Preview & `SKILL.md` Safety Inspector**
-  - **YouTube AI Cinema Hub** (Top 12 best + 5 latest per channel + in-app Cinema Player)
-  - **Instagram AI Filmmaking Reels Hub** (curated pages + `#hashtag` explore + embedded native WebKit stage)
-  - **Ad-Free In-App Browser & Clean Focus Reader** (WebKit `WKContentRuleList` ad-blocker)
-  - **macOS Menu Bar Quick-Scoop** + **GPU-Lightweight Interactive Mouse-Reactive Background**
-- **Dedicated Full-Page Settings, Profile & Spaces Hub (`⌘,`):** Manage your Google Cloud Sync profile, create and organize custom **Spaces** (with one-click **Suggested Space Ideas** and inline `+ New Space` inside any story inspector), switch Light/Dark/Auto themes & live 3D Dock icons, preview Kokoro-82M voices (`▶ Test Voice`), customize live RSS wires, and install in-app updates.
-- **Ultra-Low Idle CPU, RAM & Battery Architecture:** Automatically pauses ambient canvas animation, `NSVisualEffectView` blur work, and off-screen DOM bitmaps whenever Scoop.ai is unfocused, minimized, or idle — keeping background CPU near `0%` so it runs all day like butter.
-- **Adaptive Liquid Glass Typography:** Bundled offline **Google Sans Flex** body typography + minimal **Geist** headings, 3D colored category vector icons, high-contrast solid bold Spotlight cards, and fluid responsive layouts down to split-screen `760px` width.
+- **Calm, Visual-First Home Desk:** Single-line greeting (`Good morning · Scoop.`) backed by collapsible summary disclosures (**Morning Scoop Brief**, **Watchlist Radar**, **Trending on the Web**, and **Featured Across the Web**) — skim the headline first, click to dive deeper, with live Open Graph previews + curated cinema artwork on every card.
+- **Full Native 2× Retina Interactive Background:** High-resolution vector aurora silk ribbons, precision counter-rotating optical viewfinder rings framing the floating **Scoop `S`** emblem, specular starlight motes, and double-ring click ripples that glide at 60 FPS while interacting and auto-sleep to **`0.0%` CPU** when idle.
+- **Built-In Offline Human Voices — Maya & Dev (Kokoro-82M):** Listen to conversational, bite-sized spoken briefings hands-free while you edit in Premiere or DaVinci Resolve — powered by an on-device **Kokoro-82M** neural voice engine with **Maya (Female)** and **Dev (Male)** and zero external API keys.
+- **Public 1-Click Google SSO + Zero Keychain Prompts:** Sign in once with Google (OAuth 2.0 PKCE + Supabase Postgres Row-Level Security) to sync your **Project Spaces**, **Director Notes**, **Prompt Vault**, **Watchlist Radar**, and custom wires across Macs — persisted locally in an **AES-256-GCM encrypted vault** so future updates never re-prompt for your macOS password.
 
 ---
 
-## Install on Any Mac (Apple Silicon & Intel)
+## Look & Feel Across Dark Mode, Warm Alabaster Light Mode & Creator Hubs
 
-1. Download **`Scoop.AI.dmg`** from the [Latest GitHub Release](https://github.com/neomyth-ai/scoop-ai/releases/latest).
-2. Drag **`Scoop.AI.app`** into **`Applications`**.
-3. Open **Scoop.ai** from Applications or Spotlight (`⌘ Space`).
-   - *First launch (ad-hoc signed):* Right-click **`Scoop.AI.app` → Open** once (or approve in *System Settings → Privacy & Security*).
-4. **Future Updates:** Scoop.ai automatically notifies you in-app whenever a new version ships — click **Update & Relaunch** (or **Scoop.ai → Check for Updates…**).
+Scoop.ai adapts seamlessly across **Dark**, **Light**, and **Auto** macOS appearances — including **dynamic Dark & Light macOS Dock icons**, **16 bespoke freeform transparent 3D clay icons** with hover micro-animations, and responsive layouts down to split-screen widths:
+
+| **Warm Alabaster Light Mode & Expanded Morning Brief** | **All Feed — Bento Stream, Topic Filters & `✓ Read` Indicators** |
+| :---: | :---: |
+| <img src="docs/assets/view-home-light.png" alt="Scoop.ai Warm Alabaster Light Mode and Morning Scoop Brief" /> | <img src="docs/assets/view-feed-bento.png" alt="Scoop.ai All Feed Bento Cards and Project Space Notes" /> |
+| **Creator Workflows — Step-by-Step AI Production Pipelines** | **Full-Page Settings, Cloud Sync & Floating In-App OTA Updates** |
+| <img src="docs/assets/view-workflows.png" alt="Scoop.ai Creator Workflows and Production Pipelines" /> | <img src="docs/assets/feature-settings-ota.png" alt="Scoop.ai Settings, Profile, Spaces and Floating Update Notification" /> |
+
+<p align="center">
+  <img src="docs/assets/AppIconDark.png" width="116" alt="Scoop.ai Dark Mode App Icon" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/assets/AppIconLight.png" width="116" alt="Scoop.ai Light Mode App Icon" />
+</p>
+<p align="center"><sub>Adaptive macOS Dock &amp; App Icons that shift live with <strong>Dark</strong>, <strong>Light</strong>, and <strong>Auto</strong> mode.</sub></p>
+
+---
+
+## Signature Creator Features
+
+<p align="center">
+  <img src="docs/assets/feature-voice-maya.png" width="92%" alt="Scoop.ai Built-In Offline Neural Studio Voice — Maya and Dev" />
+</p>
+
+1. **Maya & Dev — Built-In Human Studio Voice Assistant:** Click **Listen to Brief** (or press the floating **Scoop AI Voice** orb) to hear conversational, bite-sized rundowns of your Morning Brief, Latest 5 Drops, Top Trending, or Current Tab — with `0.9×–1.25×` speed control, instant skip/pause, and gapless background prefetching.
+2. **28+ Live Parallel Intelligence Wires:** Covers **AI Creation** (*Google AI Blog, Nano Banana & Image AI, TechCrunch AI, VentureBeat AI, No Film School, PetaPixel, fxguide, CineD*), **GitHub Repos** (*real GitHub OpenGraph developer/repo previews + 1-click `git clone`*), **Skills & MCP**, **Post & Audio** (*DaVinci, Premiere, ElevenLabs, Suno*), and **Models & Papers** (*Hugging Face video, image, and audio drops*).
+3. **Creator Workflows & Tutorials Hub:** 8 battle-tested, step-by-step blueprints (*9:16 Vertical Micro-Drama Pipeline, Nano Banana & Flux Cast Lock, Local Wan 2.2 + LTX-Video ComfyUI Graph, Broadcast 3-Bus -16 LUFS Audio Mix, Blender MCP 3D Previs*) paired with live matched tutorials.
+4. **YouTube AI Cinema Hub & In-App Cinema Player:** Surfaces the **Top 18** creator & AI filmmaking videos plus latest drops per channel inside an adaptive responsive grid and native distraction-free Cinema Player.
+5. **Reels & Shorts Hub:** Zero-login playable vertical Shorts + curated, saveable AI filmmaking, VFX, skills, and workflow Reels — plus optional live Instagram creator pages.
+6. **Saved & Custom Project Spaces (`⌘0`):** Organize drops, reels, and repos into color-coded **Spaces** (with 1-click **Suggested Space Ideas** and inline director notes), synced automatically via Supabase Cloud.
+7. **AI Model Radar & Cloud-Synced Prompt Vault:** Track 16 core video, image, audio, and post platforms with live coverage counts alongside 20+ tested camera, lighting, character, VFX, audio, and ComfyUI recipes.
+8. **Ad-Free In-App Browser & Clean Focus Reader:** Built-in WebKit `WKContentRuleList` ad-blocker + typography-first Clean Focus Mode so you read any drop without leaving Scoop.ai.
+9. **Feather-Light `0.0%` Idle CPU & Battery Architecture:** 4-second idle CSS freeze, auto-sleeping Retina canvas, opaque zero-bloat compositing, off-screen DOM reclamation, and `NSVisualEffectView` gating keep steady-state background CPU at **`0.0%`** so Scoop.ai stays open all day effortlessly.
+10. **Floating In-App OTA Auto-Updater:** Checks GitHub Releases automatically on launch and every 4 hours, surfacing a crisp top-right **`NEW VERSION READY`** card with release highlights, live download progress, and 1-click **Update & Relaunch** — never manually re-install a DMG again.
+
+---
+
+## Install on macOS (Apple Silicon & Intel)
+
+1. Download **`Scoop.AI.dmg`** from the [**Latest GitHub Release**](https://github.com/neomyth-ai/scoop-ai/releases/latest).
+2. Open the DMG and drag **`Scoop.AI.app`** into **`Applications`**.
+3. Launch **Scoop.ai** from `/Applications` or Spotlight (`⌘ Space`).
+   - *First launch (ad-hoc signed open-source build):* Right-click **`Scoop.AI.app` → Open** once (or approve in *System Settings → Privacy & Security*).
+4. **Automatic Future Updates:** Scoop.ai notifies you in-app whenever a new version drops — click **Update & Relaunch** (or **Settings → Updates → Check for Updates**).
 
 ---
 
@@ -66,49 +88,40 @@
 scoop-ai/
 ├── src/
 │   ├── swift/
-│   │   ├── main.swift              # Native AppKit menu bar & app entrypoint
-│   │   ├── AppDelegate.swift       # Liquid Glass window, dynamic Light/Dark icons, JS bridge
-│   │   ├── FeedEngine.swift        # 19 parallel live wires + cached OG image enrichment
-│   │   ├── YouTubeEngine.swift     # YouTube RSS + live @handle resolver
-│   │   ├── ReaderEngine.swift      # WebKit ad-blocker + Clean Focus Mode reader
-│   │   ├── PowerTools.swift        # Kokoro-82M offline TTS (Male/Female), Morning Brief, README inspector
-│   │   ├── AutoUpdater.swift       # GitHub Releases 1-click in-app updater & atomic relaunch
-│   │   ├── SupabaseSync.swift      # Public Google SSO (PKCE) + Supabase Postgres 2-way sync
-│   │   ├── GoogleCloudSync.swift   # Optional direct Google Drive AppData fallback
+│   │   ├── main.swift              # Native AppKit menu bar & application entrypoint
+│   │   ├── AppDelegate.swift       # Native window lifecycle, adaptive Dock icons & JS bridge
+│   │   ├── FeedEngine.swift        # 28+ parallel live wires + cached Open Graph enrichment
+│   │   ├── YouTubeEngine.swift     # YouTube Top 18 + live @handle channel resolver
+│   │   ├── ReaderEngine.swift      # WebKit WKContentRuleList ad-blocker & Clean Focus reader
+│   │   ├── PowerTools.swift        # On-device Kokoro-82M TTS (Maya/Dev), Morning Brief & README inspector
+│   │   ├── AutoUpdater.swift       # GitHub Releases 1-click in-app OTA updater & atomic relaunch
+│   │   ├── SupabaseSync.swift      # AES-256-GCM encrypted vault, public Google SSO (PKCE) & cloud sync
+│   │   ├── GoogleCloudSync.swift   # Optional Google Drive AppData fallback (encrypted vault)
 │   │   └── Models.swift            # Shared Codable data models
 │   ├── web/
-│   │   ├── index.html              # Collapsible visual Home, 3D colored category icons, hubs
-│   │   ├── styles.css              # Liquid Glass design system + adaptive responsive breakpoints
-│   │   ├── app.js                  # Interactive canvas, AI Voice controller, state & views
+│   │   ├── index.html              # Studio Desk Home, Workflows, Reels & Shorts, YouTube, Settings
+│   │   ├── styles.css              # Dark & Warm Alabaster Light themes + responsive breakpoints
+│   │   ├── app.js                  # 2x Retina interactive canvas, Maya & Dev Voice, state & views
+│   │   ├── icons/                  # 16 freeform transparent 3D clay category icons
+│   │   ├── covers/                 # 12 Arri-grade editorial cinema fallback plates
 │   │   ├── fonts/                  # Locally bundled Google Sans Flex & Geist (.woff2)
-│   │   └── logo_s.png              # 3D glossy tangerine 'S' brand mark
-│   ├── assets/                     # Master transparent 3D logo + Light/Dark 1024px icons
-│   ├── build.sh                    # Universal (arm64 + x86_64) compiler, bundler & signer
+│   │   └── logo_s.png              # 3D glossy tangerine 'S' brand emblem
+│   ├── assets/                     # Master transparent 3D logo + Dark/Light 1024px app icons
+│   ├── build.sh                    # Universal (arm64 + x86_64) Swift compiler, bundler & signer
 │   ├── package_dmg.sh              # Styled universal macOS DMG packager
 │   ├── download_tts.sh             # Fetches Kokoro-82M int8 + universal sherpa-onnx runtime
 │   └── release.sh                  # Builds DMG + Auto-Update ZIP & publishes GitHub Release
 └── docs/
-    ├── supabase_schema.sql         # 1-click Postgres + Row-Level Security setup for Cloud Sync
+    ├── supabase_schema.sql         # 1-click Postgres + Row-Level Security schema for Cloud Sync
     ├── PRIVACY.md                  # Privacy policy for Google SSO
-    └── assets/                     # README icons & previews
+    └── assets/                     # Retina showcase screenshots & brand icons
 ```
-
----
-
-## Enable Public Google SSO (Supabase Free Tier — 2 Minutes)
-
-Scoop.ai uses **Supabase Free Tier** (up to **50,000 Monthly Active Users** free) for instant public Google Sign-In and cloud sync with Row-Level Security:
-
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor → New Query** and run [`docs/supabase_schema.sql`](docs/supabase_schema.sql).
-3. Go to **Authentication → Providers → Google**, enable Google, and add `http://127.0.0.1:*/callback` under **Authentication → URL Configuration → Redirect URLs**.
-4. Paste your **Project URL** and **Public Anon Key** into Scoop.ai's **Profile & Cloud Sync** modal — or embed them in `SupabaseCloudSync.embeddedProjectURL` / `embeddedAnonKey` inside [`src/swift/SupabaseSync.swift`](src/swift/SupabaseSync.swift) before building your public release so every user gets instant 1-click Google Sign-In.
 
 ---
 
 ## Build From Source
 
-Requires macOS 13+ with Xcode Command Line Tools (`xcode-select --install`):
+Requires **macOS 13.0+** and **Xcode Command Line Tools** (`xcode-select --install`):
 
 ```bash
 git clone https://github.com/neomyth-ai/scoop-ai.git
@@ -127,16 +140,16 @@ cd scoop-ai
 
 | Shortcut | Action |
 |---|---|
-| `⌘1` – `⌘0` | Switch categories (Home, All Feed, AI Film, Repos, Skills, Tools, Models, YouTube, Instagram, Saved) |
-| `⌘K` | Instant live search |
+| `⌘1` – `⌘0` | Switch views (Home, All Feed, AI Creation, Repos, Skills & MCP, Post & Audio, Models, YouTube, Reels & Shorts, Saved & Spaces) |
+| `⌘K` | Instant live search across all wires |
 | `⌘\` | Collapse / expand sidebar |
 | `⌘R` | Refresh all live wires |
 | `⌘⇧D` | Cycle theme & live Dock icon (Auto / Light / Dark) |
-| `⌘,` | Settings, Sources & In-App Software Updates |
+| `⌘,` | Settings, Profile, Spaces, Voice & In-App Updates |
 | `Esc` | Close active overlay or drawer |
 
 ---
 
-<p align="center">
-  Created with craft by <strong>NeoMyth</strong> · <a href="docs/PRIVACY.md">Privacy Policy</a> · <a href="LICENSE">MIT License</a>
-</p>
+<div align="center">
+  <p><sub>Crafted with care by <a href="https://github.com/neomyth-ai"><strong>NeoMyth</strong></a> · <a href="docs/PRIVACY.md">Privacy Policy</a> · Released under the <a href="LICENSE">MIT License</a></sub></p>
+</div>
