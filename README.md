@@ -7,13 +7,24 @@
     <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest">
       <img src="https://img.shields.io/badge/Download-macOS%20Universal%20DMG-FA681E?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Universal DMG" />
     </a>
+    <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop_Launch_Film_1080p.mp4">
+      <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Launch%20Film-1080p%20HD%20With%20Sound-8D6FF7?style=for-the-badge" alt="Watch 1080p Launch Film with Sound" />
+    </a>
     <img src="https://img.shields.io/badge/macOS-13.0%2B%20(arm64%20%2B%20x86__64)-18181F?style=for-the-badge" alt="macOS 13+ Universal" />
     <img src="https://img.shields.io/badge/Footprint-0.0%25%20Idle%20CPU-06B6D4?style=for-the-badge" alt="0.0% Idle CPU Native Swift" />
-    <img src="https://img.shields.io/badge/Voice-Maya%20%26%20Dev%20Offline%20Neural-8D6FF7?style=for-the-badge" alt="Offline Human Neural Voices" />
+    <img src="https://img.shields.io/badge/Voice-Maya%20%26%20Dev%20Offline%20Neural-FF5A1F?style=for-the-badge" alt="Offline Human Neural Voices" />
     <img src="https://img.shields.io/badge/Updates-1--Click%20In--App%20OTA-16A34A?style=for-the-badge" alt="1-Click In-App Auto-Updates" />
     <img src="https://img.shields.io/badge/License-MIT-0EA5E9?style=for-the-badge" alt="MIT License" />
   </p>
 </div>
+
+<p align="center">
+  <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop_Launch_Film_1080p.mp4" title="Click to watch the full 1080p Launch Film with 110 BPM synthwave score &amp; studio sound design">
+    <img src="docs/assets/scoop-launch-preview.gif" width="100%" alt="Scoop.ai Launch Film Motion Preview — Click for Full 1080p HD Video with Sound" />
+  </a>
+  <br/>
+  <sub><strong>🎬 Official Launch Film Preview</strong> — <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop_Launch_Film_1080p.mp4"><strong>Watch / Download Full 1080p Launch Film (with Synthwave Score &amp; Studio SFX) ↗</strong></a></sub>
+</p>
 
 <p align="center">
   <img src="docs/assets/hero-home-dark.png" width="100%" alt="Scoop.ai — Dark Mode Studio Desk with Retina Interactive Background" />
