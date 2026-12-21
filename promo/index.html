@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>Scoop.ai — Your Unfair Edge in AI Filmmaking & Content Creation</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("assets/geist-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Google Sans Flex";
+      src: url("assets/google-sans-flex-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050508;
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #FAFAFC;
+    }
+    #root, .stage-clip, .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    .scene {
+      visibility: hidden;
+      opacity: 0;
+    }
+    .display {
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.04em;
+    }
+    .mono {
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    /* Edgy Cinema Dark Backdrop + Subtle Scanlines & Razor Grid */
+    .bg-edge {
+      position: absolute;
+      inset: 0;
+      background-color: #050508;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 90, 31, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(141, 111, 247, 0.26), transparent 44%),
+        radial-gradient(circle at 82% 14%, rgba(194, 245, 66, 0.10), transparent 32%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+    .bg-edge-acid {
+      position: absolute;
+      inset: 0;
+      background-color: #050508;
+      background-image:
+        radial-gradient(circle at 82% 16%, rgba(194, 245, 66, 0.22), transparent 42%),
+        radial-gradient(circle at 15% 84%, rgba(255, 90, 31, 0.24), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+    .bg-edge-violet {
+      position: absolute;
+      inset: 0;
+      background-color: #050508;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(141, 111, 247, 0.30), transparent 44%),
+        radial-gradient(circle at 85% 80%, rgba(255, 90, 31, 0.24), transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Hard Flash & Shockwave Overlays */
+    .flash-hit {
+      position: absolute;
+      inset: 0;
+      background: #FF5A1F;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .sonic-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 260px;
+      height: 260px;
+      margin: -130px 0 0 -130px;
+      border-radius: 50%;
+      border: 5px solid #FF5A1F;
+      box-shadow: 0 0 80px rgba(255, 90, 31, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Sharp Editorial Pills & Tags */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .k-orange {
+      background: #FF5A1F;
+      color: #050508;
+    }
+    .k-acid {
+      background: #C2F542;
+      color: #050508;
+    }
+    .k-violet {
+      background: #9D7BFF;
+      color: #050508;
+    }
+    .k-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #F4F4F8;
+    }
+
+    /* Sharp High-Contrast App Frame */
+    .pro-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.85),
+        0 0 70px rgba(255, 90, 31, 0.18);
+      background: #0D0D14;
+    }
+    .pro-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scan-glint {
+      position: absolute;
+      inset: -30% -20%;
+      background: linear-gradient(110deg, transparent 43%, rgba(255, 255, 255, 0.18) 50%, transparent 57%);
+      transform: translateX(-90%);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       ACT 0 (0.000s - 2.182s): 4-BEAT SHOCK SLAM OPENER (ZERO WAIT!)
+       ===================================================================== */
+    #s0 { visibility: visible; opacity: 1; background: #050508; }
+    .slam-word {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .slam-big {
+      font-size: 186px;
+      font-weight: 900;
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: -0.055em;
+    }
+    .slam-sub {
+      margin-top: 16px;
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #A1A3B8;
+    }
+
+    /* =====================================================================
+       ACT 1 (2.182s - 6.545s): DRUM DROP #1 — YOUR UNFAIR EDGE + STUDIO DESK
+       ===================================================================== */
+    .s1-top {
+      position: absolute;
+      top: 44px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 6;
+    }
+    .s1-h1 {
+      margin-top: 12px;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .s1-brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 90, 31, 0.45);
+    }
+    .s1-brand-pill img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+    .s1-frame {
+      position: absolute;
+      top: 196px;
+      left: 80px;
+      width: 1320px;
+      height: 825px;
+      z-index: 5;
+    }
+    .s1-side {
+      position: absolute;
+      top: 224px;
+      right: 76px;
+      width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 7;
+    }
+    .edge-stat {
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: rgba(16, 16, 24, 0.96);
+      border-left: 5px solid #FF5A1F;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .edge-stat-num {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .edge-stat-txt {
+      font-size: 16px;
+      color: #B6B8CA;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       ACT 2 (6.545s - 15.273s): TRENDING REPOS & MCPs WITH TOP STARS!
+       ===================================================================== */
+    .s2-frame {
+      position: absolute;
+      top: 196px;
+      left: 80px;
+      width: 1260px;
+      height: 788px;
+      z-index: 5;
+    }
+    .star-leaderboard {
+      position: absolute;
+      top: 196px;
+      right: 72px;
+      width: 470px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 7;
+    }
+    .star-card {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(14, 14, 22, 0.97);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .star-repo {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .star-meta {
+      font-size: 13.5px;
+      color: #9FA2B6;
+      font-weight: 500;
+    }
+    .star-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(194, 245, 66, 0.16);
+      border: 1.5px solid #C2F542;
+      color: #C2F542;
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 19px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .star-pill.is-orange {
+      background: rgba(255, 90, 31, 0.18);
+      border-color: #FF5A1F;
+      color: #FF8E52;
+    }
+    .star-pill.is-violet {
+      background: rgba(157, 123, 255, 0.18);
+      border-color: #9D7BFF;
+      color: #D1C0FF;
+    }
+    .star-benefit-bar {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 90, 31, 0.22), rgba(157, 123, 255, 0.22));
+      border: 1.5px solid rgba(255, 90, 31, 0.45);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       ACT 3 (15.273s - 20.727s): LIVE YOUTUBE AI FILMMAKING TUTORIALS
+       ===================================================================== */
+    .s3-frame {
+      position: absolute;
+      top: 196px;
+      right: 80px;
+      width: 1250px;
+      height: 782px;
+      z-index: 5;
+    }
+    .s3-left {
+      position: absolute;
+      top: 210px;
+      left: 80px;
+      width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 7;
+    }
+    .s3-big {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .s3-copy {
+      font-size: 21px;
+      color: #C2C4D6;
+      line-height: 1.48;
+    }
+    .yt-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .yt-b {
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(18, 18, 28, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      font-size: 17px;
+      font-weight: 700;
+      color: #F7F7FA;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .yt-b span {
+      color: #FF5A1F;
+      font-family: "SF Mono", monospace;
+      font-weight: 900;
+    }
+
+    /* =====================================================================
+       ACT 4 (20.727s - 24.000s): MODELS RADAR + BATTLE-TESTED WORKFLOWS
+       ===================================================================== */
+    .dual-stage {
+      position: absolute;
+      top: 204px;
+      left: 80px;
+      right: 80px;
+      height: 800px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      z-index: 5;
+    }
+    .dual-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dual-frame {
+      height: 670px;
+    }
+    .dual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(18, 18, 28, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       ACT 5 (24.000s - 28.364s): ADD YOUR OWN FEEDS & CUSTOMIZE IT!
+       ===================================================================== */
+    .s5-frame {
+      position: absolute;
+      top: 196px;
+      left: 80px;
+      width: 1230px;
+      height: 768px;
+      z-index: 5;
+    }
+    .s5-right {
+      position: absolute;
+      top: 204px;
+      right: 76px;
+      width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 7;
+    }
+    .custom-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(16, 16, 26, 0.96);
+      border: 1.5px solid rgba(194, 245, 66, 0.34);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+    }
+    .custom-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #C2F542;
+      margin-bottom: 6px;
+    }
+    .custom-card p {
+      font-size: 15.5px;
+      color: #C5C7D8;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       ACT 6 (28.364s - 32.727s): HANDS-FREE VOICE + 0.0% IDLE CPU + OTA
+       ===================================================================== */
+    .s6-split {
+      position: absolute;
+      top: 196px;
+      left: 80px;
+      right: 80px;
+      height: 800px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      z-index: 5;
+    }
+    .s6-voice-frame {
+      height: 760px;
+    }
+    .s6-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .eq-box {
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: rgba(16, 16, 26, 0.96);
+      border: 1.5px solid rgba(255, 90, 31, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .eq-bars {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eq-b {
+      flex: 1;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #C2F542 0%, #FF5A1F 55%, #9D7BFF 100%);
+    }
+    .perf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .perf-tile {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(16, 16, 26, 0.96);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+    .perf-val {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .perf-lbl {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F4F4F8;
+    }
+    .perf-sub {
+      font-size: 13.5px;
+      color: #9DA0B4;
+      margin-top: 4px;
+    }
+    .ota-mini {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.18), rgba(16, 16, 26, 0.96));
+      border: 1.5px solid rgba(34, 197, 94, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       ACT 7 (32.727s - 39.273s): HIGH-IMPACT CLOSER — UP YOUR GAME.
+       ===================================================================== */
+    .s7-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 6;
+    }
+    .s7-logo {
+      width: 164px;
+      height: 164px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 65px rgba(255, 90, 31, 0.6));
+    }
+    .s7-kicker {
+      margin-top: 22px;
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #C2F542;
+      text-transform: uppercase;
+    }
+    .s7-h1 {
+      margin-top: 12px;
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 0.96;
+    }
+    .s7-sub {
+      margin-top: 18px;
+      font-size: 28px;
+      color: #C5C7D9;
+      font-weight: 500;
+      max-width: 980px;
+    }
+    .s7-cta {
+      margin-top: 34px;
+      padding: 18px 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF7028 0%, #FF4810 100%);
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 900;
+      box-shadow: 0 20px 55px rgba(255, 90, 31, 0.5);
+    }
+    .s7-footer {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 18px;
+      color: #9A9CB0;
+      font-weight: 600;
+    }
+    .s7-nm {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .s7-nm span { color: #FF5A1F; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="39.273" data-width="1920" data-height="1080" data-fps="30">
+    <div id="stage" class="clip stage-clip" data-start="0" data-duration="39.273" data-track-index="1" data-track-kind="graphics">
+      <div class="flash-hit" id="flashHit"></div>
+
+      <!-- ================================================================
+           ACT 0 (0.000s - 2.182s): 4-BEAT INSTANT SHOCK OPENER!
+           ================================================================ -->
+      <section class="scene" id="s0">
+        <div class="bg-edge"></div>
+        <div class="slam-word" id="sw1">
+          <div class="display slam-big" style="color:#FFFFFF;">REPOS<span style="color:#FF5A1F;">.</span></div>
+          <div class="slam-sub">TOP-STARRED GITHUB AI TOOLS</div>
+        </div>
+        <div class="slam-word" id="sw2">
+          <div class="display slam-big" style="color:#C2F542;">MCPS<span style="color:#FFFFFF;">.</span></div>
+          <div class="slam-sub">AGENT SKILLS &amp; PIPELINE SERVERS</div>
+        </div>
+        <div class="slam-word" id="sw3">
+          <div class="display slam-big" style="color:#9D7BFF;">MODELS<span style="color:#FF5A1F;">.</span></div>
+          <div class="slam-sub">VEO 3.1 · NANO BANANA 3 · WAN 2.2 · KLING</div>
+        </div>
+        <div class="slam-word" id="sw4">
+          <div class="display slam-big" style="color:#FF5A1F;">TUTORIALS<span style="color:#FFFFFF;">.</span></div>
+          <div class="slam-sub">LIVE YOUTUBE AI FILMMAKING DROPS</div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 1 (2.182s - 6.545s): DRUM DROP #1 — YOUR UNFAIR EDGE
+           ================================================================ -->
+      <section class="scene" id="s1">
+        <div class="bg-edge"></div>
+        <div class="sonic-ring" id="s1-ring"></div>
+        <div class="s1-top" id="s1-top">
+          <div>
+            <span class="kicker k-orange">YOUR UNFAIR CREATOR ADVANTAGE</span>
+            <h1 class="display s1-h1">KNOW FIRST. <span style="color:#FF5A1F;">SHIP FIRST.</span></h1>
+          </div>
+          <div class="s1-brand-pill">
+            <img src="assets/logo_s.png" alt="Scoop.ai" />
+            <div>
+              <div class="display" style="font-size:28px;font-weight:900;line-height:1;">Scoop<span style="color:#FF5A1F;">.ai</span></div>
+              <div class="mono" style="font-size:12px;color:#A1A3B8;margin-top:3px;">ONE-STOP INTELLIGENCE HUB</div>
+            </div>
+          </div>
+        </div>
+        <div class="pro-frame s1-frame" id="s1-frame">
+          <img src="assets/hero-home-dark.png" alt="Scoop.ai Command Desk" />
+          <div class="scan-glint" id="s1-glint"></div>
+        </div>
+        <div class="s1-side">
+          <div class="edge-stat" id="es1">
+            <div class="display edge-stat-num" style="color:#FF5A1F;">28+ WIRES</div>
+            <div class="edge-stat-txt">Every breaking model, repo, MCP, workflow &amp; breakdown — unified on one native macOS desk.</div>
+          </div>
+          <div class="edge-stat" id="es2" style="border-left-color:#C2F542;">
+            <div class="display edge-stat-num" style="color:#C2F542;">ZERO NOISE</div>
+            <div class="edge-stat-txt">Skip 40 open browser tabs. Catch every game-changing drop before your competition sees it.</div>
+          </div>
+          <div class="edge-stat" id="es3" style="border-left-color:#9D7BFF;">
+            <div class="display edge-stat-num" style="color:#9D7BFF;">AD-FREE</div>
+            <div class="edge-stat-txt">Built-in Clean Focus Reader &amp; ad-blocker so you study fast and get back to creating.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 2 (6.545s - 15.273s): TRENDING REPOS & MCPs — TOP STARS!
+           ================================================================ -->
+      <section class="scene" id="s2">
+        <div class="bg-edge-acid"></div>
+        <div class="sonic-ring" id="s2-ring" style="border-color:#C2F542;"></div>
+        <div class="s1-top">
+          <div>
+            <span class="kicker k-acid">GITHUB REPOS · AGENT SKILLS · MCP SERVERS</span>
+            <h2 class="display s1-h1">TRENDING CODE — <span style="color:#C2F542;">RANKED BY TOP STARS.</span></h2>
+          </div>
+        </div>
+        <div class="pro-frame s2-frame" id="s2-frame">
+          <img src="assets/view-repos-stars.png" alt="Top Starred Repos and MCPs" />
+          <div class="scan-glint" id="s2-glint"></div>
+        </div>
+        <div class="star-leaderboard">
+          <div class="star-card" id="sc1">
+            <div>
+              <div class="star-repo">comfyanonymous/ComfyUI</div>
+              <div class="star-meta">Visual AI Video &amp; Cinema Node Engine</div>
+            </div>
+            <div class="star-pill">★ 74.2K</div>
+          </div>
+          <div class="star-card" id="sc2">
+            <div>
+              <div class="star-repo">modelcontextprotocol/servers</div>
+              <div class="star-meta">Official Creator &amp; Pipeline MCP Directory</div>
+            </div>
+            <div class="star-pill is-violet">★ 48.6K</div>
+          </div>
+          <div class="star-card" id="sc3">
+            <div>
+              <div class="star-repo">Wan-Video/Wan2.2</div>
+              <div class="star-meta">Open-Weight Cinema Text &amp; Image-to-Video</div>
+            </div>
+            <div class="star-pill is-orange">★ 41.8K</div>
+          </div>
+          <div class="star-card" id="sc4">
+            <div>
+              <div class="star-repo">ahujasid/blender-mcp</div>
+              <div class="star-meta">Direct 3D Camera &amp; Lighting via Claude</div>
+            </div>
+            <div class="star-pill">★ 24.8K</div>
+          </div>
+          <div class="star-benefit-bar" id="sc5">
+            ⚡ 1-Click <span class="mono" style="color:#C2F542;">git clone</span> · Instant <span class="mono" style="color:#FF8E52;">README</span> &amp; <span class="mono" style="color:#D1C0FF;">SKILL.md</span> Safety Preview inside Scoop.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 3 (15.273s - 20.727s): LIVE YOUTUBE AI FILMMAKING TUTORIALS
+           ================================================================ -->
+      <section class="scene" id="s3">
+        <div class="bg-edge-violet"></div>
+        <div class="sonic-ring" id="s3-ring" style="border-color:#9D7BFF;"></div>
+        <div class="s1-top">
+          <div>
+            <span class="kicker k-violet">LIVE YOUTUBE AI FILMMAKING FEED</span>
+            <h2 class="display s1-h1">UP YOUR CRAFT. <span style="color:#FF5A1F;">EVERY SINGLE DAY.</span></h2>
+          </div>
+        </div>
+        <div class="s3-left" id="s3-left">
+          <div class="display s3-big">LATEST AI CINEMA <span style="color:#9D7BFF;">TUTORIALS &amp; UPDATES.</span></div>
+          <p class="s3-copy">Auto-pulled from top AI filmmaking, VFX, and ComfyUI YouTube creators — ranked by impact so you learn what actually moves the needle.</p>
+          <div class="yt-bullets">
+            <div class="yt-b" id="yb1"><span>01</span> Top 18 Ranked AI Cinema Tutorials Live</div>
+            <div class="yt-b" id="yb2"><span>02</span> Watch Inside Scoop — Zero Algorithm Traps</div>
+            <div class="yt-b" id="yb3"><span>03</span> Add Any <span style="color:#C2F542;">@YouTubeHandle</span> in 1 Click</div>
+          </div>
+        </div>
+        <div class="pro-frame s3-frame" id="s3-frame">
+          <img src="assets/view-youtube.png" alt="YouTube AI Filmmaking Tutorials Hub" />
+          <div class="scan-glint" id="s3-glint"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 4 (20.727s - 24.000s): LIVE MODELS RADAR + WORKFLOWS
+           ================================================================ -->
+      <section class="scene" id="s4">
+        <div class="bg-edge"></div>
+        <div class="s1-top">
+          <div>
+            <span class="kicker k-orange">LATEST MODELS · BATTLE-TESTED WORKFLOWS</span>
+            <h2 class="display s1-h1">EVERY MODEL. <span style="color:#C2F542;">EVERY PIPELINE.</span></h2>
+          </div>
+        </div>
+        <div class="dual-stage">
+          <div class="dual-card" id="dc1">
+            <div class="pro-frame dual-frame">
+              <img src="assets/view-models-radar.png" alt="AI Model Radar" />
+            </div>
+            <div class="dual-caption">
+              <span>AI Model Radar — 16 Core Platforms</span>
+              <span class="mono" style="color:#9D7BFF;font-size:15px;">VEO 3.1 · NANO BANANA 3 · KLING</span>
+            </div>
+          </div>
+          <div class="dual-card" id="dc2">
+            <div class="pro-frame dual-frame">
+              <img src="assets/view-workflows.png" alt="Creator Workflows" />
+            </div>
+            <div class="dual-caption">
+              <span>Step-by-Step Creator Workflows</span>
+              <span class="mono" style="color:#FF5A1F;font-size:15px;">MICRO-DRAMA · CAST LOCK · COMFYUI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 5 (24.000s - 28.364s): ADD YOUR OWN FEEDS & MAKE IT YOURS!
+           ================================================================ -->
+      <section class="scene" id="s5">
+        <div class="bg-edge-acid"></div>
+        <div class="sonic-ring" id="s5-ring" style="border-color:#C2F542;"></div>
+        <div class="s1-top">
+          <div>
+            <span class="kicker k-acid">100% CUSTOMIZABLE TO YOUR STACK</span>
+            <h2 class="display s1-h1">ADD YOUR OWN FEEDS. <span style="color:#C2F542;">MAKE IT YOURS.</span></h2>
+          </div>
+        </div>
+        <div class="pro-frame s5-frame" id="s5-frame">
+          <img src="assets/view-custom-feeds.png" alt="Add Custom Feeds and Sources" />
+          <div class="scan-glint" id="s5-glint"></div>
+        </div>
+        <div class="s5-right">
+          <div class="custom-card" id="cc1">
+            <h3>+ Plug In Any Custom Feed</h3>
+            <p>Drop in your favorite RSS blogs, GitHub topic atoms, YouTube channels, or Instagram creators — Scoop syncs them live alongside the 28+ built-in wires.</p>
+          </div>
+          <div class="custom-card" id="cc2" style="border-color:rgba(255,90,31,0.42);">
+            <h3 style="color:#FF8E52;">✦ Custom Project Spaces &amp; Radar</h3>
+            <p>Save hero drops, repos &amp; tutorials into your own Project Spaces, track custom Watchlist keywords, and keep everything synced via Google Cloud.</p>
+          </div>
+          <div class="custom-card" id="cc3" style="border-color:rgba(157,123,255,0.42);">
+            <h3 style="color:#D1C0FF;">◐ Adaptive Dark, Light &amp; Auto</h3>
+            <p>Tailor every source, toggle wires on/off, and switch seamlessly between Obsidian Dark and Warm Alabaster Light.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 6 (28.364s - 32.727s): HANDS-FREE VOICE + 0.0% CPU + OTA
+           ================================================================ -->
+      <section class="scene" id="s6">
+        <div class="bg-edge-violet"></div>
+        <div class="s1-top">
+          <div>
+            <span class="kicker k-orange">HANDS-FREE BRIEFINGS · NATIVE SWIFT SPEED</span>
+            <h2 class="display s1-h1">LISTEN WHILE YOU EDIT. <span style="color:#C2F542;">0.0% IDLE CPU.</span></h2>
+          </div>
+        </div>
+        <div class="s6-split">
+          <div class="pro-frame s6-voice-frame" id="s6-vframe">
+            <img src="assets/feature-voice-maya.png" alt="Maya and Dev Offline Neural Voices" />
+          </div>
+          <div class="s6-stack">
+            <div class="eq-box" id="s6-eqbox">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:14px;font-weight:800;color:#FF8E52;">MAYA &amp; DEV · OFFLINE NEURAL VOICE</span>
+                <span class="mono" style="font-size:13px;color:#C2F542;">ZERO API KEYS</span>
+              </div>
+              <div class="eq-bars" id="s6-eq">
+                <div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div>
+                <div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div>
+                <div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div>
+                <div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div><div class="eq-b"></div>
+              </div>
+              <div style="font-size:15.5px;color:#C6C8DA;">Bite-sized spoken morning briefs powered locally by Kokoro-82M while you stay locked in your NLE.</div>
+            </div>
+            <div class="perf-row">
+              <div class="perf-tile" id="pt1">
+                <div class="display perf-val" style="color:#34D399;">0.0%</div>
+                <div class="perf-lbl">Idle CPU Drain</div>
+                <div class="perf-sub">Zero Electron bloat. Runs all day silently.</div>
+              </div>
+              <div class="perf-tile" id="pt2">
+                <div class="display perf-val" style="color:#9D7BFF;font-size:38px;">AES-256</div>
+                <div class="perf-lbl">Encrypted Vault</div>
+                <div class="perf-sub">Google Cloud Sync · Zero Keychain popups.</div>
+              </div>
+            </div>
+            <div class="ota-mini" id="s6-ota">
+              <div>
+                <div class="mono" style="font-size:13px;font-weight:800;color:#4ADE80;letter-spacing:0.08em;">1-CLICK IN-APP OTA UPDATES</div>
+                <div style="font-size:19px;font-weight:800;margin-top:4px;">Always on the latest drop. Never reinstall.</div>
+              </div>
+              <div class="kicker k-acid" style="flex-shrink:0;">AUTO-UPDATE ✓</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 7 (32.727s - 39.273s): CLOSER — STAY AHEAD. UP YOUR GAME.
+           ================================================================ -->
+      <section class="scene" id="s7">
+        <div class="bg-edge"></div>
+        <div class="sonic-ring" id="s7-ring"></div>
+        <div class="s7-center">
+          <img class="s7-logo" id="s7-logo" src="assets/logo_s.png" alt="Scoop.ai" />
+          <div class="s7-kicker" id="s7-kick">STOP SCROLLING · OUTPACE THE COMPETITION</div>
+          <h1 class="display s7-h1" id="s7-h1">Scoop<span style="color:#FF5A1F;">.ai</span></h1>
+          <p class="s7-sub" id="s7-sub">Repos · MCPs · Models · Workflows · Live YouTube Tutorials — Customized to Your Stack.</p>
+          <div class="s7-cta" id="s7-cta">↓ Free &amp; Open Source · github.com/neomyth-ai/scoop-ai</div>
+          <div class="s7-footer" id="s7-foot">
+            <span>macOS 13.0+ · Universal Apple Silicon &amp; Intel · MIT License</span>
+            <span class="s7-nm">CREATED BY <span>NeoMyth</span></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const BEAT = 60 / 110;      // 0.5454545s
+      const BAR = 4 * BEAT;       // 2.1818182s
+      const tl = gsap.timeline({ paused: true });
+
+      function flash(at, color = "#FF5A1F", peak = 0.24) {
+        tl.set("#flashHit", { backgroundColor: color }, at);
+        tl.fromTo("#flashHit", { opacity: peak }, { opacity: 0, duration: 0.22, ease: "power2.out" }, at);
+      }
+
+      function shockwave(sel, at) {
+        tl.fromTo(sel,
+          { scale: 0.3, opacity: 0.95 },
+          { scale: 5.8, opacity: 0, duration: 0.9, ease: "power2.out" },
+          at
+        );
+      }
+
+      // ===================================================================
+      // ACT 0 (0.000s - 2.182s): 4-BEAT INSTANT SHOCK OPENER (1 WORD PER BEAT!)
+      // ===================================================================
+      const words = ["#sw1", "#sw2", "#sw3", "#sw4"];
+      words.forEach((w, i) => {
+        const t = i * BEAT;
+        tl.set(w, { autoAlpha: 1 }, t);
+        tl.fromTo(w, { scale: 1.24, autoAlpha: 0 }, { scale: 1.0, autoAlpha: 1, duration: 0.14, ease: "expo.out" }, t);
+        tl.to(w, { scale: 0.94, autoAlpha: 0, duration: 0.08, ease: "power2.in" }, t + BEAT - 0.08);
+      });
+      tl.set("#s0", { autoAlpha: 0 }, 2.182);
+
+      // ===================================================================
+      // ACT 1 (2.182s - 6.545s): DRUM DROP #1 — YOUR UNFAIR EDGE
+      // ===================================================================
+      flash(2.182, "#FF5A1F", 0.30);
+      shockwave("#s1-ring", 2.182);
+      tl.set("#s1", { autoAlpha: 1 }, 2.182);
+      tl.fromTo("#s1-top", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "expo.out" }, 2.182);
+      tl.fromTo("#s1-frame", { scale: 0.90, y: 45, autoAlpha: 0 }, { scale: 1.0, y: 0, autoAlpha: 1, duration: 0.45, ease: "expo.out" }, 2.182);
+      tl.to("#s1-glint", { x: "180%", duration: 1.1, ease: "power2.inOut" }, 2.75);
+      tl.to("#s1-frame", { scale: 1.03, duration: 4.0, ease: "none" }, 2.6);
+      ["#es1", "#es2", "#es3"].forEach((id, i) => {
+        tl.fromTo(id, { x: 70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.34, ease: "back.out(1.6)" }, 2.727 + i * BEAT);
+      });
+      tl.to("#s1", { autoAlpha: 0, duration: 0.12 }, 6.425);
+
+      // ===================================================================
+      // ACT 2 (6.545s - 15.273s): TRENDING REPOS & MCPs — TOP STARS!
+      // ===================================================================
+      flash(6.545, "#C2F542", 0.22);
+      shockwave("#s2-ring", 6.545);
+      tl.set("#s2", { autoAlpha: 1 }, 6.545);
+      tl.fromTo("#s2-frame", { x: -70, scale: 0.94, autoAlpha: 0 }, { x: 0, scale: 1.0, autoAlpha: 1, duration: 0.48, ease: "expo.out" }, 6.545);
+      tl.to("#s2-glint", { x: "180%", duration: 1.2, ease: "power2.inOut" }, 7.4);
+      tl.to("#s2-frame", { scale: 1.035, duration: 8.2, ease: "sine.inOut" }, 7.0);
+      ["#sc1", "#sc2", "#sc3", "#sc4", "#sc5"].forEach((id, i) => {
+        tl.fromTo(id,
+          { x: 80, scale: 0.92, autoAlpha: 0 },
+          { x: 0, scale: 1, autoAlpha: 1, duration: 0.36, ease: "back.out(1.8)" },
+          7.091 + i * BEAT
+        );
+      });
+      // Punch pulse on Top Stars at Bar 5 (10.909s)
+      tl.fromTo(["#sc1 .star-pill", "#sc2 .star-pill", "#sc3 .star-pill", "#sc4 .star-pill"],
+        { scale: 1.14 },
+        { scale: 1.0, duration: 0.35, stagger: 0.08, ease: "back.out(2)" },
+        10.909
+      );
+      tl.to("#s2", { autoAlpha: 0, duration: 0.12 }, 15.15);
+
+      // ===================================================================
+      // ACT 3 (15.273s - 20.727s): LIVE YOUTUBE AI FILMMAKING TUTORIALS!
+      // ===================================================================
+      flash(15.273, "#9D7BFF", 0.24);
+      shockwave("#s3-ring", 15.273);
+      tl.set("#s3", { autoAlpha: 1 }, 15.273);
+      tl.fromTo("#s3-left", { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: "expo.out" }, 15.273);
+      tl.fromTo("#s3-frame", { x: 75, scale: 0.93, autoAlpha: 0 }, { x: 0, scale: 1.0, autoAlpha: 1, duration: 0.50, ease: "expo.out" }, 15.273);
+      tl.to("#s3-glint", { x: "180%", duration: 1.2, ease: "power2.inOut" }, 16.3);
+      tl.to("#s3-frame", { scale: 1.03, duration: 5.0, ease: "none" }, 15.7);
+      ["#yb1", "#yb2", "#yb3"].forEach((id, i) => {
+        tl.fromTo(id, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.34, ease: "back.out(1.6)" }, 16.364 + i * BEAT);
+      });
+      tl.to("#s3", { autoAlpha: 0, duration: 0.12 }, 20.60);
+
+      // ===================================================================
+      // ACT 4 (20.727s - 24.000s): MODELS RADAR + CREATOR WORKFLOWS!
+      // ===================================================================
+      flash(20.727, "#FF5A1F", 0.20);
+      tl.set("#s4", { autoAlpha: 1 }, 20.727);
+      tl.fromTo("#dc1", { y: 65, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "expo.out" }, 20.727);
+      tl.fromTo("#dc2", { y: -65, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "expo.out" }, 21.000);
+      tl.to(["#dc1", "#dc2"], { scale: 1.022, duration: 2.8, ease: "none" }, 21.15);
+      tl.to("#s4", { autoAlpha: 0, duration: 0.12 }, 23.88);
+
+      // ===================================================================
+      // ACT 5 (24.000s - 28.364s): ADD YOUR OWN FEEDS & CUSTOMIZE IT!
+      // ===================================================================
+      flash(24.000, "#C2F542", 0.22);
+      shockwave("#s5-ring", 24.000);
+      tl.set("#s5", { autoAlpha: 1 }, 24.000);
+      tl.fromTo("#s5-frame", { scale: 0.92, y: 40, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.46, ease: "expo.out" }, 24.000);
+      tl.to("#s5-glint", { x: "180%", duration: 1.1, ease: "power2.inOut" }, 24.8);
+      tl.to("#s5-frame", { scale: 1.028, duration: 4.0, ease: "none" }, 24.4);
+      ["#cc1", "#cc2", "#cc3"].forEach((id, i) => {
+        tl.fromTo(id, { x: 75, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.36, ease: "back.out(1.6)" }, 24.545 + i * BEAT);
+      });
+      tl.to("#s5", { autoAlpha: 0, duration: 0.12 }, 28.24);
+
+      // ===================================================================
+      // ACT 6 (28.364s - 32.727s): HANDS-FREE VOICE + 0.0% CPU + 1-CLICK OTA
+      // ===================================================================
+      flash(28.364, "#9D7BFF", 0.20);
+      tl.set("#s6", { autoAlpha: 1 }, 28.364);
+      tl.fromTo("#s6-vframe", { x: -55, scale: 0.94, autoAlpha: 0 }, { x: 0, scale: 1, autoAlpha: 1, duration: 0.46, ease: "expo.out" }, 28.364);
+      tl.fromTo("#s6-eqbox", { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.40, ease: "back.out(1.5)" }, 28.50);
+      tl.fromTo("#pt1", { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "back.out(1.6)" }, 29.455);
+      tl.fromTo("#pt2", { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "back.out(1.6)" }, 30.000);
+      tl.fromTo("#s6-ota", { y: 30, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: "back.out(1.7)" }, 30.545);
+
+      // Beat-synced neural equalizer pulse
+      const eqBars = document.querySelectorAll("#s6-eq .eq-b");
+      for (let st = 0; st < 16; st++) {
+        const t = 28.45 + st * (BEAT * 0.5);
+        eqBars.forEach((b, idx) => {
+          const h = Math.round(14 + Math.abs(Math.sin(st * 0.95 + idx * 0.6)) * 46);
+          tl.to(b, { height: h, duration: BEAT * 0.45, ease: "sine.inOut" }, t);
+        });
+      }
+      tl.to("#s6", { autoAlpha: 0, duration: 0.12 }, 32.60);
+
+      // ===================================================================
+      // ACT 7 (32.727s - 39.273s): CLOSER — OUTPACE THE COMPETITION
+      // ===================================================================
+      flash(32.727, "#FF5A1F", 0.32);
+      shockwave("#s7-ring", 32.727);
+      tl.set("#s7", { autoAlpha: 1 }, 32.727);
+      tl.fromTo("#s7-logo", { scale: 0.35, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.48, ease: "back.out(1.9)" }, 32.727);
+      tl.fromTo("#s7-kick", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "power3.out" }, 33.10);
+      tl.fromTo("#s7-h1", { scale: 0.88, y: 24, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.42, ease: "expo.out" }, 33.273);
+      tl.fromTo("#s7-sub", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.40, ease: "power3.out" }, 33.818);
+      tl.fromTo("#s7-cta", { scale: 0.86, y: 22, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.44, ease: "back.out(1.8)" }, 34.364);
+      tl.fromTo("#s7-foot", { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.40, ease: "power2.out" }, 34.909);
+      // Punch on CTA at 36.0s then smooth hover into natural outro silence
+      tl.fromTo("#s7-cta", { scale: 1.05 }, { scale: 1.0, duration: 0.45, ease: "elastic.out(1.1, 0.45)" }, 36.000);
+      tl.to("#s7-logo", { y: -8, duration: 3.0, ease: "sine.inOut" }, 35.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    });
+  </script>
+</body>
+</html>

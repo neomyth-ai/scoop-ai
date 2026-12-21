@@ -3,10 +3,12 @@ set -euo pipefail
 
 SCOOP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC_DIR="$SCOOP_ROOT/src"
+BUILD_OUT="$SCOOP_ROOT/build"
 APP_NAME="Scoop.AI"
 APP_BUNDLE="$SCOOP_ROOT/${APP_NAME}.app"
-DMG_PATH="$SCOOP_ROOT/${APP_NAME}.dmg"
+DMG_PATH="$BUILD_OUT/${APP_NAME}.dmg"
 BUILD_TMP="/tmp/scoop_dmg_stage_$$"
+mkdir -p "$BUILD_OUT"
 
 if [ ! -d "$APP_BUNDLE" ]; then
   echo "Error: $APP_BUNDLE not found. Run build.sh first."

@@ -6,7 +6,7 @@ SRC_DIR="$SCOOP_ROOT/src"
 BUILD_TMP="/tmp/scoop_ai_build_$$"
 APP_NAME="Scoop.AI"
 APP_BUNDLE="$SCOOP_ROOT/${APP_NAME}.app"
-DMG_PATH="$SCOOP_ROOT/${APP_NAME}.dmg"
+DMG_PATH="$SCOOP_ROOT/build/${APP_NAME}.dmg"
 
 echo "==> Building ${APP_NAME} (Universal macOS arm64 + x86_64)"
 rm -rf "$BUILD_TMP"

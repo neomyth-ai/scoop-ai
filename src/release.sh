@@ -11,8 +11,10 @@ set -euo pipefail
 
 SCOOP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC_DIR="$SCOOP_ROOT/src"
+BUILD_OUT="$SCOOP_ROOT/build"
 VERSION="${1:-}"
 DO_PUSH="${2:-}"
+mkdir -p "$BUILD_OUT"
 
 if [ ! -d "$SRC_DIR/tts/kokoro-int8-en-v0_19" ]; then
   echo "==> Kokoro-82M TTS assets not found; running download_tts.sh..."
@@ -22,14 +24,14 @@ fi
 echo "==> 1. Compiling & signing universal Scoop.AI.app..."
 bash "$SRC_DIR/build.sh" --app-only
 
-echo "==> 2. Packaging Scoop.AI.dmg..."
+echo "==> 2. Packaging build/Scoop.AI.dmg..."
 bash "$SRC_DIR/package_dmg.sh"
 
-echo "==> 3. Packaging Scoop.AI.app.zip for In-App Auto-Updater..."
-rm -f "$SCOOP_ROOT/Scoop.AI.app.zip"
-ditto -c -k --sequesterRsrc --keepParent "$SCOOP_ROOT/Scoop.AI.app" "$SCOOP_ROOT/Scoop.AI.app.zip"
+echo "==> 3. Packaging build/Scoop.AI.app.zip for In-App Auto-Updater..."
+rm -f "$BUILD_OUT/Scoop.AI.app.zip"
+ditto -c -k --sequesterRsrc --keepParent "$SCOOP_ROOT/Scoop.AI.app" "$BUILD_OUT/Scoop.AI.app.zip"
 
-ls -lh "$SCOOP_ROOT/Scoop.AI.dmg" "$SCOOP_ROOT/Scoop.AI.app.zip"
+ls -lh "$BUILD_OUT/Scoop.AI.dmg" "$BUILD_OUT/Scoop.AI.app.zip"
 
 if [ "$DO_PUSH" = "--push" ] && [ -n "$VERSION" ]; then
   if ! command -v gh >/dev/null 2>&1; then
@@ -38,8 +40,8 @@ if [ "$DO_PUSH" = "--push" ] && [ -n "$VERSION" ]; then
   fi
   echo "==> 4. Publishing GitHub Release $VERSION to neomyth-ai/scoop-ai..."
   gh release create "$VERSION" \
-    "$SCOOP_ROOT/Scoop.AI.dmg" \
-    "$SCOOP_ROOT/Scoop.AI.app.zip" \
+    "$BUILD_OUT/Scoop.AI.dmg" \
+    "$BUILD_OUT/Scoop.AI.app.zip" \
     --repo "neomyth-ai/scoop-ai" \
     --title "Scoop.ai $VERSION" \
     --generate-notes

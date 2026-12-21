@@ -1,16 +1,30 @@
 # macOS & Editor Clutter
 .DS_Store
+._*
 .AppleDouble
 .LSOverride
 *.swp
 *~
 
 # Built Universal App Bundles & Release Archives (hosted on GitHub Releases)
+build/
 Scoop.AI.app/
 Scoop.AI.dmg
 Scoop.AI.app.zip
 *.dmg
 *.zip
+*.iconset/
+
+# HyperFrames Promo Render & Audio Caches (source files in promo/ stay tracked)
+promo/.hyperframes/
+promo/renders/
+promo/snapshots/
+promo/node_modules/
+promo/.hf-*/
+promo/sfx_used/
+*.mp4
+*.wav
+*.mp3
 
 # Large On-Device Neural TTS Weights (fetched via ./src/download_tts.sh)
 src/tts/
@@ -18,8 +32,9 @@ src/tts/
 # Temporary / Generated Build Artifacts
 src/AppIconPreview.png
 src/dmg_bg.png
+
 # Local Raw Brand Assets & Credentials (NEVER commit)
-Assets/
+/Assets/
 *client_secret*.json
 .env
 *.local
