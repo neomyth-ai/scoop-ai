@@ -357,6 +357,21 @@
               </div>
             </section>
 
+            <!-- RESILIENT FEED HEALTH STRIP (Shown only when 1+ wires time out or are unavailable) -->
+            <div class="unavailable-sources-bar glass-card hidden" id="unavailableSourcesBar" role="status" aria-live="polite">
+              <div class="unavail-left">
+                <span class="unavail-dot" aria-hidden="true">!</span>
+                <div class="unavail-copy">
+                  <strong id="unavailSummaryTitle">Some sources are temporarily unavailable</strong>
+                  <span class="row-sub" id="unavailSummaryNames">Showing cached drops while unreachable wires recover.</span>
+                </div>
+              </div>
+              <div class="unavail-actions">
+                <button type="button" class="btn-glass-sm" id="unavailViewSourcesBtn">View Sources</button>
+                <button type="button" class="btn-glass-sm" id="unavailRetryBtn">↻ Retry</button>
+              </div>
+            </div>
+
             <!-- HOME BLOCK 0A: COLLAPSIBLE MORNING SCOOP BRIEF (Summary First · Click to Expand) -->
             <section class="brief-section home-disclosure" id="morningBriefSection" data-disclosure="brief">
               <div class="brief-card glass-card disclosure-card">
@@ -1167,7 +1182,7 @@
               <div class="glass-card settings-card">
                 <div class="settings-row">
                   <div>
-                    <div class="row-label">Scoop.ai v2.6.3 · Created by NeoMyth</div>
+                    <div class="row-label">Scoop.ai v2.6.4 · Created by NeoMyth</div>
                     <div class="row-sub" id="settingsUpdateMsg">Connected to github.com/neomyth-ai/scoop-ai — future updates download and install automatically inside the app.</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">

@@ -1098,9 +1098,13 @@
   }
 
   function updateSyncLabels() {
+    const disabled = new Set(state.settings.disabledSources || []);
     const active = state.sourceStatuses.filter((s) => s.ok && s.count > 0).length;
+    const unavailable = state.sourceStatuses.filter((s) => !s.ok && !disabled.has(s.id));
     const total = state.sourceStatuses.length || 28;
-    $("liveStatusText").textContent = `LIVE · ${active}/${total} wires`;
+    $("liveStatusText").textContent = unavailable.length > 0
+      ? `LIVE · ${active}/${total} (${unavailable.length} unavailable)`
+      : `LIVE · ${active}/${total} wires`;
     if ($("liveSyncCard") && !state.isLoading) {
       $("liveSyncCard").dataset.syncState = active > 0 ? "live" : "cached";
     }
@@ -1108,7 +1112,28 @@
     if (state.lastUpdated > 0) {
       const d = new Date(state.lastUpdated * 1000);
       $("lastSyncClock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      $("lastSyncDetail").textContent = `${state.items.length} curated items · ${active} active feeds`;
+      $("lastSyncDetail").textContent = unavailable.length > 0
+        ? `${state.items.length} items · ${active} live · ${unavailable.length} unavailable`
+        : `${state.items.length} curated items · ${active} active feeds`;
+    }
+
+    const bar = $("unavailableSourcesBar");
+    if (bar) {
+      if (unavailable.length > 0 && !state.isLoading) {
+        const names = unavailable.slice(0, 3).map((s) => s.name).join(", ");
+        const extra = unavailable.length > 3 ? ` +${unavailable.length - 3} more` : "";
+        if ($("unavailSummaryTitle")) {
+          $("unavailSummaryTitle").textContent = unavailable.length === 1
+            ? `1 source temporarily unavailable (${unavailable[0].name})`
+            : `${unavailable.length} sources temporarily unavailable`;
+        }
+        if ($("unavailSummaryNames")) {
+          $("unavailSummaryNames").textContent = `${names}${extra} timed out or could not be reached — cached drops retained.`;
+        }
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
     }
   }
 
@@ -1564,7 +1589,7 @@
     const todayCount = state.items.filter((i) => nowSec - i.publishedAt <= 86400).length;
     const reposSkillsCount = state.items.filter((i) => i.category === "repos" || i.category === "skills").length;
     const activeSources = state.sourceStatuses.filter((s) => s.ok && s.count > 0).length;
-    const totalSources = state.sourceStatuses.length || 19;
+    const totalSources = state.sourceStatuses.length || 28;
 
     animateCounter($("statToday"), todayCount);
     animateCounter($("statReposSkills"), reposSkillsCount);
@@ -3816,15 +3841,20 @@
     $("sourcesHealthGrid").innerHTML = state.sourceStatuses.map((s) => {
       const isOff = disabled.has(s.id);
       const dotClass = isOff ? "off" : (s.ok ? "ok" : "err");
-      const statusTxt = isOff ? "Paused" : (s.ok ? `${s.count} items` : "Retry");
+      const errTitle = s.error ? escAttr(s.error) : "Source unavailable";
+      const statusBadge = isOff
+        ? `<span class="row-sub">Paused</span>`
+        : (s.ok
+          ? `<span class="row-sub">${s.count} items</span>`
+          : `<span class="health-badge-unavail" title="${errTitle}">Source unavailable</span>`);
       return `
-        <div class="source-health-pill">
+        <div class="source-health-pill" ${!isOff && !s.ok ? `title="${errTitle}"` : ""}>
           <div class="source-health-left">
             <span class="health-dot ${dotClass}"></span>
             <span>${escHTML(s.name)}</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="row-sub">${escHTML(statusTxt)}</span>
+            ${statusBadge}
             <button class="source-toggle-btn" data-toggle-source="${escAttr(s.id)}">${isOff ? "Enable" : "Pause"}</button>
           </div>
         </div>
@@ -4400,6 +4430,11 @@
     $("updateLaterBtn")?.addEventListener("click", () => $("updateBanner").classList.add("hidden"));
     $("settingsCheckUpdateBtn").addEventListener("click", () => postNative({ action: "checkForUpdates" }));
     $("settingsInstallUpdateBtn").addEventListener("click", () => postNative({ action: "installUpdate" }));
+    $("unavailViewSourcesBtn")?.addEventListener("click", () => {
+      selectCategory("settings");
+      document.querySelector('#settingsSubTabs .seg-btn[data-stab="sources"]')?.click();
+    });
+    $("unavailRetryBtn")?.addEventListener("click", () => postNative({ action: "refresh" }));
 
     $("googleSyncNowBtn").addEventListener("click", () => {
       postNative({ action: "googleSyncNow" });

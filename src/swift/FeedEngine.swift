@@ -13,8 +13,8 @@ final class FeedEngine: @unchecked Sendable {
         let config = URLSessionConfiguration.ephemeral
         config.urlCache = nil
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
-        config.timeoutIntervalForRequest = 12
-        config.timeoutIntervalForResource = 18
+        config.timeoutIntervalForRequest = 6.5
+        config.timeoutIntervalForResource = 7.5
         config.waitsForConnectivity = false
         config.httpAdditionalHeaders = [
             "User-Agent": "Scoop.AI/1.0 (macOS; NeoMyth.AI News Aggregator)",
@@ -370,25 +370,27 @@ final class FeedEngine: @unchecked Sendable {
             for job in activeJobs {
                 group.addTask {
                     do {
-                        let items: [FeedItem]
-                        switch job.kind {
-                        case .rss(let urlStr):
-                            items = try await self.fetchRSS(urlString: urlStr, sourceName: job.name, category: job.category)
-                        case .githubRepos(let q, let sort, let perPage, let tagHint):
-                            items = try await self.fetchGitHub(query: q, sort: sort, perPage: perPage, sourceName: job.name, category: job.category, tagHint: tagHint)
-                        case .hackerNews(let q):
-                            items = try await self.fetchHackerNews(query: q, sourceName: job.name)
-                        case .hfDailyPapers:
-                            items = try await self.fetchHFDailyPapers(sourceName: job.name)
-                        case .hfModels(let pipelineTag):
-                            items = try await self.fetchHFModels(pipelineTag: pipelineTag, sourceName: job.name)
-                        case .reddit(let sub):
-                            items = try await self.fetchReddit(subreddit: sub, sourceName: job.name, category: job.category)
+                        let items: [FeedItem] = try await self.withPerSourceTimeout(seconds: 7.0) {
+                            switch job.kind {
+                            case .rss(let urlStr):
+                                return try await self.fetchRSS(urlString: urlStr, sourceName: job.name, category: job.category)
+                            case .githubRepos(let q, let sort, let perPage, let tagHint):
+                                return try await self.fetchGitHub(query: q, sort: sort, perPage: perPage, sourceName: job.name, category: job.category, tagHint: tagHint)
+                            case .hackerNews(let q):
+                                return try await self.fetchHackerNews(query: q, sourceName: job.name)
+                            case .hfDailyPapers:
+                                return try await self.fetchHFDailyPapers(sourceName: job.name)
+                            case .hfModels(let pipelineTag):
+                                return try await self.fetchHFModels(pipelineTag: pipelineTag, sourceName: job.name)
+                            case .reddit(let sub):
+                                return try await self.fetchReddit(subreddit: sub, sourceName: job.name, category: job.category)
+                            }
                         }
                         let st = SourceStatus(id: job.id, name: job.name, category: job.category, ok: true, count: items.count, error: nil)
                         return (st, items)
                     } catch {
-                        let st = SourceStatus(id: job.id, name: job.name, category: job.category, ok: false, count: 0, error: error.localizedDescription)
+                        let errMsg = Self.friendlyUnavailableReason(error)
+                        let st = SourceStatus(id: job.id, name: job.name, category: job.category, ok: false, count: 0, error: errMsg)
                         return (st, [])
                     }
                 }
@@ -1038,7 +1040,47 @@ final class FeedEngine: @unchecked Sendable {
         }
     }
 
-    // MARK: - Helpers
+    // MARK: - Per-Source Timeout Guard & Helpers
+
+    private enum FeedTimeoutError: LocalizedError {
+        case timedOut
+        var errorDescription: String? { "Source unavailable (timed out after 7s)" }
+    }
+
+    private func withPerSourceTimeout<T: Sendable>(
+        seconds: Double,
+        operation: @escaping @Sendable () async throws -> T
+    ) async throws -> T {
+        try await withThrowingTaskGroup(of: T.self) { group in
+            group.addTask {
+                try await operation()
+            }
+            group.addTask {
+                try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                throw FeedTimeoutError.timedOut
+            }
+            guard let first = try await group.next() else {
+                throw FeedTimeoutError.timedOut
+            }
+            group.cancelAll()
+            return first
+        }
+    }
+
+    private static func friendlyUnavailableReason(_ error: Error) -> String {
+        if error is FeedTimeoutError {
+            return "Source unavailable (timed out)"
+        }
+        let ns = error as NSError
+        if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorTimedOut {
+            return "Source unavailable (timed out)"
+        }
+        if ns.domain == NSURLErrorDomain && (ns.code == NSURLErrorNotConnectedToInternet || ns.code == NSURLErrorCannotFindHost || ns.code == NSURLErrorCannotConnectToHost) {
+            return "Source unavailable (unreachable)"
+        }
+        let raw = error.localizedDescription.trimmingCharacters(in: .whitespacesAndNewlines)
+        return raw.isEmpty ? "Source unavailable" : "Source unavailable (\(String(raw.prefix(64))))"
+    }
 
     private func computeScore(publishedAt: Double, engagement: Double, categoryBoost: Double) -> Double {
         let ageHours = max(0.25, (Date().timeIntervalSince1970 - publishedAt) / 3600.0)

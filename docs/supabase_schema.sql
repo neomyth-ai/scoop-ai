@@ -28,3 +28,9 @@ create policy "Users update own scoop state"
   for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+drop policy if exists "Users delete own scoop state" on public.scoop_user_state;
+create policy "Users delete own scoop state"
+  on public.scoop_user_state
+  for delete
+  using (auth.uid() = user_id);
