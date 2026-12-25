@@ -771,10 +771,12 @@ pub fn run() {
         .on_window_event(|window, event| {
             // 0.0% idle CPU & GPU pause whenever window loses focus or minimizes!
             if let WindowEvent::Focused(focused) = event {
-                let _ = window.eval(&format!(
-                    "window.ScoopNative && window.ScoopNative.onWindowActive({});",
-                    focused
-                ));
+                if let Some(wv) = window.app_handle().get_webview_window(window.label()) {
+                    let _ = wv.eval(&format!(
+                        "window.ScoopNative && window.ScoopNative.onWindowActive({});",
+                        focused
+                    ));
+                }
             }
         })
         .invoke_handler(tauri::generate_handler![scoop_action])
