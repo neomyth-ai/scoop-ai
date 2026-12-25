@@ -251,6 +251,19 @@
               <circle cx="15" cy="17" r="2.5" fill="var(--bg-canvas)"/>
             </svg>
           </button>
+
+          <!-- Native Windows 11 Frameless Window Controls (shown only on Windows/Tauri) -->
+          <div class="win-window-controls" id="winWindowControls" aria-label="Window Controls">
+            <button type="button" class="win-ctrl-btn" id="winMinBtn" title="Minimize" aria-label="Minimize">
+              <svg width="11" height="11" viewBox="0 0 12 12"><line x1="1.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="win-ctrl-btn" id="winMaxBtn" title="Maximize / Restore" aria-label="Maximize">
+              <svg width="10" height="10" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.35"/></svg>
+            </button>
+            <button type="button" class="win-ctrl-btn is-close" id="winCloseBtn" title="Close" aria-label="Close">
+              <svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+            </button>
+          </div>
         </div>
       </header>
 

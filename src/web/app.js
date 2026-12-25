@@ -633,9 +633,19 @@
   const $ = (id) => document.getElementById(id);
 
   // Native Bridge Helper
+  const IS_TAURI = Boolean(window.__TAURI_INTERNALS__ || window.__TAURI__);
+  const IS_WINDOWS = /Windows/i.test(navigator.userAgent || "") || (IS_TAURI && !/Macintosh|Mac OS/i.test(navigator.userAgent || ""));
+  if (IS_WINDOWS) {
+    document.documentElement.classList.add("platform-windows");
+  }
+
   function postNative(payload) {
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.scoopBridge) {
       window.webkit.messageHandlers.scoopBridge.postMessage(payload);
+    } else if (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function") {
+      window.__TAURI__.core.invoke("scoop_action", { payload }).catch(() => {});
+    } else if (window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function") {
+      window.__TAURI_INTERNALS__.invoke("scoop_action", { payload }).catch(() => {});
     } else if (payload.action === "openURL" && payload.url) {
       window.open(payload.url, "_blank", "noopener");
     } else if (payload.action === "copyText" && payload.text && navigator.clipboard) {
@@ -3187,6 +3197,16 @@
 
     $("videoPlayerOverlay").classList.remove("hidden");
 
+    if (IS_TAURI) {
+      const vp = $("vpNativeViewport");
+      if (vp) {
+        const safeId = encodeURIComponent(vid.id);
+        vp.innerHTML = `<iframe class="tauri-video-iframe" src="https://www.youtube-nocookie.com/embed/${safeId}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      }
+      requestAnimationFrame(() => syncAllSegmentedPills());
+      return;
+    }
+
     requestAnimationFrame(() => {
       syncAllSegmentedPills();
       const rect = getVideoViewportRect();
@@ -3210,6 +3230,9 @@
     state.videoPlayerOpen = false;
     state.activeVideo = null;
     $("videoPlayerOverlay").classList.add("hidden");
+    if (IS_TAURI && $("vpNativeViewport")) {
+      $("vpNativeViewport").innerHTML = "";
+    }
     postNative({ action: "videoClose" });
     if (bgEngine) bgEngine.kick();
   }
@@ -3531,6 +3554,10 @@
 
   function openInAppBrowser(url) {
     if (!url) return;
+    if (IS_TAURI) {
+      postNative({ action: "openURL", url });
+      return;
+    }
     // Close inspector, settings, or profile modals cleanly first
     $("detailBackdrop").classList.add("hidden");
     state.selectedItem = null;
@@ -4435,6 +4462,11 @@
       document.querySelector('#settingsSubTabs .seg-btn[data-stab="sources"]')?.click();
     });
     $("unavailRetryBtn")?.addEventListener("click", () => postNative({ action: "refresh" }));
+
+    // Native Windows 11 Tauri v2 Window Controls
+    $("winMinBtn")?.addEventListener("click", () => postNative({ action: "windowMinimize" }));
+    $("winMaxBtn")?.addEventListener("click", () => postNative({ action: "windowToggleMaximize" }));
+    $("winCloseBtn")?.addEventListener("click", () => postNative({ action: "windowClose" }));
 
     $("googleSyncNowBtn").addEventListener("click", () => {
       postNative({ action: "googleSyncNow" });

@@ -26,8 +26,14 @@ promo/sfx_used/
 *.wav
 *.mp3
 
-# Large On-Device Neural TTS Weights (fetched via ./src/download_tts.sh)
+# Large On-Device Neural TTS Weights (fetched via ./src/download_tts.sh or CI)
 src/tts/
+src-tauri/resources/tts/
+src-tauri/target/
+dist-win/
+node_modules/
+*.exe
+*.msi
 
 # Temporary / Generated Build Artifacts
 src/AppIconPreview.png

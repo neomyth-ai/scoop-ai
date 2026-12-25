@@ -1,0 +1,41 @@
+[package]
+name = "scoop-ai"
+version = "2.6.4"
+description = "Scoop.ai, created by NeoMyth — AI Filmmaking & Content Creation Intelligence Hub"
+authors = ["NeoMyth"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "scoop_ai_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip", "deflate"] }
+quick-xml = "0.36"
+chrono = { version = "0.4", features = ["serde"] }
+aes-gcm = "0.10"
+sha2 = "0.10"
+hkdf = "0.12"
+rand = "0.8"
+base64 = "0.22"
+rodio = { version = "0.19", default-features = false, features = ["wav"] }
+arboard = "3"
+dirs = "5"
+urlencoding = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
