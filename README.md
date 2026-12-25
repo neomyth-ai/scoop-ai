@@ -1,17 +1,20 @@
 <div align="center">
   <img src="docs/assets/logo_s.png" width="112" alt="Scoop.ai 3D Logo" />
   <h1>Scoop.ai</h1>
-  <p><strong>The Native macOS Intelligence Hub for AI Filmmakers &amp; Content Creators — created by <a href="https://github.com/neomyth-ai">NeoMyth</a></strong></p>
+  <p><strong>The Native macOS &amp; Windows Intelligence Hub for AI Filmmakers &amp; Content Creators — created by <a href="https://github.com/neomyth-ai">NeoMyth</a></strong></p>
 
   <p>
-    <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest">
+    <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop.AI.dmg">
       <img src="https://img.shields.io/badge/Download-macOS%20Universal%20DMG-FA681E?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Universal DMG" />
+    </a>
+    <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop.AI-Setup.exe">
+      <img src="https://img.shields.io/badge/Download-Windows%2010%2F11%20(.exe)-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Windows Installer" />
     </a>
     <a href="https://github.com/neomyth-ai/scoop-ai/releases/latest/download/Scoop_Launch_Film_1080p.mp4">
       <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Launch%20Film-1080p%20HD%20With%20Sound-8D6FF7?style=for-the-badge" alt="Watch 1080p Launch Film with Sound" />
     </a>
-    <img src="https://img.shields.io/badge/macOS-13.0%2B%20(arm64%20%2B%20x86__64)-18181F?style=for-the-badge" alt="macOS 13+ Universal" />
-    <img src="https://img.shields.io/badge/Footprint-0.0%25%20Idle%20CPU-06B6D4?style=for-the-badge" alt="0.0% Idle CPU Native Swift" />
+    <img src="https://img.shields.io/badge/macOS-13.0%2B%20%7C%20Windows%2010%2F11-18181F?style=for-the-badge" alt="macOS 13+ and Windows 10/11" />
+    <img src="https://img.shields.io/badge/Footprint-0.0%25%20Idle%20CPU-06B6D4?style=for-the-badge" alt="0.0% Idle CPU Native Desktop" />
     <img src="https://img.shields.io/badge/Voice-Maya%20%26%20Dev%20Offline%20Neural-FF5A1F?style=for-the-badge" alt="Offline Human Neural Voices" />
     <img src="https://img.shields.io/badge/Updates-1--Click%20In--App%20OTA-16A34A?style=for-the-badge" alt="1-Click In-App Auto-Updates" />
     <img src="https://img.shields.io/badge/License-MIT-0EA5E9?style=for-the-badge" alt="MIT License" />
@@ -83,6 +86,14 @@ Scoop.ai adapts seamlessly across **Dark**, **Light**, and **Auto** macOS appear
 
 ---
 
+## Install on Windows 10 / 11 (x64 · Native Tauri v2 + WebView2)
+
+1. Download **`Scoop.AI-Setup.exe`** (or **`Scoop.AI.msi`**) from the [**Latest GitHub Release**](https://github.com/neomyth-ai/scoop-ai/releases/latest).
+2. Run the installer — everything is bundled out of the box (including offline **Maya & Dev** Kokoro-82M neural voices, native system tray, `0.0%` idle CPU focus sleep, and 1-click in-app GitHub Releases auto-updates).
+   - *First launch (unsigned open-source build):* If Windows SmartScreen prompts, click **More info → Run anyway**.
+
+---
+
 ## Install on macOS (Apple Silicon & Intel)
 
 1. Download **`Scoop.AI.dmg`** from the [**Latest GitHub Release**](https://github.com/neomyth-ai/scoop-ai/releases/latest).
@@ -97,6 +108,10 @@ Scoop.ai adapts seamlessly across **Dark**, **Light**, and **Auto** macOS appear
 
 ```text
 scoop-ai/
+├── src-tauri/                      # Native Windows Tauri v2 (Rust + WebView2 + Kokoro-82M)
+│   ├── src/                        # Rust parallel feed engine, YouTube, Supabase AES-256 vault, TTS & OTA
+│   ├── icons/                      # Multi-res Windows .ico & Store tiles
+│   └── tauri.conf.json             # Frameless Windows 11 shell & NSIS/MSI bundler
 ├── src/
 │   ├── swift/
 │   │   ├── main.swift              # Native AppKit menu bar & application entrypoint
